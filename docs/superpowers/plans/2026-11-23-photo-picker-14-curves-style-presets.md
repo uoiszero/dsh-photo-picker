@@ -1,6 +1,6 @@
 # Plan 14：曲线调整与样片风格模板
 
-状态：已实现，未发版（2026-11-23）
+状态：已实现，已随 0.8.0 发布（2026-11-24）
 
 ## 目标
 
@@ -17,7 +17,7 @@
 - `plugin/src/host/recipe.js`：可选 `curves` 字段；非恒等曲线参与签名
 - `plugin/src/host/edit.js`：RAW RGB LUT；预览先缩放再映射
 - `plugin/src/client/curve-presets.js`：柔和/强对比、提亮阴影、压暗高光、哑光褪色、暖色胶片、冷青电影
-- `plugin/src/client/index.tsx`：正方形 SVG 曲线编辑器、拖动时 4×4 网格、空白处按下新建并拖动、预设缩略图、模板应用/删除、全部照片提取入口；单图右栏按「基础 / 曲线 / 预设 / 信息」分组，一次只显示一个工具
+- `plugin/src/client/index.tsx`：正方形 SVG 曲线编辑器、拖动时 4×4 网格、空白处按下新建并拖动、预设缩略图、模板应用/删除、全部照片提取入口；单图右栏按「信息 / 基础 / 曲线 / 预设」分组，默认显示信息，一次只显示一个工具
 - `plugin/src/host/style-extract.js`：样片 CDF、contact sheet、AI JSON 解析、语义参数合并
 - `plugin/src/host/style-presets.js`：`$DSH_HOME/storages/photo-picker/style-presets.json`
 - API：`GET/POST /photo-picker/api/style-presets`、`DELETE /photo-picker/api/style-presets/:id`、`POST /photo-picker/api/projects/:id/photos/:pid/edit-thumb`
