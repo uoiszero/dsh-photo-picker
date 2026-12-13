@@ -2,7 +2,13 @@
 
 > 一个长在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）里照片挑选工作台：扫描本机照片，本地预处理去重/过滤/分组，AI 分层粗筛与精评，人工复核后把 keep / maybe 导出成可直接使用的目录；支持跨项目照片墙、AI 运行记录、曲线调整、样片风格模板和可追溯导出。
 
-**版本 0.8.0** · [npm](https://www.npmjs.com/package/dsh-photo-picker) · macOS / Windows · 本机优先 · 源目录只读
+**版本 0.8.1** · [npm](https://www.npmjs.com/package/dsh-photo-picker) · macOS / Windows · 本机优先 · 源目录只读
+
+### 0.8.1 兼容 DSH 0.3.0
+
+- 适配 [DSH 0.3.0-rc.1](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.1)：面板在 React 19 运行时下正常工作，客户端改用自动 JSX 运行时（`react/jsx-runtime`）。
+- 插件声明 `engines.dsh`（`^0.3.0-rc.1`）和 `engines.node`（`^24.22.3 || >=26.13.1`）；**0.8.1 起要求 DSH 0.3.x，DSH 0.2.x 请继续用 0.8.0**。
+- 开发依赖对齐 DSH 0.3.0：`@deepseek-ai/dsh-tools` 0.3.0-rc.1、`@deepseek-ai/cordis` 4.2.0；功能、工具参数与项目数据库不变。
 
 ### 0.8.0 新增
 
@@ -153,8 +159,8 @@
 
 - **macOS**：HEIC/RAW 依赖系统 `sips`；选文件夹用 `osascript`；「在 Finder 中显示」用 `open`。
 - **Windows**：Windows 10/11（x64 / ARM64）；原生对话框与解码走 PowerShell + WIC + `explorer`，需要 PowerShell 5.1。HEIC 依赖系统 HEIF/HEVC 扩展，RAW 依赖 Raw Image Extension；没有扩展时对应照片会标记为 `unreadable`。DSH 必须原生运行在 Windows，不要从 WSL 启动，否则系统对话框不可用。
-- **DSH**（macOS 用创造者模式会话安装，Windows 用 DSH CLI 安装），Node **22.23+**（使用内置 `node:sqlite`）。
-- **已验证 DSH 版本**：`0.2.2-rc.1` / `0.2.2-rc.2`（macOS）与 `0.2.1-rc.3`（Windows 11 ARM64）。插件不绑定固定 DSH 版本；升级 DSH 后建议跑 `npm test` 并打开工作台做一次冒烟。
+- **DSH**（macOS 用创造者模式会话安装，Windows 用 DSH CLI 安装），Node **24.22.3+**（DSH 0.3.0 的下限，本插件使用内置 `node:sqlite`）。
+- **已验证 DSH 版本**：`0.3.0-rc.1`（macOS）。Windows 的 0.2.1-rc.3 曾跑通完整原生流程，0.3.0-rc.1 的 Windows 真机冒烟待补。插件在 `engines.dsh` 中声明支持的 DSH 范围；升级 DSH 后建议跑 `npm test` 并打开工作台做一次冒烟。
 - 模型路由需支持**图片输入**（默认 `deepseek-official / deepseek-flash`）。不支持图片的模型会在设置里置灰。模型服务由使用者**自备**，插件不内置任何模型或凭据。
 - 本仓库开发依赖：`sharp`、`exifr`、`nanoid`、`esbuild`；测试用 `node:test`。
 
@@ -208,7 +214,7 @@ dsh web
 
 ```powershell
 npm install -g pnpm@11.28.5
-npm install -g @deepseek-ai/dsh@0.2.1-rc.3
+npm install -g @deepseek-ai/dsh@0.3.0-rc.1
 
 git clone https://github.com/uoiszero/dsh-photo-picker.git C:\work\dsh-photo-picker
 cd C:\work\dsh-photo-picker
@@ -216,7 +222,7 @@ dsh plugin --profile web add .\plugin
 dsh web
 ```
 
-`0.2.1-rc.3` 是当前验证过的 DSH 版本；后续 DSH 升级后需要重新做一次冒烟。系统目录对话框可能出现在 DSH 窗口下层，`Alt+Tab` 或最小化 DSH 即可，见「已知限制」。
+`0.3.0-rc.1` 是当前验证过的 DSH 版本；后续 DSH 升级后需要重新做一次冒烟。系统目录对话框可能出现在 DSH 窗口下层，`Alt+Tab` 或最小化 DSH 即可，见「已知限制」。
 
 ## 使用
 
@@ -404,8 +410,11 @@ docs/superpowers/           # 设计 spec 与执行计划
   - [Plan 13：AI 运行记录与跨项目照片墙](docs/superpowers/plans/2026-11-21-photo-picker-13-ai-runs-global-wall.md)
   - [Plan 14：曲线调整与样片风格模板](docs/superpowers/plans/2026-11-23-photo-picker-14-curves-style-presets.md)
   - [Plan 15：精评 subject/caption 与信息优先](docs/superpowers/plans/2026-11-24-photo-picker-15-subject-caption-info-first.md)
+  - [Plan 16：适配 DSH 0.3.0-rc.1](docs/superpowers/plans/2026-12-13-photo-picker-16-dsh-0.3-compat.md)
 
 ## 版本
+
+0.8.1（兼容 DSH 0.3.0）：引擎声明 `engines.dsh ^0.3.0-rc.1` / `engines.node ^24.22.3 || >=26.13.1`，客户端切到 React 19 自动 JSX 运行时，开发依赖对齐 DSH 0.3.0（dsh-tools 0.3.0-rc.1 / cordis 4.2.0），功能不变。
 
 0.8.0（曲线 + 风格模板 + 单图精评）：五通道曲线与 7 个内置预设、AI 样片风格模板、单图工具分组、弃用/网格落选单图精评、subject/caption、弃用列表分页兜底与 EXIF 裁剪修复。
 

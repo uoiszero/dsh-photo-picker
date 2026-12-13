@@ -38,7 +38,7 @@ __export(index_exports, {
   inject: () => inject
 });
 module.exports = __toCommonJS(index_exports);
-var import_react2 = __toESM(require("react"), 1);
+var import_react = __toESM(require("react"), 1);
 
 // plugin/src/client/locales.js
 var zh = {
@@ -2099,9 +2099,7 @@ var BUILTIN_CURVE_PRESETS = [
 ];
 
 // plugin/src/client/ui.tsx
-var import_react = __toESM(require("react"), 1);
-var h = import_react.default.createElement;
-var Fragment = import_react.default.Fragment;
+var import_jsx_runtime = require("react/jsx-runtime");
 function Button({
   variant = "secondary",
   size = "md",
@@ -2114,32 +2112,34 @@ function Button({
     size === "sm" ? "pp-button-sm" : "",
     className
   ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ h("button", { type: "button", className: classes, ...props });
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: classes, ...props });
 }
 function BackButton({ label, onClick }) {
-  return /* @__PURE__ */ h("button", { type: "button", className: "pp-back", onClick }, /* @__PURE__ */ h("svg", { width: "14", height: "14", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true" }, /* @__PURE__ */ h("path", { d: "M10.5 3.5 6 8l4.5 4.5", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round", strokeLinejoin: "round" })), /* @__PURE__ */ h("span", null, label));
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", { type: "button", className: "pp-back", onClick, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", { width: "14", height: "14", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "M10.5 3.5 6 8l4.5 4.5", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round", strokeLinejoin: "round" }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: label })
+  ] });
 }
 function CloseButton({ label, onClick }) {
-  return /* @__PURE__ */ h("button", { type: "button", className: "pp-close", "aria-label": label, title: label, onClick }, /* @__PURE__ */ h("svg", { width: "14", height: "14", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true" }, /* @__PURE__ */ h("path", { d: "m4 4 8 8M12 4l-8 8", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round" })));
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "pp-close", "aria-label": label, title: label, onClick, children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", { width: "14", height: "14", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", { d: "m4 4 8 8M12 4l-8 8", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round" }) }) });
 }
 function Segmented({ label, items, value, onChange }) {
-  return /* @__PURE__ */ h("div", { className: "pp-seg", role: "group", "aria-label": label }, items.map((item) => /* @__PURE__ */ h(
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "pp-seg", role: "group", "aria-label": label, children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
     "button",
     {
-      key: item.value,
       type: "button",
       className: value === item.value ? "active" : "",
       "aria-pressed": value === item.value,
-      onClick: () => onChange(item.value)
+      onClick: () => onChange(item.value),
+      children: item.label
     },
-    item.label
-  )));
+    item.value
+  )) });
 }
 function Tabs({ label, items, value, onChange }) {
-  return /* @__PURE__ */ h("div", { className: "pp-tabs", role: "tablist", "aria-label": label }, items.map((item) => /* @__PURE__ */ h(
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "pp-tabs", role: "tablist", "aria-label": label, children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(
     "button",
     {
-      key: item.value,
       type: "button",
       role: "tab",
       className: "pp-tab",
@@ -2148,37 +2148,60 @@ function Tabs({ label, items, value, onChange }) {
       title: item.title,
       onClick: () => {
         if (item.disabled !== true) onChange(item.value);
-      }
+      },
+      children: item.label
     },
-    item.label
-  )));
+    item.value
+  )) });
 }
 function Field({ label, help, children, className = "", as = "label" }) {
   const Tag = as;
-  return /* @__PURE__ */ h(Tag, { className: `pp-field ${className}`.trim() }, /* @__PURE__ */ h("span", null, label), children, help !== void 0 && /* @__PURE__ */ h("span", { className: "pp-field-help" }, help));
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Tag, { className: `pp-field ${className}`.trim(), children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: label }),
+    children,
+    help !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "pp-field-help", children: help })
+  ] });
 }
 function Input(props) {
-  return /* @__PURE__ */ h("input", { className: "pp-input", ...props });
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", { className: "pp-input", ...props });
 }
 function StateCard({ kind, title, message, action }) {
-  return /* @__PURE__ */ h("div", { className: `pp-state pp-state-${kind}`, role: kind === "error" ? "alert" : void 0 }, /* @__PURE__ */ h("span", { className: "pp-state-icon", "aria-hidden": "true" }, kind === "loading" ? /* @__PURE__ */ h("span", { className: "pp-spinner" }) : kind === "error" ? "!" : "\u2014"), /* @__PURE__ */ h("span", { className: "pp-state-copy" }, /* @__PURE__ */ h("strong", null, title), message !== void 0 && message !== null && message !== "" && /* @__PURE__ */ h("span", null, message)), action);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: `pp-state pp-state-${kind}`, role: kind === "error" ? "alert" : void 0, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "pp-state-icon", "aria-hidden": "true", children: kind === "loading" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "pp-spinner" }) : kind === "error" ? "!" : "\u2014" }),
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { className: "pp-state-copy", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: title }),
+      message !== void 0 && message !== null && message !== "" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: message })
+    ] }),
+    action
+  ] });
 }
 function Card({ className = "", children, ...props }) {
-  return /* @__PURE__ */ h("div", { className: `pp-card ${className}`.trim(), ...props }, children);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `pp-card ${className}`.trim(), ...props, children });
 }
 function ModalShell({ title, closeLabel, onClose, children, className = "" }) {
-  return /* @__PURE__ */ h("div", { className: "pp-overlay", onClick: onClose }, /* @__PURE__ */ h("div", { className: `pp-modal ${className}`.trim(), onClick: (event) => event.stopPropagation() }, /* @__PURE__ */ h("div", { className: "pp-modal-head" }, /* @__PURE__ */ h("span", null, title), /* @__PURE__ */ h(CloseButton, { label: closeLabel, onClick: onClose })), children));
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "pp-overlay", onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: `pp-modal ${className}`.trim(), onClick: (event) => event.stopPropagation(), children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "pp-modal-head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: title }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloseButton, { label: closeLabel, onClick: onClose })
+    ] }),
+    children
+  ] }) });
 }
 function DrawerShell({ title, closeLabel, onClose, children }) {
-  return /* @__PURE__ */ h("div", { className: "pp-drawer-scrim", onClick: onClose }, /* @__PURE__ */ h("div", { className: "pp-drawer", onClick: (event) => event.stopPropagation() }, /* @__PURE__ */ h("div", { className: "pp-modal-head" }, /* @__PURE__ */ h("span", null, title), /* @__PURE__ */ h(CloseButton, { label: closeLabel, onClick: onClose })), children));
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "pp-drawer-scrim", onClick: onClose, children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "pp-drawer", onClick: (event) => event.stopPropagation(), children: [
+    /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "pp-modal-head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: title }),
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CloseButton, { label: closeLabel, onClick: onClose })
+    ] }),
+    children
+  ] }) });
 }
 function ActionBar({ children, end = false }) {
-  return /* @__PURE__ */ h("div", { className: `pp-actions${end ? " pp-actions-right" : ""}` }, children);
+  return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: `pp-actions${end ? " pp-actions-right" : ""}`, children });
 }
 
 // plugin/src/client/index.tsx
-var h2 = import_react2.default.createElement;
-var Fragment2 = import_react2.default.Fragment;
+var import_jsx_runtime2 = require("react/jsx-runtime");
 var NS = "photoPicker";
 var PANEL_ID = "photo-picker";
 var SMB_ENABLED = false;
@@ -2294,8 +2317,8 @@ function estimateExportMs(preview) {
   return Math.min(9e4, Math.max(1200, estimated));
 }
 function useVirtualExportProgress(active, preview) {
-  const [progress, setProgress] = (0, import_react2.useState)(0);
-  (0, import_react2.useEffect)(() => {
+  const [progress, setProgress] = (0, import_react.useState)(0);
+  (0, import_react.useEffect)(() => {
     if (!active) {
       setProgress(0);
       return;
@@ -2320,23 +2343,44 @@ function useVirtualExportProgress(active, preview) {
 }
 function ExportProgress({ t, progress }) {
   const percent = Math.max(0, Math.min(99, Math.round(progress * 100)));
-  return /* @__PURE__ */ h2("div", { className: "pp-export-progress" }, /* @__PURE__ */ h2("div", { className: "pp-export-progress-head" }, /* @__PURE__ */ h2("span", null, t("exportInProgress")), /* @__PURE__ */ h2("span", null, percent, "%")), /* @__PURE__ */ h2("div", { className: "pp-progress-track", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": percent }, /* @__PURE__ */ h2("div", { className: "pp-progress-fill", style: { width: `${percent}%` } })));
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-export-progress", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-export-progress-head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("exportInProgress") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { children: [
+        percent,
+        "%"
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-progress-track", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": percent, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-progress-fill", style: { width: `${percent}%` } }) })
+  ] });
 }
 function RunHistoryRow({ t, stage, status, costCny, meta, children }) {
-  return /* @__PURE__ */ h2("div", { className: "pp-run-row" }, /* @__PURE__ */ h2("div", { className: "pp-run-main" }, /* @__PURE__ */ h2("span", { className: "pp-dot", "data-status": status, "aria-hidden": "true" }), /* @__PURE__ */ h2("strong", null, stage), /* @__PURE__ */ h2("span", { className: "pp-pill" }, runStatusLabel(t, status)), /* @__PURE__ */ h2("span", { className: "pp-chip pp-run-cost" }, "\xA5", Number(costCny ?? 0).toFixed(4))), meta !== null && meta !== void 0 && /* @__PURE__ */ h2("div", { className: "pp-run-meta" }, meta), children);
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-run-row", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-run-main", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-dot", "data-status": status, "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: stage }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-pill", children: runStatusLabel(t, status) }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-chip pp-run-cost", children: [
+        "\xA5",
+        Number(costCny ?? 0).toFixed(4)
+      ] })
+    ] }),
+    meta !== null && meta !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-run-meta", children: meta }),
+    children
+  ] });
 }
 function CreateForm({ t, onCreated, onCancel }) {
-  const [sourceKind, setSourceKind] = (0, import_react2.useState)("local");
-  const [smbUrl, setSmbUrl] = (0, import_react2.useState)("");
-  const [mountPoint, setMountPoint] = (0, import_react2.useState)("");
-  const [connecting, setConnecting] = (0, import_react2.useState)(false);
-  const [folder, setFolder] = (0, import_react2.useState)("");
-  const [dirs, setDirs] = (0, import_react2.useState)([]);
-  const [name, setName] = (0, import_react2.useState)("");
-  const [budget, setBudget] = (0, import_react2.useState)("30");
-  const [busy, setBusy] = (0, import_react2.useState)(false);
-  const [choosing, setChoosing] = (0, import_react2.useState)(false);
-  const [error, setError] = (0, import_react2.useState)(null);
+  const [sourceKind, setSourceKind] = (0, import_react.useState)("local");
+  const [smbUrl, setSmbUrl] = (0, import_react.useState)("");
+  const [mountPoint, setMountPoint] = (0, import_react.useState)("");
+  const [connecting, setConnecting] = (0, import_react.useState)(false);
+  const [folder, setFolder] = (0, import_react.useState)("");
+  const [dirs, setDirs] = (0, import_react.useState)([]);
+  const [name, setName] = (0, import_react.useState)("");
+  const [budget, setBudget] = (0, import_react.useState)("30");
+  const [busy, setBusy] = (0, import_react.useState)(false);
+  const [choosing, setChoosing] = (0, import_react.useState)(false);
+  const [error, setError] = (0, import_react.useState)(null);
   const browse = async (path) => {
     try {
       setDirs(await api(`/photo-picker/api/fs/list?path=${encodeURIComponent(path)}`));
@@ -2396,49 +2440,74 @@ function CreateForm({ t, onCreated, onCancel }) {
       setBusy(false);
     }
   };
-  return /* @__PURE__ */ h2("div", { className: "pp-card pp-panel", style: { maxWidth: 700 } }, /* @__PURE__ */ h2("div", { className: "pp-form" }, /* @__PURE__ */ h2("div", { className: "pp-page-nav" }, /* @__PURE__ */ h2(BackButton, { label: t("back"), onClick: onCancel })), /* @__PURE__ */ h2(Field, { as: "div", label: t("sourceType") }, /* @__PURE__ */ h2(
-    Tabs,
-    {
-      label: t("sourceType"),
-      value: sourceKind,
-      items: [
-        { value: "local", label: t("sourceLocal") },
-        {
-          value: "smb",
-          label: `${t("sourceSmb")}${SMB_ENABLED ? "" : ` \xB7 ${t("smbUnavailable")}`}`,
-          disabled: !SMB_ENABLED,
-          title: SMB_ENABLED ? void 0 : t("smbUnavailable")
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-card pp-panel", style: { maxWidth: 700 }, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-form", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-page-nav", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(BackButton, { label: t("back"), onClick: onCancel }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Field, { as: "div", label: t("sourceType"), children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      Tabs,
+      {
+        label: t("sourceType"),
+        value: sourceKind,
+        items: [
+          { value: "local", label: t("sourceLocal") },
+          {
+            value: "smb",
+            label: `${t("sourceSmb")}${SMB_ENABLED ? "" : ` \xB7 ${t("smbUnavailable")}`}`,
+            disabled: !SMB_ENABLED,
+            title: SMB_ENABLED ? void 0 : t("smbUnavailable")
+          }
+        ],
+        onChange: (value) => {
+          if (value === "local") setMountPoint("");
+          setSourceKind(value);
+          setError(null);
         }
-      ],
-      onChange: (value) => {
-        if (value === "local") setMountPoint("");
-        setSourceKind(value);
-        setError(null);
       }
-    }
-  )), sourceKind === "local" ? /* @__PURE__ */ h2(Fragment2, null, /* @__PURE__ */ h2(Field, { as: "div", label: t("folder") }, /* @__PURE__ */ h2("div", { className: "pp-row", style: { alignItems: "stretch" } }, /* @__PURE__ */ h2(
-    Input,
-    {
-      value: folder,
-      onChange: (event) => setFolder(event.target.value),
-      placeholder: "/Users/\u2026/Pictures",
-      "aria-label": t("folder"),
-      style: { flex: 1 }
-    }
-  ), /* @__PURE__ */ h2(Button, { disabled: choosing, onClick: choose }, choosing ? t("choosingFolder") : t("choose")), /* @__PURE__ */ h2(Button, { onClick: () => browse(folder) }, t("browse")))), dirs.length > 0 && /* @__PURE__ */ h2("div", { className: "pp-card pp-dir-list" }, dirs.map((dir) => /* @__PURE__ */ h2("button", { type: "button", className: "pp-dir-row", key: dir.path, onClick: () => browse(dir.path) }, dir.name)))) : /* @__PURE__ */ h2(Field, { as: "div", label: t("smbUrl"), help: t("smbHint") }, /* @__PURE__ */ h2("div", { className: "pp-row", style: { alignItems: "stretch" } }, /* @__PURE__ */ h2(
-    Input,
-    {
-      value: smbUrl,
-      onChange: (event) => {
-        setSmbUrl(event.target.value);
-        setMountPoint("");
-        setError(null);
-      },
-      placeholder: "smb://192.168.12.199/yueao",
-      "aria-label": t("smbUrl"),
-      style: { flex: 1 }
-    }
-  ), /* @__PURE__ */ h2(Button, { disabled: connecting || smbUrl === "", onClick: connectSmb }, connecting ? t("smbConnecting") : t("smbConnect"))), mountPoint !== "" && /* @__PURE__ */ h2("span", { className: "pp-field-help" }, t("smbConnected"), ": ", mountPoint)), /* @__PURE__ */ h2(Field, { label: t("name") }, /* @__PURE__ */ h2(Input, { value: name, onChange: (event) => setName(event.target.value), placeholder: t("namePlaceholder") })), /* @__PURE__ */ h2(Field, { label: t("budget"), className: "pp-field-narrow" }, /* @__PURE__ */ h2(Input, { value: budget, onChange: (event) => setBudget(event.target.value) })), /* @__PURE__ */ h2(ActionBar, { end: true }, /* @__PURE__ */ h2(Button, { variant: "primary", disabled: busy || (sourceKind === "local" ? folder === "" : mountPoint === ""), onClick: create }, busy ? t("creating") : t("create"))), error !== null && /* @__PURE__ */ h2(StateCard, { kind: "error", title: t("errorTitle"), message: error })));
+    ) }),
+    sourceKind === "local" ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Field, { as: "div", label: t("folder"), children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", style: { alignItems: "stretch" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          Input,
+          {
+            value: folder,
+            onChange: (event) => setFolder(event.target.value),
+            placeholder: "/Users/\u2026/Pictures",
+            "aria-label": t("folder"),
+            style: { flex: 1 }
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: choosing, onClick: choose, children: choosing ? t("choosingFolder") : t("choose") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { onClick: () => browse(folder), children: t("browse") })
+      ] }) }),
+      dirs.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-card pp-dir-list", children: dirs.map((dir) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", className: "pp-dir-row", onClick: () => browse(dir.path), children: dir.name }, dir.path)) })
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Field, { as: "div", label: t("smbUrl"), help: t("smbHint"), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", style: { alignItems: "stretch" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          Input,
+          {
+            value: smbUrl,
+            onChange: (event) => {
+              setSmbUrl(event.target.value);
+              setMountPoint("");
+              setError(null);
+            },
+            placeholder: "smb://192.168.12.199/yueao",
+            "aria-label": t("smbUrl"),
+            style: { flex: 1 }
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: connecting || smbUrl === "", onClick: connectSmb, children: connecting ? t("smbConnecting") : t("smbConnect") })
+      ] }),
+      mountPoint !== "" && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-field-help", children: [
+        t("smbConnected"),
+        ": ",
+        mountPoint
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Field, { label: t("name"), children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Input, { value: name, onChange: (event) => setName(event.target.value), placeholder: t("namePlaceholder") }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Field, { label: t("budget"), className: "pp-field-narrow", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Input, { value: budget, onChange: (event) => setBudget(event.target.value) }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(ActionBar, { end: true, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "primary", disabled: busy || (sourceKind === "local" ? folder === "" : mountPoint === ""), onClick: create, children: busy ? t("creating") : t("create") }) }),
+    error !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "error", title: t("errorTitle"), message: error })
+  ] }) });
 }
 var VERDICT_COLORS = {
   keep: "var(--pp-status-keep)",
@@ -2455,33 +2524,33 @@ var DIMENSION_LABELS = {
 };
 function ReviewSection({ t, projectId, version, onChanged, onFocusChange }) {
   const PAGE_SIZE = 200;
-  const [items, setItems] = (0, import_react2.useState)([]);
-  const [total, setTotal] = (0, import_react2.useState)(0);
-  const [nextOffset, setNextOffset] = (0, import_react2.useState)(0);
-  const [hasMore, setHasMore] = (0, import_react2.useState)(false);
-  const [loading, setLoading] = (0, import_react2.useState)(true);
-  const [loadingMore, setLoadingMore] = (0, import_react2.useState)(false);
-  const [filter, setFilter] = (0, import_react2.useState)("all");
-  const [scene, setScene] = (0, import_react2.useState)("all");
-  const [sort, setSort] = (0, import_react2.useState)("score");
-  const [selected, setSelected] = (0, import_react2.useState)([]);
-  const [undo, setUndo] = (0, import_react2.useState)([]);
-  const [single, setSingle] = (0, import_react2.useState)(null);
-  const [groupView, setGroupView] = (0, import_react2.useState)(null);
-  const [error, setError] = (0, import_react2.useState)(null);
-  const [extractingStyle, setExtractingStyle] = (0, import_react2.useState)(false);
-  const [styleNotice, setStyleNotice] = (0, import_react2.useState)(null);
-  const itemsRef = (0, import_react2.useRef)([]);
-  const requestRef = (0, import_react2.useRef)(0);
-  const wallRef = (0, import_react2.useRef)(null);
-  const sentinelRef = (0, import_react2.useRef)(null);
-  const [wallWidth, setWallWidth] = (0, import_react2.useState)(0);
-  const [visibleRange, setVisibleRange] = (0, import_react2.useState)({ start: 0, end: 20 });
+  const [items, setItems] = (0, import_react.useState)([]);
+  const [total, setTotal] = (0, import_react.useState)(0);
+  const [nextOffset, setNextOffset] = (0, import_react.useState)(0);
+  const [hasMore, setHasMore] = (0, import_react.useState)(false);
+  const [loading, setLoading] = (0, import_react.useState)(true);
+  const [loadingMore, setLoadingMore] = (0, import_react.useState)(false);
+  const [filter, setFilter] = (0, import_react.useState)("all");
+  const [scene, setScene] = (0, import_react.useState)("all");
+  const [sort, setSort] = (0, import_react.useState)("score");
+  const [selected, setSelected] = (0, import_react.useState)([]);
+  const [undo, setUndo] = (0, import_react.useState)([]);
+  const [single, setSingle] = (0, import_react.useState)(null);
+  const [groupView, setGroupView] = (0, import_react.useState)(null);
+  const [error, setError] = (0, import_react.useState)(null);
+  const [extractingStyle, setExtractingStyle] = (0, import_react.useState)(false);
+  const [styleNotice, setStyleNotice] = (0, import_react.useState)(null);
+  const itemsRef = (0, import_react.useRef)([]);
+  const requestRef = (0, import_react.useRef)(0);
+  const wallRef = (0, import_react.useRef)(null);
+  const sentinelRef = (0, import_react.useRef)(null);
+  const [wallWidth, setWallWidth] = (0, import_react.useState)(0);
+  const [visibleRange, setVisibleRange] = (0, import_react.useState)({ start: 0, end: 20 });
   const filterKey = `${filter}|${scene}|${sort}`;
-  const lastFilterKey = (0, import_react2.useRef)("");
-  const photoListScrollRef = (0, import_react2.useRef)(0);
-  const restorePhotoListScrollRef = (0, import_react2.useRef)(false);
-  const loadingMoreRef = (0, import_react2.useRef)(false);
+  const lastFilterKey = (0, import_react.useRef)("");
+  const photoListScrollRef = (0, import_react.useRef)(0);
+  const restorePhotoListScrollRef = (0, import_react.useRef)(false);
+  const loadingMoreRef = (0, import_react.useRef)(false);
   const rememberPhotoListScroll = () => {
     const root = wallRef.current?.closest(".pp-page");
     if (root !== null) photoListScrollRef.current = root.scrollTop;
@@ -2494,10 +2563,10 @@ function ReviewSection({ t, projectId, version, onChanged, onFocusChange }) {
     restorePhotoListScrollRef.current = true;
     setSingle(null);
   };
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     onFocusChange?.(single !== null || groupView !== null);
   }, [single, groupView, onFocusChange]);
-  (0, import_react2.useLayoutEffect)(() => {
+  (0, import_react.useLayoutEffect)(() => {
     if (!restorePhotoListScrollRef.current || single !== null || groupView !== null) return;
     const root = wallRef.current?.closest(".pp-page");
     if (root === null) return;
@@ -2602,7 +2671,7 @@ function ReviewSection({ t, projectId, version, onChanged, onFocusChange }) {
     }
     return itemsRef.current;
   };
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     const isFirst = lastFilterKey.current === "";
     const reset = isFirst || lastFilterKey.current !== filterKey;
     lastFilterKey.current = filterKey;
@@ -2613,7 +2682,7 @@ function ReviewSection({ t, projectId, version, onChanged, onFocusChange }) {
       void refreshLoaded();
     }
   }, [filter, scene, sort, version]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     if (!hasMore || loading || loadingMore || items.length === 0 || sentinelRef.current === null) return;
     const scrollRoot = wallRef.current?.closest(".pp-page");
     const observer = new IntersectionObserver((entries) => {
@@ -2622,7 +2691,7 @@ function ReviewSection({ t, projectId, version, onChanged, onFocusChange }) {
     observer.observe(sentinelRef.current);
     return () => observer.disconnect();
   }, [hasMore, loading, loadingMore, items.length, nextOffset, filter, scene, sort, wallWidth]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     if (!hasMore || loading || loadingMore || items.length === 0) return;
     const root = wallRef.current?.closest(".pp-page");
     const target = root ?? window;
@@ -2640,7 +2709,7 @@ function ReviewSection({ t, projectId, version, onChanged, onFocusChange }) {
       window.removeEventListener("resize", check);
     };
   }, [hasMore, loading, loadingMore, nextOffset, items.length, filter, scene, sort, wallWidth]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     const el = wallRef.current;
     if (el === null) return;
     const update = () => setWallWidth(el.clientWidth);
@@ -2653,7 +2722,7 @@ function ReviewSection({ t, projectId, version, onChanged, onFocusChange }) {
   const columns = computeColumns(wallWidth, narrow ? TILE_MIN_NARROW : TILE_MIN, TILE_GAP);
   const rowHeight = computeRowHeight(wallWidth, columns, TILE_GAP);
   const totalRows = Math.ceil(items.length / columns);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     const wall = wallRef.current;
     if (wall === null) return;
     const root = wall.closest(".pp-page");
@@ -2737,7 +2806,7 @@ function ReviewSection({ t, projectId, version, onChanged, onFocusChange }) {
   };
   const toggle = (photoId) => setSelected((current) => current.includes(photoId) ? current.filter((id) => id !== photoId) : [...current, photoId]);
   if (groupView !== null) {
-    return /* @__PURE__ */ h2(
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
       GroupCompare,
       {
         t,
@@ -2754,7 +2823,7 @@ function ReviewSection({ t, projectId, version, onChanged, onFocusChange }) {
     );
   }
   if (single !== null) {
-    return /* @__PURE__ */ h2(
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
       PhotoSingle,
       {
         t,
@@ -2781,87 +2850,150 @@ function ReviewSection({ t, projectId, version, onChanged, onFocusChange }) {
     ["reject", verdictLabel(t, "reject")]
   ];
   const selectedPhotos = items.filter((item) => selected.includes(item.id));
-  return /* @__PURE__ */ h2("section", { className: "pp-review" }, /* @__PURE__ */ h2("div", { className: "pp-toolbar" }, /* @__PURE__ */ h2("div", { className: "pp-toolbar-group" }, /* @__PURE__ */ h2("span", { className: "pp-section-title" }, t("review")), /* @__PURE__ */ h2(
-    Segmented,
-    {
-      label: t("review"),
-      value: filter,
-      items: filters.map(([value, label]) => ({ value, label })),
-      onChange: setFilter
-    }
-  )), /* @__PURE__ */ h2("div", { className: "pp-toolbar-group pp-toolbar-end" }, /* @__PURE__ */ h2("label", { className: "pp-toolbar-field" }, /* @__PURE__ */ h2("span", null, t("sceneFilter")), /* @__PURE__ */ h2("select", { value: scene, onChange: (event) => setScene(event.target.value), className: "pp-select pp-select-sm" }, /* @__PURE__ */ h2("option", { value: "all" }, t("filterAll")), Object.keys(SCENE_KEYS).map((key) => /* @__PURE__ */ h2("option", { key, value: key }, t(SCENE_KEYS[key]))))), /* @__PURE__ */ h2("label", { className: "pp-toolbar-field" }, /* @__PURE__ */ h2("span", null, t("sortLabel")), /* @__PURE__ */ h2("select", { value: sort, onChange: (event) => setSort(event.target.value), className: "pp-select pp-select-sm" }, /* @__PURE__ */ h2("option", { value: "score" }, t("sortScore")), /* @__PURE__ */ h2("option", { value: "score_asc" }, t("sortScoreAsc")), /* @__PURE__ */ h2("option", { value: "group" }, t("sortGroup")), /* @__PURE__ */ h2("option", { value: "taken_at" }, t("sortTaken")), /* @__PURE__ */ h2("option", { value: "rel_path" }, t("sortPath")))), /* @__PURE__ */ h2("span", { className: "pp-muted" }, total, " ", t("photos")), /* @__PURE__ */ h2(Button, { disabled: undo.length === 0, onClick: undoLast }, t("undoAction")))), error !== null && /* @__PURE__ */ h2("div", { className: "pp-error" }, error, " ", /* @__PURE__ */ h2(Button, { size: "sm", onClick: () => loadPage(0, false) }, t("retry"))), loading && items.length === 0 ? /* @__PURE__ */ h2(StateCard, { kind: "loading", title: t("loading") }) : items.length === 0 ? /* @__PURE__ */ h2(
-    StateCard,
-    {
-      kind: "empty",
-      title: t("reviewEmpty"),
-      action: filter !== "all" || scene !== "all" ? /* @__PURE__ */ h2(Button, { onClick: () => {
-        setFilter("all");
-        setScene("all");
-      } }, t("clearFilters")) : void 0
-    }
-  ) : /* @__PURE__ */ h2(Fragment2, null, /* @__PURE__ */ h2("div", { className: "pp-wall", ref: wallRef, style: { height: totalRows * rowHeight } }, Array.from({ length: Math.max(0, visibleRange.end - visibleRange.start) }, (_, offset) => {
-    const row = visibleRange.start + offset;
-    const rowItems = items.slice(row * columns, (row + 1) * columns);
-    if (rowItems.length === 0) return null;
-    return /* @__PURE__ */ h2(
-      "div",
-      {
-        className: "pp-wall-row",
-        key: `row-${row}`,
-        style: {
-          top: row * rowHeight,
-          gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`
-        }
-      },
-      rowItems.map((item) => {
-        const sceneText = Array.isArray(item.scenes) ? item.scenes.map((value) => sceneLabel(t, value)).join(" \xB7 ") : "";
-        return /* @__PURE__ */ h2("div", { className: "pp-tile-wrap", key: item.id }, /* @__PURE__ */ h2(
-          "button",
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { className: "pp-review", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-toolbar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-toolbar-group", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-section-title", children: t("review") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          Segmented,
           {
-            type: "button",
-            className: `pp-tile${selected.includes(item.id) ? " selected" : ""}`,
-            title: sceneText === "" ? item.relPath : `${item.relPath} \xB7 ${sceneText}`,
-            "aria-label": sceneText === "" ? item.relPath : `${item.relPath} \xB7 ${sceneText}`,
-            onClick: () => openPhoto(item.id)
-          },
-          /* @__PURE__ */ h2("img", { src: `${item.thumbUrl}?v=${version}`, alt: item.relPath, loading: "lazy" }),
-          /* @__PURE__ */ h2(
-            "span",
-            {
-              className: "pp-tile-bar",
-              style: { background: VERDICT_COLORS[item.verdict] ?? "var(--dsw-alias-border-l2)" }
-            }
-          ),
-          item.score !== null && /* @__PURE__ */ h2("span", { className: "pp-tile-score" }, Number(item.score).toFixed(1)),
-          sceneText !== "" && /* @__PURE__ */ h2("span", { className: "pp-tile-scenes" }, sceneText),
-          item.humanVerdict !== null && /* @__PURE__ */ h2("span", { className: "pp-tile-human" }, verdictLabel(t, item.humanVerdict))
-        ), /* @__PURE__ */ h2(
-          "input",
-          {
-            className: "pp-check",
-            type: "checkbox",
-            checked: selected.includes(item.id),
-            onChange: () => toggle(item.id),
-            "aria-label": item.relPath
+            label: t("review"),
+            value: filter,
+            items: filters.map(([value, label]) => ({ value, label })),
+            onChange: setFilter
           }
-        ));
-      })
-    );
-  })), hasMore && wallWidth > 0 && /* @__PURE__ */ h2("div", { className: "pp-load-more", ref: sentinelRef }, /* @__PURE__ */ h2(Button, { size: "sm", variant: "ghost", disabled: loadingMore, onClick: () => {
-    void loadMore();
-  } }, loadingMore ? t("loading") : t("loadMore")))), selected.length > 0 && /* @__PURE__ */ h2("div", { className: "pp-batch" }, /* @__PURE__ */ h2("span", { className: "pp-muted" }, t("selectedCount"), " ", selected.length), selected.length >= 1 && selected.length <= 5 && /* @__PURE__ */ h2(Button, { onClick: () => setExtractingStyle(true) }, t("styleExtractAction")), /* @__PURE__ */ h2(Button, { onClick: () => decide(selected, "keep") }, t("keep")), /* @__PURE__ */ h2(Button, { onClick: () => decide(selected, "maybe") }, t("maybe")), /* @__PURE__ */ h2(Button, { variant: "danger", onClick: () => decide(selected, "reject") }, t("reject")), /* @__PURE__ */ h2(Button, { variant: "ghost", onClick: () => setSelected([]) }, t("clearSelection"))), extractingStyle && /* @__PURE__ */ h2(
-    StyleExtractDialog,
-    {
-      t,
-      items: selectedPhotos.map((item) => ({ ...item, projectId })),
-      onClose: () => setExtractingStyle(false),
-      onDone: (result) => {
-        setExtractingStyle(false);
-        const warning = result?.warning !== null && result?.warning !== void 0 ? ` \xB7 ${result.warning}` : "";
-        setStyleNotice(`${t("styleExtracted").replace("{name}", String(result?.preset?.name ?? ""))}${warning}`);
+        )
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-toolbar-group pp-toolbar-end", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-toolbar-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("sceneFilter") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("select", { value: scene, onChange: (event) => setScene(event.target.value), className: "pp-select pp-select-sm", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "all", children: t("filterAll") }),
+            Object.keys(SCENE_KEYS).map((key) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: key, children: t(SCENE_KEYS[key]) }, key))
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-toolbar-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("sortLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("select", { value: sort, onChange: (event) => setSort(event.target.value), className: "pp-select pp-select-sm", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "score", children: t("sortScore") }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "score_asc", children: t("sortScoreAsc") }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "group", children: t("sortGroup") }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "taken_at", children: t("sortTaken") }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "rel_path", children: t("sortPath") })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-muted", children: [
+          total,
+          " ",
+          t("photos")
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: undo.length === 0, onClick: undoLast, children: t("undoAction") })
+      ] })
+    ] }),
+    error !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-error", children: [
+      error,
+      " ",
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", onClick: () => loadPage(0, false), children: t("retry") })
+    ] }),
+    loading && items.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "loading", title: t("loading") }) : items.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      StateCard,
+      {
+        kind: "empty",
+        title: t("reviewEmpty"),
+        action: filter !== "all" || scene !== "all" ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { onClick: () => {
+          setFilter("all");
+          setScene("all");
+        }, children: t("clearFilters") }) : void 0
       }
-    }
-  ), styleNotice !== null && /* @__PURE__ */ h2("div", { className: "pp-toast", "data-kind": "done", "aria-live": "polite" }, /* @__PURE__ */ h2("span", { style: { flex: 1 } }, styleNotice), /* @__PURE__ */ h2(Button, { size: "sm", variant: "ghost", onClick: () => setStyleNotice(null) }, t("close"))));
+    ) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-wall", ref: wallRef, style: { height: totalRows * rowHeight }, children: Array.from({ length: Math.max(0, visibleRange.end - visibleRange.start) }, (_, offset) => {
+        const row = visibleRange.start + offset;
+        const rowItems = items.slice(row * columns, (row + 1) * columns);
+        if (rowItems.length === 0) return null;
+        return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          "div",
+          {
+            className: "pp-wall-row",
+            style: {
+              top: row * rowHeight,
+              gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`
+            },
+            children: rowItems.map((item) => {
+              const sceneText = Array.isArray(item.scenes) ? item.scenes.map((value) => sceneLabel(t, value)).join(" \xB7 ") : "";
+              return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-tile-wrap", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+                  "button",
+                  {
+                    type: "button",
+                    className: `pp-tile${selected.includes(item.id) ? " selected" : ""}`,
+                    title: sceneText === "" ? item.relPath : `${item.relPath} \xB7 ${sceneText}`,
+                    "aria-label": sceneText === "" ? item.relPath : `${item.relPath} \xB7 ${sceneText}`,
+                    onClick: () => openPhoto(item.id),
+                    children: [
+                      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { src: `${item.thumbUrl}?v=${version}`, alt: item.relPath, loading: "lazy" }),
+                      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                        "span",
+                        {
+                          className: "pp-tile-bar",
+                          style: { background: VERDICT_COLORS[item.verdict] ?? "var(--dsw-alias-border-l2)" }
+                        }
+                      ),
+                      item.score !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-tile-score", children: Number(item.score).toFixed(1) }),
+                      sceneText !== "" && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-tile-scenes", children: sceneText }),
+                      item.humanVerdict !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-tile-human", children: verdictLabel(t, item.humanVerdict) })
+                    ]
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                  "input",
+                  {
+                    className: "pp-check",
+                    type: "checkbox",
+                    checked: selected.includes(item.id),
+                    onChange: () => toggle(item.id),
+                    "aria-label": item.relPath
+                  }
+                )
+              ] }, item.id);
+            })
+          },
+          `row-${row}`
+        );
+      }) }),
+      hasMore && wallWidth > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-load-more", ref: sentinelRef, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", variant: "ghost", disabled: loadingMore, onClick: () => {
+        void loadMore();
+      }, children: loadingMore ? t("loading") : t("loadMore") }) })
+    ] }),
+    selected.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-batch", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-muted", children: [
+        t("selectedCount"),
+        " ",
+        selected.length
+      ] }),
+      selected.length >= 1 && selected.length <= 5 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { onClick: () => setExtractingStyle(true), children: t("styleExtractAction") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { onClick: () => decide(selected, "keep"), children: t("keep") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { onClick: () => decide(selected, "maybe"), children: t("maybe") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "danger", onClick: () => decide(selected, "reject"), children: t("reject") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "ghost", onClick: () => setSelected([]), children: t("clearSelection") })
+    ] }),
+    extractingStyle && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      StyleExtractDialog,
+      {
+        t,
+        items: selectedPhotos.map((item) => ({ ...item, projectId })),
+        onClose: () => setExtractingStyle(false),
+        onDone: (result) => {
+          setExtractingStyle(false);
+          const warning = result?.warning !== null && result?.warning !== void 0 ? ` \xB7 ${result.warning}` : "";
+          setStyleNotice(`${t("styleExtracted").replace("{name}", String(result?.preset?.name ?? ""))}${warning}`);
+        }
+      }
+    ),
+    styleNotice !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-toast", "data-kind": "done", "aria-live": "polite", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: { flex: 1 }, children: styleNotice }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", variant: "ghost", onClick: () => setStyleNotice(null), children: t("close") })
+    ] })
+  ] });
 }
 function storedGuide(key) {
   try {
@@ -2877,10 +3009,10 @@ function storeGuide(key, value) {
   }
 }
 function SceneEditor({ t, projectId, photoId, detail, onClose, onSaved }) {
-  const [selected, setSelected] = (0, import_react2.useState)(Array.isArray(detail.scenes) ? detail.scenes : []);
-  const [primary, setPrimary] = (0, import_react2.useState)(detail.primaryScene ?? null);
-  const [busy, setBusy] = (0, import_react2.useState)(false);
-  const [error, setError] = (0, import_react2.useState)(null);
+  const [selected, setSelected] = (0, import_react.useState)(Array.isArray(detail.scenes) ? detail.scenes : []);
+  const [primary, setPrimary] = (0, import_react.useState)(detail.primaryScene ?? null);
+  const [busy, setBusy] = (0, import_react.useState)(false);
+  const [error, setError] = (0, import_react.useState)(null);
   const toggle = (scene) => {
     setSelected((current) => {
       if (current.includes(scene)) {
@@ -2912,25 +3044,42 @@ function SceneEditor({ t, projectId, photoId, detail, onClose, onSaved }) {
       setBusy(false);
     }
   };
-  return /* @__PURE__ */ h2(ModalShell, { title: t("editScenes"), closeLabel: t("close"), onClose }, /* @__PURE__ */ h2("div", { className: "pp-form" }, /* @__PURE__ */ h2("div", { className: "pp-muted" }, t("sceneEditHint")), /* @__PURE__ */ h2("div", { className: "pp-option-group pp-option-group-wrap pp-option-group-scene", role: "group", "aria-label": t("editScenes") }, Object.entries(SCENE_KEYS).map(([scene, key]) => /* @__PURE__ */ h2("label", { key: scene, className: "pp-option" }, /* @__PURE__ */ h2(
-    "input",
-    {
-      type: "checkbox",
-      checked: selected.includes(scene),
-      disabled: busy || !selected.includes(scene) && selected.length >= 3,
-      onChange: () => toggle(scene)
-    }
-  ), t(key)))), /* @__PURE__ */ h2(Field, { label: t("primaryScene") }, selected.length === 0 ? /* @__PURE__ */ h2("div", { className: "pp-muted" }, t("primarySceneEmpty")) : /* @__PURE__ */ h2("div", { className: "pp-option-group pp-option-group-primary", role: "radiogroup", "aria-label": t("primaryScene") }, selected.map((scene) => /* @__PURE__ */ h2("label", { className: "pp-option", key: scene }, /* @__PURE__ */ h2(
-    "input",
-    {
-      type: "radio",
-      name: "primary-scene",
-      value: scene,
-      disabled: busy,
-      checked: (primary ?? selected[0]) === scene,
-      onChange: () => setPrimary(scene)
-    }
-  ), sceneLabel(t, scene))))), /* @__PURE__ */ h2("div", { className: "pp-muted" }, detail.sceneSource === "human" ? t("sceneSourceHuman") : t("sceneSourceAi")), error !== null && /* @__PURE__ */ h2(StateCard, { kind: "error", title: t("errorTitle"), message: error }), /* @__PURE__ */ h2(ActionBar, { end: true }, detail.sceneSource === "human" && /* @__PURE__ */ h2(Button, { variant: "ghost", disabled: busy, onClick: () => save(true) }, t("resetScenes")), /* @__PURE__ */ h2(Button, { disabled: busy, onClick: onClose }, t("cancel")), /* @__PURE__ */ h2(Button, { variant: "primary", disabled: busy, onClick: () => save(false) }, t("saveScenes")))));
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(ModalShell, { title: t("editScenes"), closeLabel: t("close"), onClose, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-form", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-muted", children: t("sceneEditHint") }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-option-group pp-option-group-wrap pp-option-group-scene", role: "group", "aria-label": t("editScenes"), children: Object.entries(SCENE_KEYS).map(([scene, key]) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-option", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        "input",
+        {
+          type: "checkbox",
+          checked: selected.includes(scene),
+          disabled: busy || !selected.includes(scene) && selected.length >= 3,
+          onChange: () => toggle(scene)
+        }
+      ),
+      t(key)
+    ] }, scene)) }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Field, { label: t("primaryScene"), children: selected.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-muted", children: t("primarySceneEmpty") }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-option-group pp-option-group-primary", role: "radiogroup", "aria-label": t("primaryScene"), children: selected.map((scene) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-option", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        "input",
+        {
+          type: "radio",
+          name: "primary-scene",
+          value: scene,
+          disabled: busy,
+          checked: (primary ?? selected[0]) === scene,
+          onChange: () => setPrimary(scene)
+        }
+      ),
+      sceneLabel(t, scene)
+    ] }, scene)) }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-muted", children: detail.sceneSource === "human" ? t("sceneSourceHuman") : t("sceneSourceAi") }),
+    error !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "error", title: t("errorTitle"), message: error }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(ActionBar, { end: true, children: [
+      detail.sceneSource === "human" && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "ghost", disabled: busy, onClick: () => save(true), children: t("resetScenes") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: busy, onClick: onClose, children: t("cancel") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "primary", disabled: busy, onClick: () => save(false), children: t("saveScenes") })
+    ] })
+  ] }) });
 }
 var RECIPE_CONTROLS = [
   { key: "exposureEv", label: "editExposure", min: -2, max: 2, step: 0.05, digits: 2, signed: true, unit: "EV" },
@@ -2974,14 +3123,14 @@ function cropRatioLabel(id, frameAspect, swapped) {
 }
 function CropRatioIcon({ id }) {
   if (id === "free") {
-    return /* @__PURE__ */ h2("span", { className: "pp-crop-ratio-icon pp-crop-ratio-icon-free", "aria-hidden": "true" });
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-crop-ratio-icon pp-crop-ratio-icon-free", "aria-hidden": "true" });
   }
-  return /* @__PURE__ */ h2("span", { className: "pp-crop-ratio-icon", "data-ratio": id, "aria-hidden": "true" });
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-crop-ratio-icon", "data-ratio": id, "aria-hidden": "true" });
 }
 function CropOverlay({ t, crop, frameAspect, aspect, onChange }) {
-  const layerRef = (0, import_react2.useRef)(null);
-  const dragRef = (0, import_react2.useRef)(null);
-  const [dragging, setDragging] = (0, import_react2.useState)(false);
+  const layerRef = (0, import_react.useRef)(null);
+  const dragRef = (0, import_react.useRef)(null);
+  const [dragging, setDragging] = (0, import_react.useState)(false);
   const current = normalizeCrop(crop);
   const start = (handle, event) => {
     event.preventDefault();
@@ -3026,48 +3175,61 @@ function CropOverlay({ t, crop, frameAspect, aspect, onChange }) {
       onChange(resizeCrop(current, handle === "move" ? "se" : handle, dx * step, dy * step, frameAspect, aspect));
     }
   };
-  return /* @__PURE__ */ h2(
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
     "div",
     {
       className: "pp-crop-layer",
       ref: layerRef,
       onPointerMove: move,
       onPointerUp: end,
-      onPointerCancel: end
-    },
-    /* @__PURE__ */ h2("div", { className: "pp-crop-mask", style: { left: 0, right: 0, top: 0, height: `${current.top * 100}%` } }),
-    /* @__PURE__ */ h2("div", { className: "pp-crop-mask", style: { left: 0, right: 0, top: `${(current.top + current.height) * 100}%`, bottom: 0 } }),
-    /* @__PURE__ */ h2("div", { className: "pp-crop-mask", style: { left: 0, width: `${current.left * 100}%`, top: `${current.top * 100}%`, height: `${current.height * 100}%` } }),
-    /* @__PURE__ */ h2("div", { className: "pp-crop-mask", style: { left: `${(current.left + current.width) * 100}%`, right: 0, top: `${current.top * 100}%`, height: `${current.height * 100}%` } }),
-    /* @__PURE__ */ h2(
-      "div",
-      {
-        className: "pp-crop-selection",
-        role: "group",
-        tabIndex: 0,
-        "aria-label": t("cropArea"),
-        style: { left: `${current.left * 100}%`, top: `${current.top * 100}%`, width: `${current.width * 100}%`, height: `${current.height * 100}%` },
-        onPointerDown: (event) => start("move", event),
-        onKeyDown: (event) => nudge(event, "move")
-      },
-      dragging && /* @__PURE__ */ h2("div", { className: "pp-crop-thirds", "aria-hidden": "true" }, /* @__PURE__ */ h2("span", { className: "v", style: { left: "33.333%" } }), /* @__PURE__ */ h2("span", { className: "v", style: { left: "66.666%" } }), /* @__PURE__ */ h2("span", { className: "h", style: { top: "33.333%" } }), /* @__PURE__ */ h2("span", { className: "h", style: { top: "66.666%" } })),
-      CROP_HANDLES.map((handle) => /* @__PURE__ */ h2(
-        "span",
-        {
-          key: handle,
-          className: `pp-crop-handle pp-crop-handle-${handle}`,
-          role: "button",
-          tabIndex: 0,
-          "aria-label": t(CROP_HANDLE_KEYS[handle]),
-          onPointerDown: (event) => start(handle, event),
-          onKeyDown: (event) => nudge(event, handle)
-        }
-      ))
-    )
+      onPointerCancel: end,
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-crop-mask", style: { left: 0, right: 0, top: 0, height: `${current.top * 100}%` } }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-crop-mask", style: { left: 0, right: 0, top: `${(current.top + current.height) * 100}%`, bottom: 0 } }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-crop-mask", style: { left: 0, width: `${current.left * 100}%`, top: `${current.top * 100}%`, height: `${current.height * 100}%` } }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-crop-mask", style: { left: `${(current.left + current.width) * 100}%`, right: 0, top: `${current.top * 100}%`, height: `${current.height * 100}%` } }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+          "div",
+          {
+            className: "pp-crop-selection",
+            role: "group",
+            tabIndex: 0,
+            "aria-label": t("cropArea"),
+            style: { left: `${current.left * 100}%`, top: `${current.top * 100}%`, width: `${current.width * 100}%`, height: `${current.height * 100}%` },
+            onPointerDown: (event) => start("move", event),
+            onKeyDown: (event) => nudge(event, "move"),
+            children: [
+              dragging && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-crop-thirds", "aria-hidden": "true", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "v", style: { left: "33.333%" } }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "v", style: { left: "66.666%" } }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "h", style: { top: "33.333%" } }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "h", style: { top: "66.666%" } })
+              ] }),
+              CROP_HANDLES.map((handle) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                "span",
+                {
+                  className: `pp-crop-handle pp-crop-handle-${handle}`,
+                  role: "button",
+                  tabIndex: 0,
+                  "aria-label": t(CROP_HANDLE_KEYS[handle]),
+                  onPointerDown: (event) => start(handle, event),
+                  onKeyDown: (event) => nudge(event, handle)
+                },
+                handle
+              ))
+            ]
+          }
+        )
+      ]
+    }
   );
 }
 function PresetCard({ name, title, thumb, badge, onClick }) {
-  return /* @__PURE__ */ h2("button", { type: "button", className: "pp-preset-card", title, onClick }, thumb === void 0 ? /* @__PURE__ */ h2("span", { className: "pp-preset-thumb pp-preset-thumb-empty", "aria-hidden": "true" }) : /* @__PURE__ */ h2("img", { className: "pp-preset-thumb", src: thumb, alt: "" }), /* @__PURE__ */ h2("span", { className: "pp-preset-name" }, name), badge !== void 0 && /* @__PURE__ */ h2("span", { className: "pp-preset-badge" }, badge));
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("button", { type: "button", className: "pp-preset-card", title, onClick, children: [
+    thumb === void 0 ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-preset-thumb pp-preset-thumb-empty", "aria-hidden": "true" }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { className: "pp-preset-thumb", src: thumb, alt: "" }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-preset-name", children: name }),
+    badge !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-preset-badge", children: badge })
+  ] });
 }
 var CURVE_TABS = [
   { value: "master", labelKey: "curveMaster", dot: "rgb" },
@@ -3084,8 +3246,8 @@ var CURVE_ACCENTS = {
   luma: "var(--dsw-alias-label-secondary)"
 };
 function CurveEditor({ t, curves, onChange }) {
-  const [channel, setChannel] = (0, import_react2.useState)("master");
-  const [dragging, setDragging] = (0, import_react2.useState)(null);
+  const [channel, setChannel] = (0, import_react.useState)("master");
+  const [dragging, setDragging] = (0, import_react.useState)(null);
   const normalized = normalizeCurves(curves);
   const points = normalized[channel] ?? [];
   const setPoints = (next) => {
@@ -3133,77 +3295,92 @@ function CurveEditor({ t, curves, onChange }) {
     if (index === 0 || index === points.length - 1) return;
     setPoints(points.filter((_, at) => at !== index));
   };
-  return /* @__PURE__ */ h2("div", { className: "pp-curve-editor" }, /* @__PURE__ */ h2("div", { className: "pp-curve-head" }, /* @__PURE__ */ h2("div", { className: "pp-curve-channels", role: "tablist", "aria-label": t("curveChannels") }, CURVE_TABS.map((tab) => /* @__PURE__ */ h2(
-    "button",
-    {
-      key: tab.value,
-      type: "button",
-      role: "tab",
-      "aria-selected": channel === tab.value,
-      className: "pp-curve-channel",
-      onClick: () => setChannel(tab.value)
-    },
-    /* @__PURE__ */ h2("span", { className: `pp-channel-dot pp-channel-dot-${tab.dot}`, "aria-hidden": "true" }),
-    /* @__PURE__ */ h2("span", null, t(tab.labelKey))
-  )))), /* @__PURE__ */ h2("div", { className: "pp-curve-reset-row" }, /* @__PURE__ */ h2(
-    Button,
-    {
-      size: "sm",
-      variant: "ghost",
-      disabled: isIdentityCurve(points),
-      onClick: () => setPoints([[0, 0], [1, 1]])
-    },
-    t("curveResetChannel")
-  ), /* @__PURE__ */ h2(
-    Button,
-    {
-      size: "sm",
-      variant: "ghost",
-      disabled: isIdentityCurves(normalized),
-      onClick: () => onChange(normalizeCurves({}))
-    },
-    t("curveResetAll")
-  )), /* @__PURE__ */ h2(
-    "svg",
-    {
-      className: "pp-curve-graph",
-      viewBox: "0 0 100 100",
-      preserveAspectRatio: "xMidYMid meet",
-      role: "img",
-      "aria-label": t("curveGraphLabel"),
-      style: { "--pp-curve-accent": CURVE_ACCENTS[channel] },
-      onPointerDown: startOnGraph,
-      onPointerMove: movePoint,
-      onPointerUp: endPoint,
-      onPointerCancel: endPoint
-    },
-    /* @__PURE__ */ h2("rect", { x: "0", y: "0", width: "100", height: "100", className: "pp-curve-bg" }),
-    dragging !== null && [25, 50, 75].map((value) => /* @__PURE__ */ h2(import_react2.default.Fragment, { key: value }, /* @__PURE__ */ h2("line", { x1: value, y1: "0", x2: value, y2: "100", className: "pp-curve-grid" }), /* @__PURE__ */ h2("line", { x1: "0", y1: value, x2: "100", y2: value, className: "pp-curve-grid" }))),
-    /* @__PURE__ */ h2("line", { x1: "0", y1: "100", x2: "100", y2: "0", className: "pp-curve-diagonal" }),
-    /* @__PURE__ */ h2("path", { d: curvePath(points), className: "pp-curve-line" }),
-    points.map((point, index) => /* @__PURE__ */ h2(
-      "circle",
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-curve-editor", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-curve-head", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-curve-channels", role: "tablist", "aria-label": t("curveChannels"), children: CURVE_TABS.map((tab) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+      "button",
       {
-        key: index,
-        cx: point[0] * 100,
-        cy: (1 - point[1]) * 100,
-        r: index === 0 || index === points.length - 1 ? 2.2 : 3.2,
-        className: "pp-curve-point",
-        onPointerDown: (event) => startPoint(index, event),
-        onDoubleClick: (event) => {
-          event.stopPropagation();
-          removePoint(index);
-        },
-        onClick: (event) => event.stopPropagation()
+        type: "button",
+        role: "tab",
+        "aria-selected": channel === tab.value,
+        className: "pp-curve-channel",
+        onClick: () => setChannel(tab.value),
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: `pp-channel-dot pp-channel-dot-${tab.dot}`, "aria-hidden": "true" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t(tab.labelKey) })
+        ]
+      },
+      tab.value
+    )) }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-curve-reset-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        Button,
+        {
+          size: "sm",
+          variant: "ghost",
+          disabled: isIdentityCurve(points),
+          onClick: () => setPoints([[0, 0], [1, 1]]),
+          children: t("curveResetChannel")
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        Button,
+        {
+          size: "sm",
+          variant: "ghost",
+          disabled: isIdentityCurves(normalized),
+          onClick: () => onChange(normalizeCurves({})),
+          children: t("curveResetAll")
+        }
+      )
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+      "svg",
+      {
+        className: "pp-curve-graph",
+        viewBox: "0 0 100 100",
+        preserveAspectRatio: "xMidYMid meet",
+        role: "img",
+        "aria-label": t("curveGraphLabel"),
+        style: { "--pp-curve-accent": CURVE_ACCENTS[channel] },
+        onPointerDown: startOnGraph,
+        onPointerMove: movePoint,
+        onPointerUp: endPoint,
+        onPointerCancel: endPoint,
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("rect", { x: "0", y: "0", width: "100", height: "100", className: "pp-curve-bg" }),
+          dragging !== null && [25, 50, 75].map((value) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_react.default.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("line", { x1: value, y1: "0", x2: value, y2: "100", className: "pp-curve-grid" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("line", { x1: "0", y1: value, x2: "100", y2: value, className: "pp-curve-grid" })
+          ] }, value)),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("line", { x1: "0", y1: "100", x2: "100", y2: "0", className: "pp-curve-diagonal" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("path", { d: curvePath(points), className: "pp-curve-line" }),
+          points.map((point, index) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            "circle",
+            {
+              cx: point[0] * 100,
+              cy: (1 - point[1]) * 100,
+              r: index === 0 || index === points.length - 1 ? 2.2 : 3.2,
+              className: "pp-curve-point",
+              onPointerDown: (event) => startPoint(index, event),
+              onDoubleClick: (event) => {
+                event.stopPropagation();
+                removePoint(index);
+              },
+              onClick: (event) => event.stopPropagation()
+            },
+            index
+          ))
+        ]
       }
-    ))
-  ), /* @__PURE__ */ h2("div", { className: "pp-curve-hint" }, t("curveEditHint")));
+    ),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-curve-hint", children: t("curveEditHint") })
+  ] });
 }
 function StyleExtractDialog({ t, items, onClose, onDone }) {
-  const [name, setName] = (0, import_react2.useState)("");
-  const [useAi, setUseAi] = (0, import_react2.useState)(true);
-  const [busy, setBusy] = (0, import_react2.useState)(false);
-  const [error, setError] = (0, import_react2.useState)(null);
+  const [name, setName] = (0, import_react.useState)("");
+  const [useAi, setUseAi] = (0, import_react.useState)(true);
+  const [busy, setBusy] = (0, import_react.useState)(false);
+  const [error, setError] = (0, import_react.useState)(null);
   const submit = async () => {
     if (busy) return;
     setBusy(true);
@@ -3225,40 +3402,53 @@ function StyleExtractDialog({ t, items, onClose, onDone }) {
       setBusy(false);
     }
   };
-  return /* @__PURE__ */ h2(ModalShell, { title: t("styleExtractTitle"), closeLabel: t("close"), onClose }, /* @__PURE__ */ h2("div", { className: "pp-style-dialog" }, /* @__PURE__ */ h2("div", { className: "pp-muted" }, t("styleSampleCount").replace("{n}", String(items.length))), /* @__PURE__ */ h2(Field, { label: t("styleName"), help: t("styleNameHint") }, /* @__PURE__ */ h2(Input, { value: name, maxLength: 80, placeholder: useAi ? t("styleNameAiPlaceholder") : "", onChange: (event) => setName(event.target.value) })), /* @__PURE__ */ h2("label", { className: "pp-check-line" }, /* @__PURE__ */ h2("input", { type: "checkbox", checked: useAi, onChange: (event) => setUseAi(event.target.checked) }), /* @__PURE__ */ h2("span", null, t("styleUseAi"))), /* @__PURE__ */ h2("div", { className: "pp-muted" }, useAi ? t("styleAiHint") : t("styleLocalHint")), error !== null && /* @__PURE__ */ h2(StateCard, { kind: "error", title: t("errorTitle"), message: error }), /* @__PURE__ */ h2(ActionBar, { end: true }, /* @__PURE__ */ h2(Button, { disabled: busy, onClick: onClose }, t("cancel")), /* @__PURE__ */ h2(Button, { variant: "primary", disabled: busy, onClick: () => {
-    void submit();
-  } }, busy ? t("styleExtracting") : t("styleExtractAction")))));
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(ModalShell, { title: t("styleExtractTitle"), closeLabel: t("close"), onClose, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-style-dialog", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-muted", children: t("styleSampleCount").replace("{n}", String(items.length)) }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Field, { label: t("styleName"), help: t("styleNameHint"), children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Input, { value: name, maxLength: 80, placeholder: useAi ? t("styleNameAiPlaceholder") : "", onChange: (event) => setName(event.target.value) }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-check-line", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { type: "checkbox", checked: useAi, onChange: (event) => setUseAi(event.target.checked) }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("styleUseAi") })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-muted", children: useAi ? t("styleAiHint") : t("styleLocalHint") }),
+    error !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "error", title: t("errorTitle"), message: error }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(ActionBar, { end: true, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: busy, onClick: onClose, children: t("cancel") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "primary", disabled: busy, onClick: () => {
+        void submit();
+      }, children: busy ? t("styleExtracting") : t("styleExtractAction") })
+    ] })
+  ] }) });
 }
 function PhotoSingle({ t, projectId, items, photoId, version, onNavigate, onNeedMore, onOpenGroup, onDecide, onClose, onScenesUpdated }) {
-  const [detail, setDetail] = (0, import_react2.useState)(null);
-  const [error, setError] = (0, import_react2.useState)(null);
-  const [showEdited, setShowEdited] = (0, import_react2.useState)(false);
-  const [editedFailed, setEditedFailed] = (0, import_react2.useState)(false);
-  const [showGrid, setShowGrid] = (0, import_react2.useState)(() => storedGuide("photoPicker.gridGuide"));
-  const [showCross, setShowCross] = (0, import_react2.useState)(() => storedGuide("photoPicker.crossGuide"));
-  const [deciding, setDeciding] = (0, import_react2.useState)(false);
-  const [scoring, setScoring] = (0, import_react2.useState)(false);
-  const [scoreError, setScoreError] = (0, import_react2.useState)(null);
-  const [scoreNotice, setScoreNotice] = (0, import_react2.useState)(null);
-  const [sceneEditorOpen, setSceneEditorOpen] = (0, import_react2.useState)(false);
-  const [draftRecipe, setDraftRecipe] = (0, import_react2.useState)(() => defaultRecipe());
-  const [draftPreviewUrl, setDraftPreviewUrl] = (0, import_react2.useState)(null);
-  const [cropEditing, setCropEditing] = (0, import_react2.useState)(false);
-  const [cropFrameUrl, setCropFrameUrl] = (0, import_react2.useState)(null);
-  const [cropFrame, setCropFrame] = (0, import_react2.useState)(null);
-  const [cropEntry, setCropEntry] = (0, import_react2.useState)(null);
-  const [cropRatio, setCropRatio] = (0, import_react2.useState)("free");
-  const [cropSwapped, setCropSwapped] = (0, import_react2.useState)(false);
-  const [recipeBusy, setRecipeBusy] = (0, import_react2.useState)(false);
-  const [recipeError, setRecipeError] = (0, import_react2.useState)(null);
-  const [stylePresets, setStylePresets] = (0, import_react2.useState)([]);
-  const [styleError, setStyleError] = (0, import_react2.useState)(null);
-  const [editGroup, setEditGroup] = (0, import_react2.useState)("info");
-  const [presetThumbs, setPresetThumbs] = (0, import_react2.useState)({});
-  const presetThumbsRef = (0, import_react2.useRef)({});
-  const draftPreviewUrlRef = (0, import_react2.useRef)(null);
-  const cropFrameUrlRef = (0, import_react2.useRef)(null);
-  const cropPanelRef = (0, import_react2.useRef)(null);
+  const [detail, setDetail] = (0, import_react.useState)(null);
+  const [error, setError] = (0, import_react.useState)(null);
+  const [showEdited, setShowEdited] = (0, import_react.useState)(false);
+  const [editedFailed, setEditedFailed] = (0, import_react.useState)(false);
+  const [showGrid, setShowGrid] = (0, import_react.useState)(() => storedGuide("photoPicker.gridGuide"));
+  const [showCross, setShowCross] = (0, import_react.useState)(() => storedGuide("photoPicker.crossGuide"));
+  const [deciding, setDeciding] = (0, import_react.useState)(false);
+  const [scoring, setScoring] = (0, import_react.useState)(false);
+  const [scoreError, setScoreError] = (0, import_react.useState)(null);
+  const [scoreNotice, setScoreNotice] = (0, import_react.useState)(null);
+  const [sceneEditorOpen, setSceneEditorOpen] = (0, import_react.useState)(false);
+  const [draftRecipe, setDraftRecipe] = (0, import_react.useState)(() => defaultRecipe());
+  const [draftPreviewUrl, setDraftPreviewUrl] = (0, import_react.useState)(null);
+  const [cropEditing, setCropEditing] = (0, import_react.useState)(false);
+  const [cropFrameUrl, setCropFrameUrl] = (0, import_react.useState)(null);
+  const [cropFrame, setCropFrame] = (0, import_react.useState)(null);
+  const [cropEntry, setCropEntry] = (0, import_react.useState)(null);
+  const [cropRatio, setCropRatio] = (0, import_react.useState)("free");
+  const [cropSwapped, setCropSwapped] = (0, import_react.useState)(false);
+  const [recipeBusy, setRecipeBusy] = (0, import_react.useState)(false);
+  const [recipeError, setRecipeError] = (0, import_react.useState)(null);
+  const [stylePresets, setStylePresets] = (0, import_react.useState)([]);
+  const [styleError, setStyleError] = (0, import_react.useState)(null);
+  const [editGroup, setEditGroup] = (0, import_react.useState)("info");
+  const [presetThumbs, setPresetThumbs] = (0, import_react.useState)({});
+  const presetThumbsRef = (0, import_react.useRef)({});
+  const draftPreviewUrlRef = (0, import_react.useRef)(null);
+  const cropFrameUrlRef = (0, import_react.useRef)(null);
+  const cropPanelRef = (0, import_react.useRef)(null);
   const draftIsIdentity = isIdentityDraft(draftRecipe);
   const draftCrop = normalizeCrop(draftRecipe?.crop);
   const savedCrop = normalizeCrop(detail?.editRecipe?.crop);
@@ -3280,8 +3470,8 @@ function PhotoSingle({ t, projectId, items, photoId, version, onNavigate, onNeed
     saturation: draftRecipe?.saturation,
     sharpen: draftRecipe?.sharpen
   });
-  const needMoreRef = (0, import_react2.useRef)(onNeedMore);
-  (0, import_react2.useEffect)(() => {
+  const needMoreRef = (0, import_react.useRef)(onNeedMore);
+  (0, import_react.useEffect)(() => {
     needMoreRef.current = onNeedMore;
   }, [onNeedMore]);
   const loadDetail = async () => {
@@ -3314,10 +3504,10 @@ function PhotoSingle({ t, projectId, items, photoId, version, onNavigate, onNeed
       setStyleError(String(cause));
     }
   };
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     void loadStylePresets();
   }, []);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     if (!detail) return;
     const controller = new AbortController();
     const timer = window.setTimeout(async () => {
@@ -3362,11 +3552,11 @@ function PhotoSingle({ t, projectId, items, photoId, version, onNavigate, onNeed
       controller.abort();
     };
   }, [detail?.editSignature, photoId, presetBaseKey, stylePresets]);
-  (0, import_react2.useEffect)(() => () => {
+  (0, import_react.useEffect)(() => () => {
     Object.values(presetThumbsRef.current).forEach((url) => URL.revokeObjectURL(url));
     presetThumbsRef.current = {};
   }, []);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     setDetail(null);
     setShowEdited(false);
     setEditedFailed(false);
@@ -3376,7 +3566,7 @@ function PhotoSingle({ t, projectId, items, photoId, version, onNavigate, onNeed
     setEditGroup("info");
     loadDetail().catch((cause) => setError(String(cause)));
   }, [photoId]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     setDraftRecipe(detail?.editRecipe ? { ...defaultRecipe(), ...detail.editRecipe } : defaultRecipe());
     setRecipeError(null);
   }, [detail?.editSignature, photoId]);
@@ -3540,7 +3730,7 @@ function PhotoSingle({ t, projectId, items, photoId, version, onNavigate, onNeed
     }
     if (next !== void 0) onNavigate(next.id);
   };
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     const onKey = (event) => {
       if (cropEditing) return;
       const target = event.target;
@@ -3556,10 +3746,10 @@ function PhotoSingle({ t, projectId, items, photoId, version, onNavigate, onNeed
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [photoId, index, items, detail, deciding, cropEditing]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     if (cropEditing) cropPanelRef.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
   }, [cropEditing]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     return () => {
       if (draftPreviewUrlRef.current !== null) {
         URL.revokeObjectURL(draftPreviewUrlRef.current);
@@ -3571,7 +3761,7 @@ function PhotoSingle({ t, projectId, items, photoId, version, onNavigate, onNeed
       }
     };
   }, [photoId]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     if (cropEditing) return;
     if (!detail || !draftDirty) {
       if (draftPreviewUrlRef.current !== null) {
@@ -3622,7 +3812,7 @@ function PhotoSingle({ t, projectId, items, photoId, version, onNavigate, onNeed
       controller.abort();
     };
   }, [draftRecipe, draftDirty, draftIsIdentity, detail?.editSignature, photoId, cropEditing]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     if (!cropEditing || !detail || cropBaseIdentity) {
       if (cropFrameUrlRef.current !== null) {
         URL.revokeObjectURL(cropFrameUrlRef.current);
@@ -3661,8 +3851,8 @@ function PhotoSingle({ t, projectId, items, photoId, version, onNavigate, onNeed
       controller.abort();
     };
   }, [cropEditing, cropBaseIdentity, cropBaseKey, detail?.editSignature, photoId]);
-  if (error !== null) return /* @__PURE__ */ h2(StateCard, { kind: "error", title: t("errorTitle"), message: error });
-  if (detail === null) return /* @__PURE__ */ h2(StateCard, { kind: "loading", title: t("loading") });
+  if (error !== null) return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "error", title: t("errorTitle"), message: error });
+  if (detail === null) return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "loading", title: t("loading") });
   const dimensions = detail.dimensions ?? {};
   const recipe = detail.editRecipe ?? null;
   const editedUrl = `/photo-picker/media/edit/${projectId}/${photoId}?v=${version}&e=${detail.editSignature ?? "none"}`;
@@ -3673,186 +3863,355 @@ function PhotoSingle({ t, projectId, items, photoId, version, onNavigate, onNeed
   const cropSrc = cropFrameUrl ?? `${detail.previewUrl}?v=${version}`;
   const stageSrc = cropEditing ? cropSrc : imageSrc;
   const sceneText = Array.isArray(detail.scenes) ? detail.scenes.map((scene) => sceneLabel(t, scene)).join(" \xB7 ") : "";
-  return /* @__PURE__ */ h2("section", { className: "pp-single" }, /* @__PURE__ */ h2("div", { className: "pp-single-head" }, /* @__PURE__ */ h2(BackButton, { label: t("backToWall"), onClick: onClose }), detail.group !== void 0 && /* @__PURE__ */ h2(Button, { onClick: () => onOpenGroup(detail.group.id) }, t("groupCompare")), /* @__PURE__ */ h2("span", { className: "pp-chip" }, index + 1, " / ", items.length), /* @__PURE__ */ h2("span", { className: "pp-pill", "data-tone": detail.verdict }, verdictLabel(t, detail.verdict)), detail.score !== null && /* @__PURE__ */ h2("span", { className: "pp-chip" }, t("scoreLabel"), " ", detail.score), /* @__PURE__ */ h2("span", { className: "pp-muted", style: { marginLeft: "auto" } }, detail.relPath)), /* @__PURE__ */ h2("div", { className: "pp-single-body" }, /* @__PURE__ */ h2("div", { className: "pp-single-visual" }, /* @__PURE__ */ h2("div", { className: `pp-stage${cropEditing ? " pp-stage-cropping" : ""}` }, /* @__PURE__ */ h2("div", { className: "pp-stage-frame" }, /* @__PURE__ */ h2(
-    "img",
-    {
-      src: stageSrc,
-      alt: detail.relPath,
-      onLoad: cropEditing ? onCropFrameLoad : void 0,
-      onError: () => {
-        if (showingEdited && !cropEditing) setEditedFailed(true);
-      }
-    }
-  ), !cropEditing && sceneText !== "" && /* @__PURE__ */ h2("span", { className: "pp-stage-scenes", title: sceneText }, sceneText), cropEditing && /* @__PURE__ */ h2(
-    CropOverlay,
-    {
-      t,
-      crop: draftRecipe.crop,
-      frameAspect,
-      aspect: cropAspect,
-      onChange: (crop) => {
-        setShowEdited(true);
-        setDraftRecipe((current) => ({ ...current, crop }));
-      }
-    }
-  ), !cropEditing && showGrid && /* @__PURE__ */ h2("div", { className: "pp-guide pp-guide-grid", "aria-hidden": "true" }, /* @__PURE__ */ h2("span", { className: "v", style: { left: "33.333%" } }), /* @__PURE__ */ h2("span", { className: "v", style: { left: "66.666%" } }), /* @__PURE__ */ h2("span", { className: "h", style: { top: "33.333%" } }), /* @__PURE__ */ h2("span", { className: "h", style: { top: "66.666%" } })), !cropEditing && showCross && /* @__PURE__ */ h2("div", { className: "pp-guide pp-guide-cross", "aria-hidden": "true" }, /* @__PURE__ */ h2("span", { className: "v", style: { left: "50%" } }), /* @__PURE__ */ h2("span", { className: "h", style: { top: "50%" } })), !cropEditing && /* @__PURE__ */ h2("div", { className: "pp-stage-tools" }, /* @__PURE__ */ h2(
-    "button",
-    {
-      type: "button",
-      className: "pp-tool-btn",
-      "aria-pressed": showGrid,
-      onClick: () => {
-        const next = !showGrid;
-        setShowGrid(next);
-        storeGuide("photoPicker.gridGuide", next);
-      }
-    },
-    t("gridGuide")
-  ), /* @__PURE__ */ h2(
-    "button",
-    {
-      type: "button",
-      className: "pp-tool-btn",
-      "aria-pressed": showCross,
-      onClick: () => {
-        const next = !showCross;
-        setShowCross(next);
-        storeGuide("photoPicker.crossGuide", next);
-      }
-    },
-    t("crossGuide")
-  )), !cropEditing && canCompare && /* @__PURE__ */ h2(
-    "button",
-    {
-      type: "button",
-      className: "pp-photo-badge",
-      "aria-pressed": showingEdited,
-      title: t("editToggleHint"),
-      onClick: () => setShowEdited((value) => !value)
-    },
-    showingEdited ? t("editAfter") : t("editBefore")
-  ))), cropEditing && /* @__PURE__ */ h2("div", { className: "pp-crop-panel", ref: cropPanelRef }, /* @__PURE__ */ h2("div", { className: "pp-crop-panel-head" }, /* @__PURE__ */ h2("strong", null, t("cropTitle")), /* @__PURE__ */ h2("span", { className: "pp-muted" }, t("cropHint"))), /* @__PURE__ */ h2("label", { className: "pp-crop-angle" }, /* @__PURE__ */ h2("span", null, t("editRotate")), /* @__PURE__ */ h2(
-    "input",
-    {
-      className: "pp-crop-angle-range",
-      type: "range",
-      min: -5,
-      max: 5,
-      step: 0.1,
-      value: Number(draftRecipe?.rotate ?? 0),
-      onChange: (event) => setRecipeField("rotate", Number(event.target.value))
-    }
-  ), /* @__PURE__ */ h2("span", { className: "pp-crop-angle-value" }, Number(draftRecipe?.rotate ?? 0).toFixed(1), "\xB0")), /* @__PURE__ */ h2("div", { className: "pp-crop-ratios" }, CROP_RATIOS.map((preset) => /* @__PURE__ */ h2(
-    "button",
-    {
-      type: "button",
-      key: preset.id,
-      className: `pp-crop-ratio${cropRatio === preset.id ? " active" : ""}`,
-      onClick: () => applyCropRatio(preset.id)
-    },
-    /* @__PURE__ */ h2(CropRatioIcon, { id: preset.id }),
-    /* @__PURE__ */ h2("span", null, preset.id === "free" ? t("cropFree") : preset.id === "original" ? t("cropOriginal") : cropRatioLabel(preset.id, frameAspect, cropSwapped))
-  ))), /* @__PURE__ */ h2("div", { className: "pp-crop-actions" }, /* @__PURE__ */ h2("button", { type: "button", className: "pp-crop-action", onClick: cancelCrop }, /* @__PURE__ */ h2("svg", { width: "16", height: "16", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true" }, /* @__PURE__ */ h2("path", { d: "m4 4 8 8M12 4l-8 8", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round" })), /* @__PURE__ */ h2("span", null, t("cropCancel"))), /* @__PURE__ */ h2("button", { type: "button", className: "pp-crop-action", disabled: cropRatio === "free" || cropRatio === "original" || cropRatio === "1:1", onClick: swapCropAspect }, /* @__PURE__ */ h2("span", { className: "pp-crop-action-glyph" }, "\u21C4"), /* @__PURE__ */ h2("span", null, t("cropSwap"))), /* @__PURE__ */ h2("button", { type: "button", className: "pp-crop-action pp-crop-action-primary", onClick: completeCrop }, /* @__PURE__ */ h2("svg", { width: "16", height: "16", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true" }, /* @__PURE__ */ h2("path", { d: "m3.2 8.4 3 3 6.6-7", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round", strokeLinejoin: "round" })), /* @__PURE__ */ h2("span", null, t("cropFinish")))))), /* @__PURE__ */ h2("aside", { className: "pp-card pp-panel pp-single-panel" }, /* @__PURE__ */ h2("div", { className: "pp-row", style: { gap: 6 } }, /* @__PURE__ */ h2(Button, { style: { flex: 1 }, disabled: deciding || scoring, onClick: () => decide("keep") }, t("keep")), /* @__PURE__ */ h2(Button, { style: { flex: 1 }, disabled: deciding || scoring, onClick: () => decide("maybe") }, t("maybe")), /* @__PURE__ */ h2(Button, { variant: "danger", style: { flex: 1 }, disabled: deciding || scoring, onClick: () => decide("reject") }, t("reject"))), /* @__PURE__ */ h2("div", { className: "pp-row", style: { justifyContent: "space-between" } }, /* @__PURE__ */ h2("div", { className: "pp-row", style: { gap: 6 } }, /* @__PURE__ */ h2(Button, { size: "sm", onClick: () => setSceneEditorOpen(true) }, t("editScenes")), /* @__PURE__ */ h2(
-    Button,
-    {
-      size: "sm",
-      disabled: scoring || deciding || cropEditing || draftDirty,
-      title: draftDirty ? t("scoreSaveFirst") : void 0,
-      onClick: () => {
-        void runScore();
-      }
-    },
-    scoring ? t("aiScoring") : detail.score === null || detail.score === void 0 ? t("aiScore") : t("aiRescore")
-  )), recipe !== null && /* @__PURE__ */ h2("span", { className: "pp-chip" }, detail.editSource === "human" ? t("editRecipeHuman") : t("editRecipeAi"))), scoreNotice !== null && /* @__PURE__ */ h2("div", { className: "pp-score-notice", role: "status" }, scoreNotice), scoreError !== null && /* @__PURE__ */ h2(StateCard, { kind: "error", title: t("errorTitle"), message: scoreError }), /* @__PURE__ */ h2(
-    Tabs,
-    {
-      label: t("editTools"),
-      items: [
-        { value: "info", label: t("editToolInfo"), disabled: cropEditing },
-        { value: "basic", label: t("editToolBasic") },
-        { value: "curves", label: t("editToolCurves"), disabled: cropEditing },
-        { value: "presets", label: t("editToolPresets"), disabled: cropEditing }
-      ],
-      value: editGroup,
-      onChange: setEditGroup
-    }
-  ), /* @__PURE__ */ h2("div", { className: "pp-edit-group" }, editGroup === "basic" && /* @__PURE__ */ h2(Fragment2, null, recipe === null && /* @__PURE__ */ h2("div", { className: "pp-muted" }, t("editNoRecipe")), /* @__PURE__ */ h2("div", { className: "pp-recipe-editor-grid" }, RECIPE_CONTROLS.filter((control) => !(cropEditing && control.key === "rotate")).map((control) => {
-    const value = Number(draftRecipe?.[control.key] ?? 0);
-    const display = `${control.signed && value > 0 ? "+" : ""}${value.toFixed(control.digits)}${control.unit}`;
-    return /* @__PURE__ */ h2("label", { className: "pp-recipe-control", key: control.key }, /* @__PURE__ */ h2("span", { className: "pp-recipe-control-head" }, /* @__PURE__ */ h2("span", null, t(control.label)), /* @__PURE__ */ h2("span", { className: "pp-recipe-value" }, display)), /* @__PURE__ */ h2(
-      "input",
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { className: "pp-single", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-single-head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(BackButton, { label: t("backToWall"), onClick: onClose }),
+      detail.group !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { onClick: () => onOpenGroup(detail.group.id), children: t("groupCompare") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-chip", children: [
+        index + 1,
+        " / ",
+        items.length
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-pill", "data-tone": detail.verdict, children: verdictLabel(t, detail.verdict) }),
+      detail.score !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-chip", children: [
+        t("scoreLabel"),
+        " ",
+        detail.score
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-muted", style: { marginLeft: "auto" }, children: detail.relPath })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-single-body", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-single-visual", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: `pp-stage${cropEditing ? " pp-stage-cropping" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-stage-frame", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            "img",
+            {
+              src: stageSrc,
+              alt: detail.relPath,
+              onLoad: cropEditing ? onCropFrameLoad : void 0,
+              onError: () => {
+                if (showingEdited && !cropEditing) setEditedFailed(true);
+              }
+            }
+          ),
+          !cropEditing && sceneText !== "" && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-stage-scenes", title: sceneText, children: sceneText }),
+          cropEditing && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            CropOverlay,
+            {
+              t,
+              crop: draftRecipe.crop,
+              frameAspect,
+              aspect: cropAspect,
+              onChange: (crop) => {
+                setShowEdited(true);
+                setDraftRecipe((current) => ({ ...current, crop }));
+              }
+            }
+          ),
+          !cropEditing && showGrid && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-guide pp-guide-grid", "aria-hidden": "true", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "v", style: { left: "33.333%" } }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "v", style: { left: "66.666%" } }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "h", style: { top: "33.333%" } }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "h", style: { top: "66.666%" } })
+          ] }),
+          !cropEditing && showCross && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-guide pp-guide-cross", "aria-hidden": "true", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "v", style: { left: "50%" } }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "h", style: { top: "50%" } })
+          ] }),
+          !cropEditing && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-stage-tools", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "pp-tool-btn",
+                "aria-pressed": showGrid,
+                onClick: () => {
+                  const next = !showGrid;
+                  setShowGrid(next);
+                  storeGuide("photoPicker.gridGuide", next);
+                },
+                children: t("gridGuide")
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+              "button",
+              {
+                type: "button",
+                className: "pp-tool-btn",
+                "aria-pressed": showCross,
+                onClick: () => {
+                  const next = !showCross;
+                  setShowCross(next);
+                  storeGuide("photoPicker.crossGuide", next);
+                },
+                children: t("crossGuide")
+              }
+            )
+          ] }),
+          !cropEditing && canCompare && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            "button",
+            {
+              type: "button",
+              className: "pp-photo-badge",
+              "aria-pressed": showingEdited,
+              title: t("editToggleHint"),
+              onClick: () => setShowEdited((value) => !value),
+              children: showingEdited ? t("editAfter") : t("editBefore")
+            }
+          )
+        ] }) }),
+        cropEditing && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-crop-panel", ref: cropPanelRef, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-crop-panel-head", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: t("cropTitle") }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-muted", children: t("cropHint") })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-crop-angle", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("editRotate") }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+              "input",
+              {
+                className: "pp-crop-angle-range",
+                type: "range",
+                min: -5,
+                max: 5,
+                step: 0.1,
+                value: Number(draftRecipe?.rotate ?? 0),
+                onChange: (event) => setRecipeField("rotate", Number(event.target.value))
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-crop-angle-value", children: [
+              Number(draftRecipe?.rotate ?? 0).toFixed(1),
+              "\xB0"
+            ] })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-crop-ratios", children: CROP_RATIOS.map((preset) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+            "button",
+            {
+              type: "button",
+              className: `pp-crop-ratio${cropRatio === preset.id ? " active" : ""}`,
+              onClick: () => applyCropRatio(preset.id),
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(CropRatioIcon, { id: preset.id }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: preset.id === "free" ? t("cropFree") : preset.id === "original" ? t("cropOriginal") : cropRatioLabel(preset.id, frameAspect, cropSwapped) })
+              ]
+            },
+            preset.id
+          )) }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-crop-actions", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("button", { type: "button", className: "pp-crop-action", onClick: cancelCrop, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("svg", { width: "16", height: "16", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("path", { d: "m4 4 8 8M12 4l-8 8", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round" }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("cropCancel") })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("button", { type: "button", className: "pp-crop-action", disabled: cropRatio === "free" || cropRatio === "original" || cropRatio === "1:1", onClick: swapCropAspect, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-crop-action-glyph", children: "\u21C4" }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("cropSwap") })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("button", { type: "button", className: "pp-crop-action pp-crop-action-primary", onClick: completeCrop, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("svg", { width: "16", height: "16", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("path", { d: "m3.2 8.4 3 3 6.6-7", stroke: "currentColor", strokeWidth: "1.7", strokeLinecap: "round", strokeLinejoin: "round" }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("cropFinish") })
+            ] })
+          ] })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("aside", { className: "pp-card pp-panel pp-single-panel", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", style: { gap: 6 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { style: { flex: 1 }, disabled: deciding || scoring, onClick: () => decide("keep"), children: t("keep") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { style: { flex: 1 }, disabled: deciding || scoring, onClick: () => decide("maybe"), children: t("maybe") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "danger", style: { flex: 1 }, disabled: deciding || scoring, onClick: () => decide("reject"), children: t("reject") })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", style: { justifyContent: "space-between" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", style: { gap: 6 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", onClick: () => setSceneEditorOpen(true), children: t("editScenes") }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+              Button,
+              {
+                size: "sm",
+                disabled: scoring || deciding || cropEditing || draftDirty,
+                title: draftDirty ? t("scoreSaveFirst") : void 0,
+                onClick: () => {
+                  void runScore();
+                },
+                children: scoring ? t("aiScoring") : detail.score === null || detail.score === void 0 ? t("aiScore") : t("aiRescore")
+              }
+            )
+          ] }),
+          recipe !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-chip", children: detail.editSource === "human" ? t("editRecipeHuman") : t("editRecipeAi") })
+        ] }),
+        scoreNotice !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-score-notice", role: "status", children: scoreNotice }),
+        scoreError !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "error", title: t("errorTitle"), message: scoreError }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          Tabs,
+          {
+            label: t("editTools"),
+            items: [
+              { value: "info", label: t("editToolInfo"), disabled: cropEditing },
+              { value: "basic", label: t("editToolBasic") },
+              { value: "curves", label: t("editToolCurves"), disabled: cropEditing },
+              { value: "presets", label: t("editToolPresets"), disabled: cropEditing }
+            ],
+            value: editGroup,
+            onChange: setEditGroup
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-edit-group", children: [
+          editGroup === "basic" && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+            recipe === null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-muted", children: t("editNoRecipe") }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-recipe-editor-grid", children: RECIPE_CONTROLS.filter((control) => !(cropEditing && control.key === "rotate")).map((control) => {
+              const value = Number(draftRecipe?.[control.key] ?? 0);
+              const display = `${control.signed && value > 0 ? "+" : ""}${value.toFixed(control.digits)}${control.unit}`;
+              return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-recipe-control", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-recipe-control-head", children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t(control.label) }),
+                  /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-recipe-value", children: display })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                  "input",
+                  {
+                    className: "pp-range",
+                    type: "range",
+                    min: control.min,
+                    max: control.max,
+                    step: control.step,
+                    value,
+                    onChange: (event) => setRecipeField(control.key, Number(event.target.value))
+                  }
+                )
+              ] }, control.key);
+            }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-crop-summary", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-muted", children: [
+                t("editRecipeCropReadonly"),
+                "\uFF1A",
+                draftCrop.width === 1 && draftCrop.height === 1 ? t("editCropNone") : `${Math.round(draftCrop.width * 100)}% \xD7 ${Math.round(draftCrop.height * 100)}% \xB7 ${t("editCropLeft")} ${Math.round(draftCrop.left * 100)}% \xB7 ${t("editCropTop")} ${Math.round(draftCrop.top * 100)}%`
+              ] }),
+              !cropEditing && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", onClick: enterCrop, children: t("cropEdit") })
+            ] })
+          ] }),
+          editGroup === "curves" && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-curve-section", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-section-head", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-section-title", children: t("curveTitle") }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-muted", children: t("curveHint") })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(CurveEditor, { t, curves: draftRecipe?.curves, onChange: applyCurves })
+          ] }),
+          editGroup === "presets" && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-curve-preset-block", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-muted", children: t("curveBuiltinPresets") }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-preset-grid", children: BUILTIN_CURVE_PRESETS.map((preset) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                PresetCard,
+                {
+                  name: t(preset.nameKey),
+                  title: t(preset.descriptionKey),
+                  thumb: presetThumbs[preset.id],
+                  onClick: () => applyCurves(preset.curves)
+                },
+                preset.id
+              )) })
+            ] }),
+            stylePresets.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-curve-preset-block", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-muted", children: t("curveMyPresets") }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-preset-grid", children: stylePresets.map((preset) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-preset-card-wrap", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                  PresetCard,
+                  {
+                    name: preset.name,
+                    title: preset.description || preset.name,
+                    thumb: presetThumbs[`style:${preset.id}`],
+                    badge: preset.analysis?.source === "ai" ? t("styleSourceAi") : t("styleSourceLocal"),
+                    onClick: () => applyCurves(preset.curves, preset.saturation)
+                  }
+                ),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", variant: "ghost", onClick: () => {
+                  void removeStylePreset(preset.id);
+                }, children: t("deleteTemplate") })
+              ] }, preset.id)) })
+            ] }),
+            styleError !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-muted", children: styleError }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-muted", children: t("editPresetsHint") })
+          ] }),
+          editGroup === "info" && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-meters", children: Object.keys(DIMENSION_LABELS).map((key) => {
+              const value = dimensions[key];
+              return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-meter", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-muted", children: t(DIMENSION_LABELS[key]) }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-meter-track", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-meter-fill", style: { width: `${Math.max(0, Math.min(10, value ?? 0)) * 10}%` } }) }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: value === null || value === void 0 ? "\u2014" : value })
+              ] }, key);
+            }) }),
+            detail.subject !== null && detail.subject !== void 0 && detail.subject !== "" && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-section-title", style: { marginBottom: 4 }, children: t("subject") }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-subject", children: detail.subject })
+            ] }),
+            detail.caption !== null && detail.caption !== void 0 && detail.caption !== "" && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-section-title", style: { marginBottom: 4 }, children: t("caption") }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-caption", children: detail.caption })
+            ] }),
+            detail.reason !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-section-title", style: { marginBottom: 4 }, children: t("reason") }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-reason", children: detail.reason })
+            ] }),
+            (detail.postProcessing ?? []).length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-section-title", style: { marginBottom: 6 }, children: t("postProcessing") }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-chips", children: detail.postProcessing.map((code) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-chip", children: postProcessingLabel(t, code) }, code)) })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-kbd", children: t("keyboardHint") }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-muted", children: [
+              detail.width,
+              " \xD7 ",
+              detail.height,
+              detail.group !== void 0 ? ` \xB7 ${t("groupRank").replace("{rank}", String(detail.group.rank)).replace("{size}", String(detail.group.size))}` : ""
+            ] })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-edit-footer", children: [
+          recipeError !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "error", title: t("errorTitle"), message: recipeError }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-recipe-actions", children: [
+            detail.editSource === "human" && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "ghost", disabled: recipeBusy, onClick: () => {
+              void resetRecipe();
+            }, children: t("editRecipeReset") }),
+            !cropEditing && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+              Button,
+              {
+                variant: "primary",
+                size: "sm",
+                disabled: recipeBusy || !draftDirty,
+                onClick: () => {
+                  void saveRecipe();
+                },
+                children: t("editRecipeSave")
+              }
+            )
+          ] })
+        ] })
+      ] })
+    ] }),
+    sceneEditorOpen && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      SceneEditor,
       {
-        className: "pp-range",
-        type: "range",
-        min: control.min,
-        max: control.max,
-        step: control.step,
-        value,
-        onChange: (event) => setRecipeField(control.key, Number(event.target.value))
+        t,
+        projectId,
+        photoId,
+        detail,
+        onClose: () => setSceneEditorOpen(false),
+        onSaved: async () => {
+          await loadDetail();
+          await onScenesUpdated?.();
+        }
       }
-    ));
-  })), /* @__PURE__ */ h2("div", { className: "pp-crop-summary" }, /* @__PURE__ */ h2("span", { className: "pp-muted" }, t("editRecipeCropReadonly"), "\uFF1A", draftCrop.width === 1 && draftCrop.height === 1 ? t("editCropNone") : `${Math.round(draftCrop.width * 100)}% \xD7 ${Math.round(draftCrop.height * 100)}% \xB7 ${t("editCropLeft")} ${Math.round(draftCrop.left * 100)}% \xB7 ${t("editCropTop")} ${Math.round(draftCrop.top * 100)}%`), !cropEditing && /* @__PURE__ */ h2(Button, { size: "sm", onClick: enterCrop }, t("cropEdit")))), editGroup === "curves" && /* @__PURE__ */ h2("div", { className: "pp-curve-section" }, /* @__PURE__ */ h2("div", { className: "pp-section-head" }, /* @__PURE__ */ h2("div", { className: "pp-section-title" }, t("curveTitle")), /* @__PURE__ */ h2("span", { className: "pp-muted" }, t("curveHint"))), /* @__PURE__ */ h2(CurveEditor, { t, curves: draftRecipe?.curves, onChange: applyCurves })), editGroup === "presets" && /* @__PURE__ */ h2(Fragment2, null, /* @__PURE__ */ h2("div", { className: "pp-curve-preset-block" }, /* @__PURE__ */ h2("div", { className: "pp-muted" }, t("curveBuiltinPresets")), /* @__PURE__ */ h2("div", { className: "pp-preset-grid" }, BUILTIN_CURVE_PRESETS.map((preset) => /* @__PURE__ */ h2(
-    PresetCard,
-    {
-      key: preset.id,
-      name: t(preset.nameKey),
-      title: t(preset.descriptionKey),
-      thumb: presetThumbs[preset.id],
-      onClick: () => applyCurves(preset.curves)
-    }
-  )))), stylePresets.length > 0 && /* @__PURE__ */ h2("div", { className: "pp-curve-preset-block" }, /* @__PURE__ */ h2("div", { className: "pp-muted" }, t("curveMyPresets")), /* @__PURE__ */ h2("div", { className: "pp-preset-grid" }, stylePresets.map((preset) => /* @__PURE__ */ h2("div", { className: "pp-preset-card-wrap", key: preset.id }, /* @__PURE__ */ h2(
-    PresetCard,
-    {
-      name: preset.name,
-      title: preset.description || preset.name,
-      thumb: presetThumbs[`style:${preset.id}`],
-      badge: preset.analysis?.source === "ai" ? t("styleSourceAi") : t("styleSourceLocal"),
-      onClick: () => applyCurves(preset.curves, preset.saturation)
-    }
-  ), /* @__PURE__ */ h2(Button, { size: "sm", variant: "ghost", onClick: () => {
-    void removeStylePreset(preset.id);
-  } }, t("deleteTemplate")))))), styleError !== null && /* @__PURE__ */ h2("div", { className: "pp-muted" }, styleError), /* @__PURE__ */ h2("div", { className: "pp-muted" }, t("editPresetsHint"))), editGroup === "info" && /* @__PURE__ */ h2(Fragment2, null, /* @__PURE__ */ h2("div", { className: "pp-meters" }, Object.keys(DIMENSION_LABELS).map((key) => {
-    const value = dimensions[key];
-    return /* @__PURE__ */ h2("div", { key, className: "pp-meter" }, /* @__PURE__ */ h2("span", { className: "pp-muted" }, t(DIMENSION_LABELS[key])), /* @__PURE__ */ h2("div", { className: "pp-meter-track" }, /* @__PURE__ */ h2("div", { className: "pp-meter-fill", style: { width: `${Math.max(0, Math.min(10, value ?? 0)) * 10}%` } })), /* @__PURE__ */ h2("span", null, value === null || value === void 0 ? "\u2014" : value));
-  })), detail.subject !== null && detail.subject !== void 0 && detail.subject !== "" && /* @__PURE__ */ h2("div", null, /* @__PURE__ */ h2("div", { className: "pp-section-title", style: { marginBottom: 4 } }, t("subject")), /* @__PURE__ */ h2("div", { className: "pp-subject" }, detail.subject)), detail.caption !== null && detail.caption !== void 0 && detail.caption !== "" && /* @__PURE__ */ h2("div", null, /* @__PURE__ */ h2("div", { className: "pp-section-title", style: { marginBottom: 4 } }, t("caption")), /* @__PURE__ */ h2("div", { className: "pp-caption" }, detail.caption)), detail.reason !== null && /* @__PURE__ */ h2("div", null, /* @__PURE__ */ h2("div", { className: "pp-section-title", style: { marginBottom: 4 } }, t("reason")), /* @__PURE__ */ h2("div", { className: "pp-reason" }, detail.reason)), (detail.postProcessing ?? []).length > 0 && /* @__PURE__ */ h2("div", null, /* @__PURE__ */ h2("div", { className: "pp-section-title", style: { marginBottom: 6 } }, t("postProcessing")), /* @__PURE__ */ h2("div", { className: "pp-chips" }, detail.postProcessing.map((code) => /* @__PURE__ */ h2("span", { key: code, className: "pp-chip" }, postProcessingLabel(t, code))))), /* @__PURE__ */ h2("div", { className: "pp-kbd" }, t("keyboardHint")), /* @__PURE__ */ h2("div", { className: "pp-muted" }, detail.width, " \xD7 ", detail.height, detail.group !== void 0 ? ` \xB7 ${t("groupRank").replace("{rank}", String(detail.group.rank)).replace("{size}", String(detail.group.size))}` : ""))), /* @__PURE__ */ h2("div", { className: "pp-edit-footer" }, recipeError !== null && /* @__PURE__ */ h2(StateCard, { kind: "error", title: t("errorTitle"), message: recipeError }), /* @__PURE__ */ h2("div", { className: "pp-recipe-actions" }, detail.editSource === "human" && /* @__PURE__ */ h2(Button, { variant: "ghost", disabled: recipeBusy, onClick: () => {
-    void resetRecipe();
-  } }, t("editRecipeReset")), !cropEditing && /* @__PURE__ */ h2(
-    Button,
-    {
-      variant: "primary",
-      size: "sm",
-      disabled: recipeBusy || !draftDirty,
-      onClick: () => {
-        void saveRecipe();
-      }
-    },
-    t("editRecipeSave")
-  ))))), sceneEditorOpen && /* @__PURE__ */ h2(
-    SceneEditor,
-    {
-      t,
-      projectId,
-      photoId,
-      detail,
-      onClose: () => setSceneEditorOpen(false),
-      onSaved: async () => {
-        await loadDetail();
-        await onScenesUpdated?.();
-      }
-    }
-  ));
+    )
+  ] });
 }
 function ExportDialog({ t, projectId, onClose, onDone }) {
-  const [dest, setDest] = (0, import_react2.useState)("");
-  const [buckets, setBuckets] = (0, import_react2.useState)(["keep", "maybe"]);
-  const [mode, setMode] = (0, import_react2.useState)("hardlink");
-  const [applyEdits, setApplyEdits] = (0, import_react2.useState)(false);
-  const [preview, setPreview] = (0, import_react2.useState)(null);
-  const [result, setResult] = (0, import_react2.useState)(null);
-  const [busy, setBusy] = (0, import_react2.useState)(false);
-  const [running, setRunning] = (0, import_react2.useState)(false);
-  const [choosing, setChoosing] = (0, import_react2.useState)(false);
-  const [error, setError] = (0, import_react2.useState)(null);
+  const [dest, setDest] = (0, import_react.useState)("");
+  const [buckets, setBuckets] = (0, import_react.useState)(["keep", "maybe"]);
+  const [mode, setMode] = (0, import_react.useState)("hardlink");
+  const [applyEdits, setApplyEdits] = (0, import_react.useState)(false);
+  const [preview, setPreview] = (0, import_react.useState)(null);
+  const [result, setResult] = (0, import_react.useState)(null);
+  const [busy, setBusy] = (0, import_react.useState)(false);
+  const [running, setRunning] = (0, import_react.useState)(false);
+  const [choosing, setChoosing] = (0, import_react.useState)(false);
+  const [error, setError] = (0, import_react.useState)(null);
   const progress = useVirtualExportProgress(running, preview);
   const toggleBucket = (bucket) => setBuckets((current) => current.includes(bucket) ? current.filter((item) => item !== bucket) : [...current, bucket]);
   const toggleEdits = (checked) => {
@@ -3893,38 +4252,121 @@ function ExportDialog({ t, projectId, onClose, onDone }) {
       setRunning(false);
     }
   };
-  return /* @__PURE__ */ h2(ModalShell, { title: t("exportTitle"), closeLabel: t("close"), onClose }, /* @__PURE__ */ h2("div", { className: "pp-form" }, /* @__PURE__ */ h2("label", { className: "pp-field" }, /* @__PURE__ */ h2("span", null, t("exportDest")), /* @__PURE__ */ h2("div", { className: "pp-row", style: { alignItems: "stretch" } }, /* @__PURE__ */ h2(
-    "input",
-    {
-      value: dest,
-      onChange: (event) => setDest(event.target.value),
-      placeholder: t("destPlaceholder"),
-      className: "pp-input",
-      style: { flex: 1 }
-    }
-  ), /* @__PURE__ */ h2(Button, { disabled: choosing, onClick: choose }, choosing ? t("choosingFolder") : t("exportChoose")))), /* @__PURE__ */ h2("div", { className: "pp-export-fields" }, /* @__PURE__ */ h2("span", { className: "pp-export-label" }, t("exportBuckets")), /* @__PURE__ */ h2("div", { className: "pp-option-group" }, ["keep", "maybe", "reject"].map((bucket) => /* @__PURE__ */ h2("label", { key: bucket, className: "pp-option" }, /* @__PURE__ */ h2("input", { type: "checkbox", checked: buckets.includes(bucket), onChange: () => toggleBucket(bucket) }), verdictLabel(t, bucket)))), /* @__PURE__ */ h2("span", { className: "pp-export-label" }, t("exportMode")), /* @__PURE__ */ h2("div", { className: "pp-option-group", role: "radiogroup", "aria-label": t("exportMode") }, /* @__PURE__ */ h2("label", { className: "pp-option" }, /* @__PURE__ */ h2("input", { type: "radio", name: "project-export-mode", value: "hardlink", disabled: applyEdits, checked: !applyEdits && mode === "hardlink", onChange: () => setMode("hardlink") }), t("exportHardlink")), /* @__PURE__ */ h2("label", { className: "pp-option" }, /* @__PURE__ */ h2("input", { type: "radio", name: "project-export-mode", value: "copy", disabled: applyEdits, checked: applyEdits || mode === "copy", onChange: () => setMode("copy") }), t("exportCopy"))), /* @__PURE__ */ h2("span", { className: "pp-export-label", "aria-hidden": "true" }), /* @__PURE__ */ h2("div", { className: "pp-option-group pp-option-group-span" }, /* @__PURE__ */ h2("label", { className: "pp-option" }, /* @__PURE__ */ h2("input", { type: "checkbox", checked: applyEdits, onChange: (event) => toggleEdits(event.target.checked) }), t("editExport")))), applyEdits && /* @__PURE__ */ h2("div", { className: "pp-callout" }, t("editExportHint"))), running && /* @__PURE__ */ h2(ExportProgress, { t, progress }), /* @__PURE__ */ h2("div", { className: "pp-actions" }, /* @__PURE__ */ h2(Button, { disabled: busy || dest === "", onClick: () => execute("preview") }, t("exportPreview")), /* @__PURE__ */ h2("span", { style: { flex: 1 } }), /* @__PURE__ */ h2(Button, { variant: "primary", disabled: busy || dest === "" || preview === null, onClick: () => execute("run") }, t("exportRun"))), error !== null && /* @__PURE__ */ h2("div", { className: "pp-error" }, error), preview !== null && /* @__PURE__ */ h2("div", { className: "pp-callout" }, /* @__PURE__ */ h2("div", null, Object.entries(preview.counts).map(([bucket, count]) => `${verdictLabel(t, bucket)} ${count}`).join(" \xB7 "), " \xB7 ", (preview.totalBytes / 1024 / 1024).toFixed(1), " MB"), /* @__PURE__ */ h2("div", { style: { marginTop: 4 } }, t("exportSkipped"), " ", preview.skippedExisting, " \xB7 ", t("exportConflict"), " ", preview.conflictCount, " \xB7 ", preview.sameVolume ? t("exportSameVolume") : t("exportCrossVolume")), preview.editedCount > 0 && /* @__PURE__ */ h2("div", { style: { marginTop: 4 } }, t("editExport"), ": ", preview.editedCount)), result !== null && /* @__PURE__ */ h2("div", { className: "pp-callout" }, /* @__PURE__ */ h2("div", null, t("exportResult"), ": ", Object.entries(result.counts).map(([bucket, count]) => `${verdictLabel(t, bucket)} ${count}`).join(" \xB7 ")), /* @__PURE__ */ h2("div", { style: { marginTop: 4, wordBreak: "break-all" } }, t("manifest"), ": ", result.manifestPath), /* @__PURE__ */ h2("div", { className: "pp-actions", style: { marginTop: 8 } }, /* @__PURE__ */ h2(
-    Button,
-    {
-      onClick: () => api("/photo-picker/api/fs/reveal", {
-        method: "POST",
-        body: JSON.stringify({ path: result.manifestPath ?? dest })
-      }).catch((cause) => setError(String(cause)))
-    },
-    t("revealInFinder")
-  )), result.failureCount > 0 && /* @__PURE__ */ h2("div", { className: "pp-error", style: { marginTop: 4 } }, t("exportConflict"), ": ", result.failureCount)));
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(ModalShell, { title: t("exportTitle"), closeLabel: t("close"), onClose, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-form", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("exportDest") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", style: { alignItems: "stretch" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            "input",
+            {
+              value: dest,
+              onChange: (event) => setDest(event.target.value),
+              placeholder: t("destPlaceholder"),
+              className: "pp-input",
+              style: { flex: 1 }
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: choosing, onClick: choose, children: choosing ? t("choosingFolder") : t("exportChoose") })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-export-fields", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-export-label", children: t("exportBuckets") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-option-group", children: ["keep", "maybe", "reject"].map((bucket) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-option", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { type: "checkbox", checked: buckets.includes(bucket), onChange: () => toggleBucket(bucket) }),
+          verdictLabel(t, bucket)
+        ] }, bucket)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-export-label", children: t("exportMode") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-option-group", role: "radiogroup", "aria-label": t("exportMode"), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-option", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { type: "radio", name: "project-export-mode", value: "hardlink", disabled: applyEdits, checked: !applyEdits && mode === "hardlink", onChange: () => setMode("hardlink") }),
+            t("exportHardlink")
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-option", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { type: "radio", name: "project-export-mode", value: "copy", disabled: applyEdits, checked: applyEdits || mode === "copy", onChange: () => setMode("copy") }),
+            t("exportCopy")
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-export-label", "aria-hidden": "true" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-option-group pp-option-group-span", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-option", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { type: "checkbox", checked: applyEdits, onChange: (event) => toggleEdits(event.target.checked) }),
+          t("editExport")
+        ] }) })
+      ] }),
+      applyEdits && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-callout", children: t("editExportHint") })
+    ] }),
+    running && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(ExportProgress, { t, progress }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-actions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: busy || dest === "", onClick: () => execute("preview"), children: t("exportPreview") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: { flex: 1 } }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "primary", disabled: busy || dest === "" || preview === null, onClick: () => execute("run"), children: t("exportRun") })
+    ] }),
+    error !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-error", children: error }),
+    preview !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-callout", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+        Object.entries(preview.counts).map(([bucket, count]) => `${verdictLabel(t, bucket)} ${count}`).join(" \xB7 "),
+        " \xB7 ",
+        (preview.totalBytes / 1024 / 1024).toFixed(1),
+        " MB"
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { marginTop: 4 }, children: [
+        t("exportSkipped"),
+        " ",
+        preview.skippedExisting,
+        " \xB7 ",
+        t("exportConflict"),
+        " ",
+        preview.conflictCount,
+        " \xB7 ",
+        preview.sameVolume ? t("exportSameVolume") : t("exportCrossVolume")
+      ] }),
+      preview.editedCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { marginTop: 4 }, children: [
+        t("editExport"),
+        ": ",
+        preview.editedCount
+      ] })
+    ] }),
+    result !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-callout", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+        t("exportResult"),
+        ": ",
+        Object.entries(result.counts).map(([bucket, count]) => `${verdictLabel(t, bucket)} ${count}`).join(" \xB7 ")
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { marginTop: 4, wordBreak: "break-all" }, children: [
+        t("manifest"),
+        ": ",
+        result.manifestPath
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-actions", style: { marginTop: 8 }, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        Button,
+        {
+          onClick: () => api("/photo-picker/api/fs/reveal", {
+            method: "POST",
+            body: JSON.stringify({ path: result.manifestPath ?? dest })
+          }).catch((cause) => setError(String(cause))),
+          children: t("revealInFinder")
+        }
+      ) }),
+      result.failureCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-error", style: { marginTop: 4 }, children: [
+        t("exportConflict"),
+        ": ",
+        result.failureCount
+      ] })
+    ] })
+  ] });
 }
 function GroupCompare({ t, projectId, groupId, version, onNavigate, onClose, onDecided }) {
-  const [groups, setGroups] = (0, import_react2.useState)([]);
-  const [detail, setDetail] = (0, import_react2.useState)(null);
-  const [selected, setSelected] = (0, import_react2.useState)(0);
-  const [page, setPage] = (0, import_react2.useState)(0);
-  const [busy, setBusy] = (0, import_react2.useState)(false);
-  const [error, setError] = (0, import_react2.useState)(null);
-  (0, import_react2.useEffect)(() => {
+  const [groups, setGroups] = (0, import_react.useState)([]);
+  const [detail, setDetail] = (0, import_react.useState)(null);
+  const [selected, setSelected] = (0, import_react.useState)(0);
+  const [page, setPage] = (0, import_react.useState)(0);
+  const [busy, setBusy] = (0, import_react.useState)(false);
+  const [error, setError] = (0, import_react.useState)(null);
+  (0, import_react.useEffect)(() => {
     api(`/photo-picker/api/projects/${projectId}/groups?limit=200`).then((data) => setGroups(data.items)).catch(() => {
     });
   }, [projectId]);
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     setDetail(null);
     setSelected(0);
     setPage(0);
@@ -3973,7 +4415,7 @@ function GroupCompare({ t, projectId, groupId, version, onNavigate, onClose, onD
       setBusy(false);
     }
   };
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     const onKey = (event) => {
       const target = event.target;
       if (target !== null && ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName)) return;
@@ -3991,45 +4433,82 @@ function GroupCompare({ t, projectId, groupId, version, onNavigate, onClose, onD
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [detail, selected, index, groups, page]);
-  if (error !== null) return /* @__PURE__ */ h2(StateCard, { kind: "error", title: t("errorTitle"), message: error });
-  if (detail === null) return /* @__PURE__ */ h2(StateCard, { kind: "loading", title: t("loading") });
+  if (error !== null) return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "error", title: t("errorTitle"), message: error });
+  if (detail === null) return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "loading", title: t("loading") });
   const kindLabel = detail.kind === "burst" ? t("groupKindBurst") : t("groupKindScene");
   const pageCount = Math.max(1, Math.ceil(detail.members.length / 6));
   const pageStart = page * 6;
   const visible = detail.members.slice(pageStart, pageStart + 6);
-  return /* @__PURE__ */ h2("section", { className: "pp-single" }, /* @__PURE__ */ h2("div", { className: "pp-single-head" }, /* @__PURE__ */ h2(BackButton, { label: t("backToWall"), onClick: onClose }), /* @__PURE__ */ h2("span", { className: "pp-chip" }, kindLabel), /* @__PURE__ */ h2("span", { className: "pp-chip" }, detail.size, " ", t("photos")), pageCount > 1 && /* @__PURE__ */ h2("span", { className: "pp-chip" }, page + 1, " / ", pageCount), /* @__PURE__ */ h2("span", { className: "pp-muted" }, index >= 0 ? `${index + 1} / ${groups.length}` : ""), /* @__PURE__ */ h2("div", { style: { marginLeft: "auto", display: "flex", gap: 6 } }, pageCount > 1 && /* @__PURE__ */ h2(Fragment2, null, /* @__PURE__ */ h2(Button, { size: "sm", "aria-label": t("previousPage"), title: t("previousPage"), disabled: page === 0, onClick: () => {
-    setPage(page - 1);
-    setSelected(pageStart - 6);
-  } }, "\u2039"), /* @__PURE__ */ h2(Button, { size: "sm", "aria-label": t("nextPage"), title: t("nextPage"), disabled: page >= pageCount - 1, onClick: () => {
-    setPage(page + 1);
-    setSelected(pageStart + 6);
-  } }, "\u203A")), /* @__PURE__ */ h2(Button, { size: "sm", "aria-label": t("previousGroup"), title: t("previousGroup"), disabled: index <= 0, onClick: () => switchGroup(-1) }, "\u2190"), /* @__PURE__ */ h2(Button, { size: "sm", "aria-label": t("nextGroup"), title: t("nextGroup"), disabled: index < 0 || index >= groups.length - 1, onClick: () => switchGroup(1) }, "\u2192"))), /* @__PURE__ */ h2("div", { className: "pp-compare-grid" }, visible.map((member, localPosition) => {
-    const position = pageStart + localPosition;
-    return /* @__PURE__ */ h2(
-      "button",
-      {
-        key: member.id,
-        type: "button",
-        className: `pp-compare-card${position === selected ? " selected" : ""}`,
-        onClick: () => setSelected(position)
-      },
-      /* @__PURE__ */ h2("img", { src: `${member.thumbUrl}?v=${version}`, alt: member.relPath, loading: "lazy" }),
-      /* @__PURE__ */ h2("span", { className: "pp-edit-badge" }, "#", position + 1, member.score !== null && member.score !== void 0 ? ` \xB7 ${Number(member.score).toFixed(1)}` : ""),
-      member.humanVerdict !== null && /* @__PURE__ */ h2("span", { className: "pp-pill", style: { position: "absolute", right: 8, bottom: 8, background: "rgba(0,0,0,.62)", color: "#fff" } }, verdictLabel(t, member.humanVerdict))
-    );
-  })), /* @__PURE__ */ h2("div", { className: "pp-actions" }, /* @__PURE__ */ h2(Button, { variant: "danger", disabled: busy, onClick: () => decide("reject", detail.members.map((member) => member.id)) }, t("groupRejectAll")), /* @__PURE__ */ h2("span", { style: { flex: 1 } }), /* @__PURE__ */ h2(Button, { variant: "primary", disabled: busy, onClick: confirm }, t("groupConfirm"))), /* @__PURE__ */ h2("div", { className: "pp-kbd" }, t("groupHint")));
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { className: "pp-single", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-single-head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(BackButton, { label: t("backToWall"), onClick: onClose }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-chip", children: kindLabel }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-chip", children: [
+        detail.size,
+        " ",
+        t("photos")
+      ] }),
+      pageCount > 1 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-chip", children: [
+        page + 1,
+        " / ",
+        pageCount
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-muted", children: index >= 0 ? `${index + 1} / ${groups.length}` : "" }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { marginLeft: "auto", display: "flex", gap: 6 }, children: [
+        pageCount > 1 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", "aria-label": t("previousPage"), title: t("previousPage"), disabled: page === 0, onClick: () => {
+            setPage(page - 1);
+            setSelected(pageStart - 6);
+          }, children: "\u2039" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", "aria-label": t("nextPage"), title: t("nextPage"), disabled: page >= pageCount - 1, onClick: () => {
+            setPage(page + 1);
+            setSelected(pageStart + 6);
+          }, children: "\u203A" })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", "aria-label": t("previousGroup"), title: t("previousGroup"), disabled: index <= 0, onClick: () => switchGroup(-1), children: "\u2190" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", "aria-label": t("nextGroup"), title: t("nextGroup"), disabled: index < 0 || index >= groups.length - 1, onClick: () => switchGroup(1), children: "\u2192" })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-compare-grid", children: visible.map((member, localPosition) => {
+      const position = pageStart + localPosition;
+      return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+        "button",
+        {
+          type: "button",
+          className: `pp-compare-card${position === selected ? " selected" : ""}`,
+          onClick: () => setSelected(position),
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { src: `${member.thumbUrl}?v=${version}`, alt: member.relPath, loading: "lazy" }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-edit-badge", children: [
+              "#",
+              position + 1,
+              member.score !== null && member.score !== void 0 ? ` \xB7 ${Number(member.score).toFixed(1)}` : ""
+            ] }),
+            member.humanVerdict !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-pill", style: { position: "absolute", right: 8, bottom: 8, background: "rgba(0,0,0,.62)", color: "#fff" }, children: verdictLabel(t, member.humanVerdict) })
+          ]
+        },
+        member.id
+      );
+    }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-actions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "danger", disabled: busy, onClick: () => decide("reject", detail.members.map((member) => member.id)), children: t("groupRejectAll") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: { flex: 1 } }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "primary", disabled: busy, onClick: confirm, children: t("groupConfirm") })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-kbd", children: t("groupHint") })
+  ] });
 }
 function CalibrationSection({ t, projectId, onApplied }) {
-  const [phase, setPhase] = (0, import_react2.useState)("idle");
-  const [items, setItems] = (0, import_react2.useState)([]);
-  const [index, setIndex] = (0, import_react2.useState)(0);
-  const [labels, setLabels] = (0, import_react2.useState)([]);
-  const [report, setReport] = (0, import_react2.useState)(null);
-  const [latest, setLatest] = (0, import_react2.useState)(null);
-  const [busy, setBusy] = (0, import_react2.useState)(false);
-  const [applied, setApplied] = (0, import_react2.useState)(false);
-  const [error, setError] = (0, import_react2.useState)(null);
-  (0, import_react2.useEffect)(() => {
+  const [phase, setPhase] = (0, import_react.useState)("idle");
+  const [items, setItems] = (0, import_react.useState)([]);
+  const [index, setIndex] = (0, import_react.useState)(0);
+  const [labels, setLabels] = (0, import_react.useState)([]);
+  const [report, setReport] = (0, import_react.useState)(null);
+  const [latest, setLatest] = (0, import_react.useState)(null);
+  const [busy, setBusy] = (0, import_react.useState)(false);
+  const [applied, setApplied] = (0, import_react.useState)(false);
+  const [error, setError] = (0, import_react.useState)(null);
+  (0, import_react.useEffect)(() => {
     api(`/photo-picker/api/projects/${projectId}/calibration`).then(setLatest).catch(() => {
     });
   }, [projectId]);
@@ -4101,16 +4580,63 @@ function CalibrationSection({ t, projectId, onApplied }) {
       setBusy(false);
     }
   };
-  const summary = (data) => /* @__PURE__ */ h2("div", { className: "pp-calibration-summary" }, /* @__PURE__ */ h2("div", { className: "pp-stats" }, [
-    [t("calibrationPrecision"), (data.keep?.precision ?? 0).toFixed(2)],
-    [t("calibrationRecall"), (data.keep?.recall ?? 0).toFixed(2)],
-    [t("calibrationF1"), (data.keep?.f1 ?? 0).toFixed(2)],
-    [t("calibrationAgreement"), `${((data.agreement ?? 0) * 100).toFixed(0)}%`]
-  ].map(([label2, value]) => /* @__PURE__ */ h2("div", { className: "pp-stat", key: String(label2) }, /* @__PURE__ */ h2("span", { className: "pp-stat-value" }, value), /* @__PURE__ */ h2("span", { className: "pp-stat-label" }, label2)))), /* @__PURE__ */ h2("div", { className: "pp-row", style: { alignItems: "center" } }, /* @__PURE__ */ h2("span", { className: "pp-chip" }, t("calibrationSuggested"), ": ", verdictLabel(t, "keep"), " \u2265 ", data.suggestedKeep, " \xB7 ", verdictLabel(t, "maybe"), " \u2265 ", data.suggestedMaybe), /* @__PURE__ */ h2(Button, { disabled: busy, onClick: apply2 }, applied ? t("calibrationApplied") : t("calibrationApply"))));
-  return /* @__PURE__ */ h2(Card, { className: "pp-panel" }, /* @__PURE__ */ h2("div", { className: "pp-row", style: { alignItems: "center" } }, /* @__PURE__ */ h2("div", { className: "pp-section-title" }, t("calibration")), /* @__PURE__ */ h2(Button, { disabled: busy, onClick: start }, t("calibrationStart")), phase === "idle" && latest?.metrics !== null && latest?.metrics !== void 0 && /* @__PURE__ */ h2("span", { className: "pp-muted", style: { marginLeft: "auto" } }, t("calibrationLast"), ": ", latest.sampleSize, " ", t("photos"))), error !== null && /* @__PURE__ */ h2(StateCard, { kind: "error", title: t("errorTitle"), message: error }), phase === "idle" && latest?.metrics !== null && latest?.metrics !== void 0 && summary(latest.metrics), phase === "blind" && items[index] !== void 0 && /* @__PURE__ */ h2("div", { style: { display: "grid", gap: 12 } }, /* @__PURE__ */ h2("div", { className: "pp-row", style: { alignItems: "center" } }, /* @__PURE__ */ h2("span", { className: "pp-chip" }, t("calibrationProgress").replace("{n}", String(index + 1)).replace("{total}", String(items.length))), /* @__PURE__ */ h2("span", { className: "pp-muted", style: { marginLeft: "auto" } }, t("calibrationHint")), /* @__PURE__ */ h2(CloseButton, { label: t("close"), onClick: () => setPhase("idle") })), /* @__PURE__ */ h2("div", { className: "pp-stage", style: { minHeight: 0, padding: 10 } }, /* @__PURE__ */ h2("img", { src: items[index].previewUrl, alt: items[index].relPath })), /* @__PURE__ */ h2("div", { className: "pp-actions" }, /* @__PURE__ */ h2(Button, { disabled: busy, onClick: () => label("keep") }, t("keep")), /* @__PURE__ */ h2(Button, { disabled: busy, onClick: () => label("maybe") }, t("maybe")), /* @__PURE__ */ h2(Button, { variant: "danger", disabled: busy, onClick: () => label("reject") }, t("reject")))), phase === "report" && report !== null && summary(report));
+  const summary = (data) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-calibration-summary", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-stats", children: [
+      [t("calibrationPrecision"), (data.keep?.precision ?? 0).toFixed(2)],
+      [t("calibrationRecall"), (data.keep?.recall ?? 0).toFixed(2)],
+      [t("calibrationF1"), (data.keep?.f1 ?? 0).toFixed(2)],
+      [t("calibrationAgreement"), `${((data.agreement ?? 0) * 100).toFixed(0)}%`]
+    ].map(([label2, value]) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-stat", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-stat-value", children: value }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-stat-label", children: label2 })
+    ] }, String(label2))) }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", style: { alignItems: "center" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-chip", children: [
+        t("calibrationSuggested"),
+        ": ",
+        verdictLabel(t, "keep"),
+        " \u2265 ",
+        data.suggestedKeep,
+        " \xB7 ",
+        verdictLabel(t, "maybe"),
+        " \u2265 ",
+        data.suggestedMaybe
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: busy, onClick: apply2, children: applied ? t("calibrationApplied") : t("calibrationApply") })
+    ] })
+  ] });
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Card, { className: "pp-panel", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", style: { alignItems: "center" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-section-title", children: t("calibration") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: busy, onClick: start, children: t("calibrationStart") }),
+      phase === "idle" && latest?.metrics !== null && latest?.metrics !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-muted", style: { marginLeft: "auto" }, children: [
+        t("calibrationLast"),
+        ": ",
+        latest.sampleSize,
+        " ",
+        t("photos")
+      ] })
+    ] }),
+    error !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "error", title: t("errorTitle"), message: error }),
+    phase === "idle" && latest?.metrics !== null && latest?.metrics !== void 0 && summary(latest.metrics),
+    phase === "blind" && items[index] !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { display: "grid", gap: 12 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", style: { alignItems: "center" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-chip", children: t("calibrationProgress").replace("{n}", String(index + 1)).replace("{total}", String(items.length)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-muted", style: { marginLeft: "auto" }, children: t("calibrationHint") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(CloseButton, { label: t("close"), onClick: () => setPhase("idle") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-stage", style: { minHeight: 0, padding: 10 }, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { src: items[index].previewUrl, alt: items[index].relPath }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-actions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: busy, onClick: () => label("keep"), children: t("keep") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: busy, onClick: () => label("maybe"), children: t("maybe") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "danger", disabled: busy, onClick: () => label("reject"), children: t("reject") })
+      ] })
+    ] }),
+    phase === "report" && report !== null && summary(report)
+  ] });
 }
 function SettingsDrawer({ t, detail, onClose, onSaved, onRunStage }) {
-  const [form, setForm] = (0, import_react2.useState)(() => ({
+  const [form, setForm] = (0, import_react.useState)(() => ({
     modelRoute: detail.modelRoute ?? "deepseek-official",
     modelId: detail.modelId ?? "deepseek-flash",
     concurrency: String(detail.concurrency ?? 8),
@@ -4126,13 +4652,13 @@ function SettingsDrawer({ t, detail, onClose, onSaved, onRunStage }) {
     stagePause: detail.stagePause === true,
     offpeakOnly: detail.offpeakOnly === true
   }));
-  const [prompt, setPrompt] = (0, import_react2.useState)(null);
-  const [routes, setRoutes] = (0, import_react2.useState)([]);
-  const [models, setModels] = (0, import_react2.useState)([]);
-  const [busy, setBusy] = (0, import_react2.useState)(false);
-  const [saved, setSaved] = (0, import_react2.useState)(false);
-  const [error, setError] = (0, import_react2.useState)(null);
-  (0, import_react2.useEffect)(() => {
+  const [prompt, setPrompt] = (0, import_react.useState)(null);
+  const [routes, setRoutes] = (0, import_react.useState)([]);
+  const [models, setModels] = (0, import_react.useState)([]);
+  const [busy, setBusy] = (0, import_react.useState)(false);
+  const [saved, setSaved] = (0, import_react.useState)(false);
+  const [error, setError] = (0, import_react.useState)(null);
+  (0, import_react.useEffect)(() => {
     api(`/photo-picker/api/prompt?project=${detail.id}`).then(setPrompt).catch(() => {
     });
     api("/photo-picker/api/model-routes").then((data) => {
@@ -4197,30 +4723,144 @@ function SettingsDrawer({ t, detail, onClose, onSaved, onRunStage }) {
       setBusy(false);
     }
   };
-  return /* @__PURE__ */ h2(DrawerShell, { title: t("settingsTitle"), closeLabel: t("close"), onClose }, /* @__PURE__ */ h2("div", { className: "pp-form" }, /* @__PURE__ */ h2("div", { className: "pp-section-title" }, t("settingsBasic")), /* @__PURE__ */ h2("label", { className: "pp-field" }, /* @__PURE__ */ h2("span", null, t("modelRoute")), /* @__PURE__ */ h2("select", { value: form.modelRoute, onChange: (event) => {
-    void changeRoute(event.target.value);
-  }, className: "pp-select" }, (routes.length === 0 ? [{ id: form.modelRoute, name: form.modelRoute }] : routes).map((route) => /* @__PURE__ */ h2("option", { key: route.id, value: route.id }, route.name ?? route.id, " (", route.id, ")")))), /* @__PURE__ */ h2("label", { className: "pp-field" }, /* @__PURE__ */ h2("span", null, t("model")), /* @__PURE__ */ h2("select", { value: form.modelId, onChange: (event) => set("modelId", event.target.value), className: "pp-select" }, (models.length === 0 ? [{ id: form.modelId, name: form.modelId }] : models).map((model) => {
-    const supportsImage = Array.isArray(model.inputModalities) ? model.inputModalities.includes("image") : true;
-    return /* @__PURE__ */ h2("option", { key: model.id, value: model.id, disabled: !supportsImage }, model.name ?? model.id, supportsImage ? "" : ` \u2014 ${t("settingsNoImageModel")}`);
-  }))), /* @__PURE__ */ h2("div", { className: "pp-row" }, /* @__PURE__ */ h2("label", { className: "pp-field" }, /* @__PURE__ */ h2("span", null, t("concurrency")), /* @__PURE__ */ h2("input", { value: form.concurrency, onChange: (event) => set("concurrency", event.target.value), className: "pp-input" })), /* @__PURE__ */ h2("label", { className: "pp-field" }, /* @__PURE__ */ h2("span", null, t("budget")), /* @__PURE__ */ h2("input", { value: form.budgetCny, onChange: (event) => set("budgetCny", event.target.value), className: "pp-input" }))), /* @__PURE__ */ h2("div", { className: "pp-section-title" }, t("gridSize"), " / ", t("thresholds")), /* @__PURE__ */ h2("div", { className: "pp-row" }, /* @__PURE__ */ h2("label", { className: "pp-field" }, /* @__PURE__ */ h2("span", null, t("gridCols")), /* @__PURE__ */ h2("input", { value: form.gridCols, onChange: (event) => set("gridCols", event.target.value), className: "pp-input" })), /* @__PURE__ */ h2("label", { className: "pp-field" }, /* @__PURE__ */ h2("span", null, t("gridRows")), /* @__PURE__ */ h2("input", { value: form.gridRows, onChange: (event) => set("gridRows", event.target.value), className: "pp-input" }))), /* @__PURE__ */ h2("div", { className: "pp-row" }, /* @__PURE__ */ h2("label", { className: "pp-field" }, /* @__PURE__ */ h2("span", null, t("thresholdKeep")), /* @__PURE__ */ h2("input", { value: form.thresholdKeep, onChange: (event) => set("thresholdKeep", event.target.value), className: "pp-input" })), /* @__PURE__ */ h2("label", { className: "pp-field" }, /* @__PURE__ */ h2("span", null, t("thresholdMaybe")), /* @__PURE__ */ h2("input", { value: form.thresholdMaybe, onChange: (event) => set("thresholdMaybe", event.target.value), className: "pp-input" }))), /* @__PURE__ */ h2("div", { className: "pp-section-title" }, t("grouping")), /* @__PURE__ */ h2("div", { className: "pp-row" }, /* @__PURE__ */ h2("label", { className: "pp-field" }, /* @__PURE__ */ h2("span", null, t("burstSeconds")), /* @__PURE__ */ h2("input", { value: form.groupBurstSeconds, onChange: (event) => set("groupBurstSeconds", event.target.value), className: "pp-input" })), /* @__PURE__ */ h2("label", { className: "pp-field" }, /* @__PURE__ */ h2("span", null, t("burstHamming")), /* @__PURE__ */ h2("input", { value: form.groupBurstHamming, onChange: (event) => set("groupBurstHamming", event.target.value), className: "pp-input" }))), /* @__PURE__ */ h2("div", { className: "pp-row" }, /* @__PURE__ */ h2("label", { className: "pp-field" }, /* @__PURE__ */ h2("span", null, t("sceneSeconds")), /* @__PURE__ */ h2("input", { value: form.groupSceneSeconds, onChange: (event) => set("groupSceneSeconds", event.target.value), className: "pp-input" })), /* @__PURE__ */ h2("label", { className: "pp-field" }, /* @__PURE__ */ h2("span", null, t("sceneHamming")), /* @__PURE__ */ h2("input", { value: form.groupSceneHamming, onChange: (event) => set("groupSceneHamming", event.target.value), className: "pp-input" }))), /* @__PURE__ */ h2("div", { className: "pp-section-title" }, t("runOptions")), /* @__PURE__ */ h2("div", { className: "pp-checks" }, /* @__PURE__ */ h2("label", null, /* @__PURE__ */ h2("input", { type: "checkbox", checked: form.stagePause, onChange: (event) => set("stagePause", event.target.checked) }), t("stagePause")), /* @__PURE__ */ h2("label", null, /* @__PURE__ */ h2("input", { type: "checkbox", checked: form.offpeakOnly, onChange: (event) => set("offpeakOnly", event.target.checked) }), t("offpeak"))), prompt !== null && /* @__PURE__ */ h2("details", null, /* @__PURE__ */ h2("summary", { className: "pp-muted", style: { cursor: "pointer" } }, t("promptSection"), " \xB7 ", prompt.version, " \xB7 ", t("viewPrompt")), /* @__PURE__ */ h2("pre", null, prompt.prompts.gridUser, "\n\n---\n\n", prompt.prompts.rankUser, "\n\n---\n\n", prompt.prompts.scoreUser)), /* @__PURE__ */ h2("div", { className: "pp-section-title" }, t("rerunStages")), /* @__PURE__ */ h2("div", { className: "pp-actions" }, ["preprocess", "grid", "rank", "score"].map((stage) => /* @__PURE__ */ h2(Button, { key: stage, onClick: () => onRunStage?.(stage) }, t("rerun"), " ", stageLabel(t, stage)))), /* @__PURE__ */ h2("div", { className: "pp-callout" }, t("sceneRescoreHint")), /* @__PURE__ */ h2("div", { className: "pp-callout" }, t("settingsHint")), error !== null && /* @__PURE__ */ h2(StateCard, { kind: "error", title: t("errorTitle"), message: error }), /* @__PURE__ */ h2("div", { className: "pp-modal-foot" }, /* @__PURE__ */ h2(Button, { variant: "primary", disabled: busy, onClick: save }, t("save")), saved && /* @__PURE__ */ h2("span", { className: "pp-muted" }, t("saved")))));
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(DrawerShell, { title: t("settingsTitle"), closeLabel: t("close"), onClose, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-form", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-section-title", children: t("settingsBasic") }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-field", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("modelRoute") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("select", { value: form.modelRoute, onChange: (event) => {
+        void changeRoute(event.target.value);
+      }, className: "pp-select", children: (routes.length === 0 ? [{ id: form.modelRoute, name: form.modelRoute }] : routes).map((route) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("option", { value: route.id, children: [
+        route.name ?? route.id,
+        " (",
+        route.id,
+        ")"
+      ] }, route.id)) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-field", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("model") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("select", { value: form.modelId, onChange: (event) => set("modelId", event.target.value), className: "pp-select", children: (models.length === 0 ? [{ id: form.modelId, name: form.modelId }] : models).map((model) => {
+        const supportsImage = Array.isArray(model.inputModalities) ? model.inputModalities.includes("image") : true;
+        return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("option", { value: model.id, disabled: !supportsImage, children: [
+          model.name ?? model.id,
+          supportsImage ? "" : ` \u2014 ${t("settingsNoImageModel")}`
+        ] }, model.id);
+      }) })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("concurrency") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: form.concurrency, onChange: (event) => set("concurrency", event.target.value), className: "pp-input" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("budget") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: form.budgetCny, onChange: (event) => set("budgetCny", event.target.value), className: "pp-input" })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-section-title", children: [
+      t("gridSize"),
+      " / ",
+      t("thresholds")
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("gridCols") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: form.gridCols, onChange: (event) => set("gridCols", event.target.value), className: "pp-input" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("gridRows") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: form.gridRows, onChange: (event) => set("gridRows", event.target.value), className: "pp-input" })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("thresholdKeep") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: form.thresholdKeep, onChange: (event) => set("thresholdKeep", event.target.value), className: "pp-input" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("thresholdMaybe") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: form.thresholdMaybe, onChange: (event) => set("thresholdMaybe", event.target.value), className: "pp-input" })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-section-title", children: t("grouping") }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("burstSeconds") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: form.groupBurstSeconds, onChange: (event) => set("groupBurstSeconds", event.target.value), className: "pp-input" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("burstHamming") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: form.groupBurstHamming, onChange: (event) => set("groupBurstHamming", event.target.value), className: "pp-input" })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("sceneSeconds") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: form.groupSceneSeconds, onChange: (event) => set("groupSceneSeconds", event.target.value), className: "pp-input" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("sceneHamming") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { value: form.groupSceneHamming, onChange: (event) => set("groupSceneHamming", event.target.value), className: "pp-input" })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-section-title", children: t("runOptions") }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-checks", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { type: "checkbox", checked: form.stagePause, onChange: (event) => set("stagePause", event.target.checked) }),
+        t("stagePause")
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { type: "checkbox", checked: form.offpeakOnly, onChange: (event) => set("offpeakOnly", event.target.checked) }),
+        t("offpeak")
+      ] })
+    ] }),
+    prompt !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("details", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("summary", { className: "pp-muted", style: { cursor: "pointer" }, children: [
+        t("promptSection"),
+        " \xB7 ",
+        prompt.version,
+        " \xB7 ",
+        t("viewPrompt")
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("pre", { children: [
+        prompt.prompts.gridUser,
+        "\n\n---\n\n",
+        prompt.prompts.rankUser,
+        "\n\n---\n\n",
+        prompt.prompts.scoreUser
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-section-title", children: t("rerunStages") }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-actions", children: ["preprocess", "grid", "rank", "score"].map((stage) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Button, { onClick: () => onRunStage?.(stage), children: [
+      t("rerun"),
+      " ",
+      stageLabel(t, stage)
+    ] }, stage)) }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-callout", children: t("sceneRescoreHint") }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-callout", children: t("settingsHint") }),
+    error !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "error", title: t("errorTitle"), message: error }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-modal-foot", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "primary", disabled: busy, onClick: save, children: t("save") }),
+      saved && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-muted", children: t("saved") })
+    ] })
+  ] }) });
 }
 function ProjectDetail({ t, id, onBack }) {
-  const [detail, setDetail] = (0, import_react2.useState)(null);
-  const [stats, setStats] = (0, import_react2.useState)(null);
-  const [progress, setProgress] = (0, import_react2.useState)(null);
-  const [checkpoints, setCheckpoints] = (0, import_react2.useState)([]);
-  const [pipelineEvent, setPipelineEvent] = (0, import_react2.useState)(null);
-  const [singleStepsOpen, setSingleStepsOpen] = (0, import_react2.useState)(false);
-  const [aiRuns, setAiRuns] = (0, import_react2.useState)([]);
-  const [aiRunsTotal, setAiRunsTotal] = (0, import_react2.useState)(0);
-  const [aiRunsLoading, setAiRunsLoading] = (0, import_react2.useState)(false);
-  const [runTab, setRunTab] = (0, import_react2.useState)("checkpoints");
-  const [noticeDismissed, setNoticeDismissed] = (0, import_react2.useState)(false);
-  const [exporting, setExporting] = (0, import_react2.useState)(false);
-  const [exportNotice, setExportNotice] = (0, import_react2.useState)(null);
-  const [settingsOpen, setSettingsOpen] = (0, import_react2.useState)(false);
-  const [focusMode, setFocusMode] = (0, import_react2.useState)(false);
-  const [error, setError] = (0, import_react2.useState)(null);
+  const [detail, setDetail] = (0, import_react.useState)(null);
+  const [stats, setStats] = (0, import_react.useState)(null);
+  const [progress, setProgress] = (0, import_react.useState)(null);
+  const [checkpoints, setCheckpoints] = (0, import_react.useState)([]);
+  const [pipelineEvent, setPipelineEvent] = (0, import_react.useState)(null);
+  const [singleStepsOpen, setSingleStepsOpen] = (0, import_react.useState)(false);
+  const [aiRuns, setAiRuns] = (0, import_react.useState)([]);
+  const [aiRunsTotal, setAiRunsTotal] = (0, import_react.useState)(0);
+  const [aiRunsLoading, setAiRunsLoading] = (0, import_react.useState)(false);
+  const [runTab, setRunTab] = (0, import_react.useState)("checkpoints");
+  const [noticeDismissed, setNoticeDismissed] = (0, import_react.useState)(false);
+  const [exporting, setExporting] = (0, import_react.useState)(false);
+  const [exportNotice, setExportNotice] = (0, import_react.useState)(null);
+  const [settingsOpen, setSettingsOpen] = (0, import_react.useState)(false);
+  const [focusMode, setFocusMode] = (0, import_react.useState)(false);
+  const [error, setError] = (0, import_react.useState)(null);
   const refresh = async () => {
     try {
       const [project, points, statistics, runs] = await Promise.all([
@@ -4239,7 +4879,7 @@ function ProjectDetail({ t, id, onBack }) {
       setError(String(cause));
     }
   };
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     refresh();
     const events = new EventSource(`/photo-picker/api/projects/${id}/events`);
     events.onmessage = (message) => {
@@ -4260,7 +4900,7 @@ function ProjectDetail({ t, id, onBack }) {
       setError(String(cause));
     }
   };
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     if (pipelineEvent !== null && pipelineEvent.stage === "pipeline" && (pipelineEvent.result !== void 0 || pipelineEvent.error !== void 0)) {
       setNoticeDismissed(false);
     }
@@ -4290,7 +4930,7 @@ function ProjectDetail({ t, id, onBack }) {
     }
   };
   if (detail === null) {
-    return /* @__PURE__ */ h2(StateCard, { kind: "loading", title: t("loading") });
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "loading", title: t("loading") });
   }
   const counts = detail.counts ?? {};
   const verdicts = stats?.verdicts ?? {};
@@ -4330,113 +4970,249 @@ function ProjectDetail({ t, id, onBack }) {
       }
     }
   }
-  return /* @__PURE__ */ h2("div", { className: `pp-detail${focusMode ? " pp-detail-focused" : ""}` }, focusMode ? /* @__PURE__ */ h2("div", { className: "pp-focus-bar" }, /* @__PURE__ */ h2(BackButton, { label: t("back"), onClick: onBack }), /* @__PURE__ */ h2("strong", { className: "pp-focus-name" }, detail.name), /* @__PURE__ */ h2("span", { className: "pp-pill" }, statusLabel(t, detail.status)), runningLabel !== null && /* @__PURE__ */ h2("span", { className: "pp-pill", "data-tone": "live" }, t("running"), " \xB7 ", runningLabel), /* @__PURE__ */ h2("span", { style: { flex: 1 } }), /* @__PURE__ */ h2("span", { className: "pp-muted" }, t("spent"), " \xA5", spent.toFixed(2)), /* @__PURE__ */ h2(Button, { size: "sm", onClick: () => setExporting(true) }, t("export")), /* @__PURE__ */ h2(Button, { size: "sm", onClick: () => setSettingsOpen(true) }, t("settings"))) : /* @__PURE__ */ h2(Fragment2, null, /* @__PURE__ */ h2("div", { className: "pp-page-nav" }, /* @__PURE__ */ h2(BackButton, { label: t("back"), onClick: onBack })), /* @__PURE__ */ h2(Card, { className: "pp-summary" }, /* @__PURE__ */ h2("div", { className: "pp-summary-top" }, /* @__PURE__ */ h2("strong", { className: "pp-project-title" }, detail.name), /* @__PURE__ */ h2("span", { className: "pp-pill" }, statusLabel(t, detail.status)), detail.sourceKind !== "local" && /* @__PURE__ */ h2("span", { className: "pp-chip" }, detail.sourceOnline === false ? t("networkOffline") : t("smbConnected")), runningLabel !== null && /* @__PURE__ */ h2("span", { className: "pp-pill", "data-tone": "live" }, t("running"), " \xB7 ", runningLabel), /* @__PURE__ */ h2("span", { className: "pp-path pp-summary-path", title: detail.sourcePath }, detail.sourcePath)), /* @__PURE__ */ h2("div", { className: "pp-stats" }, statItems.map((item) => /* @__PURE__ */ h2("div", { className: "pp-stat", key: item.key }, /* @__PURE__ */ h2("span", { className: "pp-stat-value" }, item.value), /* @__PURE__ */ h2("span", { className: "pp-stat-label" }, item.label, item.hint !== void 0 ? ` ${item.hint}` : "")))), /* @__PURE__ */ h2(ActionBar, null, /* @__PURE__ */ h2(Button, { variant: "primary", disabled: detail.running !== null, onClick: runAll }, t("autoRun")), detail.running !== null && /* @__PURE__ */ h2(Button, { onClick: () => run(detail.running, "pause") }, t("pause")), /* @__PURE__ */ h2("div", { style: { position: "relative" } }, /* @__PURE__ */ h2(Button, { onClick: () => setSingleStepsOpen((open) => !open) }, t("singleStep"), " ", singleStepsOpen ? "\u25B4" : "\u25BE"), singleStepsOpen && /* @__PURE__ */ h2("div", { className: "pp-menu" }, stages.map((stage) => /* @__PURE__ */ h2(
-    Button,
-    {
-      key: stage,
-      disabled: aiDisabled && ["grid", "rank", "score"].includes(stage),
-      onClick: () => {
-        setSingleStepsOpen(false);
-        run(stage);
-      }
-    },
-    stage === "scan" ? t("scan") : stage === "preprocess" ? t("preprocess") : stageLabel(t, stage)
-  )))), /* @__PURE__ */ h2("span", { style: { flex: 1 } }), /* @__PURE__ */ h2(Button, { onClick: () => setExporting(true) }, t("export")), /* @__PURE__ */ h2(Button, { onClick: () => setSettingsOpen(true) }, t("settings"))), /* @__PURE__ */ h2("div", { className: "pp-steps" }, stages.map((stage) => {
-    const status = stage === activeStage ? "running" : stageStatus[stage] ?? "pending";
-    return /* @__PURE__ */ h2("span", { className: "pp-step", key: stage, title: runStatusLabel(t, status) }, /* @__PURE__ */ h2("span", { className: "pp-dot", "data-status": status }), /* @__PURE__ */ h2("strong", null, stageLabel(t, stage)), /* @__PURE__ */ h2("span", null, runStatusLabel(t, status)));
-  })), detail.running !== null && /* @__PURE__ */ h2("div", { className: "pp-progress" }, /* @__PURE__ */ h2("div", { className: "pp-muted" }, activeStage !== void 0 && activeStage !== null ? stageLabel(t, activeStage) : t("running"), " ", progress?.done ?? 0, "/", progress?.total ?? "?", progress?.costCny !== void 0 ? ` \xB7 \xA5${Number(progress.costCny).toFixed(4)}` : ""), /* @__PURE__ */ h2("div", { className: "pp-progress-track" }, /* @__PURE__ */ h2("div", { className: "pp-progress-fill", style: { width: `${percent}%` } }))), pipelineEvent !== null && /* @__PURE__ */ h2("div", { className: "pp-muted" }, pipelineEvent.error !== void 0 ? `${t("pipelineFailed")}: ${pipelineEvent.error}` : pipelineEvent.stage === "pipeline" && pipelineEvent.result !== void 0 ? `${pipelineEvent.result.reason === "paused" ? t("pipelinePaused") : t("pipelineDone")}: ${(pipelineEvent.result.completed ?? []).map((stage) => stageLabel(t, stage)).join(" \u2192 ")}${pipelineEvent.result.stoppedAt !== null && pipelineEvent.result.stoppedAt !== void 0 ? ` \xB7 ${t("nextStage")} ${stageLabel(t, pipelineEvent.result.stoppedAt)}` : ""}` : `${t("autoRun")}: ${stageLabel(t, pipelineEvent.stage)} \xB7 ${phaseLabel(t, pipelineEvent.phase)}`), aiDisabled && /* @__PURE__ */ h2("div", { className: "pp-callout" }, t("aiDisabled")))), exporting && /* @__PURE__ */ h2(
-    ExportDialog,
-    {
-      t,
-      projectId: id,
-      onClose: () => setExporting(false),
-      onDone: (result) => {
-        setExporting(false);
-        setExportNotice(t("exportDoneToast").replace("{count}", String(result.total ?? 0)));
-      }
-    }
-  ), settingsOpen && /* @__PURE__ */ h2(
-    SettingsDrawer,
-    {
-      t,
-      detail: { ...detail, id },
-      onClose: () => setSettingsOpen(false),
-      onSaved: refresh,
-      onRunStage: (stage) => run(stage)
-    }
-  ), error !== null && /* @__PURE__ */ h2(StateCard, { kind: "error", title: t("errorTitle"), message: error }), (checkpoints.length > 0 || aiRuns.length > 0) && /* @__PURE__ */ h2("details", { className: "pp-card pp-history pp-run-history" }, /* @__PURE__ */ h2("summary", null, /* @__PURE__ */ h2("span", null, t("history")), /* @__PURE__ */ h2("span", { className: "pp-history-subtitle" }, t("runHistorySubtitle"))), /* @__PURE__ */ h2("div", { className: "pp-history-body" }, /* @__PURE__ */ h2("div", { className: "pp-run-toolbar" }, /* @__PURE__ */ h2("div", { className: "pp-run-tabs", role: "tablist", "aria-label": t("history") }, /* @__PURE__ */ h2(
-    "button",
-    {
-      type: "button",
-      id: "run-tab-checkpoints",
-      role: "tab",
-      "aria-selected": runTab === "checkpoints",
-      "aria-controls": "run-panel-checkpoints",
-      className: runTab === "checkpoints" ? "active" : "",
-      onClick: () => setRunTab("checkpoints")
-    },
-    /* @__PURE__ */ h2("span", null, t("runTabCheckpoints")),
-    /* @__PURE__ */ h2("span", { className: "pp-run-tab-count" }, checkpoints.length)
-  ), /* @__PURE__ */ h2(
-    "button",
-    {
-      type: "button",
-      id: "run-tab-ai",
-      role: "tab",
-      "aria-selected": runTab === "ai",
-      "aria-controls": "run-panel-ai",
-      className: runTab === "ai" ? "active" : "",
-      onClick: () => setRunTab("ai")
-    },
-    /* @__PURE__ */ h2("span", null, t("runTabAi")),
-    /* @__PURE__ */ h2("span", { className: "pp-run-tab-count" }, aiRunsTotal)
-  ))), runTab === "checkpoints" ? /* @__PURE__ */ h2("div", { id: "run-panel-checkpoints", role: "tabpanel", "aria-labelledby": "run-tab-checkpoints", className: "pp-run-list" }, checkpoints.length > 0 ? checkpoints.map((checkpoint) => /* @__PURE__ */ h2(
-    RunHistoryRow,
-    {
-      key: checkpoint.stage,
-      t,
-      stage: stageLabel(t, checkpoint.stage),
-      status: checkpoint.status,
-      costCny: checkpoint.costCny,
-      meta: summarizeStats(t, checkpoint.stats)
-    },
-    (checkpoint.sampleIds ?? []).length > 0 && /* @__PURE__ */ h2("details", { className: "pp-run-samples" }, /* @__PURE__ */ h2("summary", null, t("samples"), " \xB7 ", checkpoint.sampleIds.length), /* @__PURE__ */ h2("div", null, checkpoint.sampleIds.map((pid) => /* @__PURE__ */ h2(
-      "img",
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: `pp-detail${focusMode ? " pp-detail-focused" : ""}`, children: [
+    focusMode ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-focus-bar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(BackButton, { label: t("back"), onClick: onBack }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { className: "pp-focus-name", children: detail.name }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-pill", children: statusLabel(t, detail.status) }),
+      runningLabel !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-pill", "data-tone": "live", children: [
+        t("running"),
+        " \xB7 ",
+        runningLabel
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: { flex: 1 } }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-muted", children: [
+        t("spent"),
+        " \xA5",
+        spent.toFixed(2)
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", onClick: () => setExporting(true), children: t("export") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", onClick: () => setSettingsOpen(true), children: t("settings") })
+    ] }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-page-nav", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(BackButton, { label: t("back"), onClick: onBack }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Card, { className: "pp-summary", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-summary-top", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { className: "pp-project-title", children: detail.name }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-pill", children: statusLabel(t, detail.status) }),
+          detail.sourceKind !== "local" && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-chip", children: detail.sourceOnline === false ? t("networkOffline") : t("smbConnected") }),
+          runningLabel !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-pill", "data-tone": "live", children: [
+            t("running"),
+            " \xB7 ",
+            runningLabel
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-path pp-summary-path", title: detail.sourcePath, children: detail.sourcePath })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-stats", children: statItems.map((item) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-stat", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-stat-value", children: item.value }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-stat-label", children: [
+            item.label,
+            item.hint !== void 0 ? ` ${item.hint}` : ""
+          ] })
+        ] }, item.key)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(ActionBar, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "primary", disabled: detail.running !== null, onClick: runAll, children: t("autoRun") }),
+          detail.running !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { onClick: () => run(detail.running, "pause"), children: t("pause") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { style: { position: "relative" }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(Button, { onClick: () => setSingleStepsOpen((open) => !open), children: [
+              t("singleStep"),
+              " ",
+              singleStepsOpen ? "\u25B4" : "\u25BE"
+            ] }),
+            singleStepsOpen && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-menu", children: stages.map((stage) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+              Button,
+              {
+                disabled: aiDisabled && ["grid", "rank", "score"].includes(stage),
+                onClick: () => {
+                  setSingleStepsOpen(false);
+                  run(stage);
+                },
+                children: stage === "scan" ? t("scan") : stage === "preprocess" ? t("preprocess") : stageLabel(t, stage)
+              },
+              stage
+            )) })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: { flex: 1 } }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { onClick: () => setExporting(true), children: t("export") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { onClick: () => setSettingsOpen(true), children: t("settings") })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-steps", children: stages.map((stage) => {
+          const status = stage === activeStage ? "running" : stageStatus[stage] ?? "pending";
+          return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-step", title: runStatusLabel(t, status), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-dot", "data-status": status }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { children: stageLabel(t, stage) }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: runStatusLabel(t, status) })
+          ] }, stage);
+        }) }),
+        detail.running !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-progress", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-muted", children: [
+            activeStage !== void 0 && activeStage !== null ? stageLabel(t, activeStage) : t("running"),
+            " ",
+            progress?.done ?? 0,
+            "/",
+            progress?.total ?? "?",
+            progress?.costCny !== void 0 ? ` \xB7 \xA5${Number(progress.costCny).toFixed(4)}` : ""
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-progress-track", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-progress-fill", style: { width: `${percent}%` } }) })
+        ] }),
+        pipelineEvent !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-muted", children: pipelineEvent.error !== void 0 ? `${t("pipelineFailed")}: ${pipelineEvent.error}` : pipelineEvent.stage === "pipeline" && pipelineEvent.result !== void 0 ? `${pipelineEvent.result.reason === "paused" ? t("pipelinePaused") : t("pipelineDone")}: ${(pipelineEvent.result.completed ?? []).map((stage) => stageLabel(t, stage)).join(" \u2192 ")}${pipelineEvent.result.stoppedAt !== null && pipelineEvent.result.stoppedAt !== void 0 ? ` \xB7 ${t("nextStage")} ${stageLabel(t, pipelineEvent.result.stoppedAt)}` : ""}` : `${t("autoRun")}: ${stageLabel(t, pipelineEvent.stage)} \xB7 ${phaseLabel(t, pipelineEvent.phase)}` }),
+        aiDisabled && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-callout", children: t("aiDisabled") })
+      ] })
+    ] }),
+    exporting && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      ExportDialog,
       {
-        key: pid,
-        src: `/photo-picker/media/thumb/${id}/${pid}?v=${version}`,
-        alt: pid,
-        loading: "lazy"
+        t,
+        projectId: id,
+        onClose: () => setExporting(false),
+        onDone: (result) => {
+          setExporting(false);
+          setExportNotice(t("exportDoneToast").replace("{count}", String(result.total ?? 0)));
+        }
       }
-    ))))
-  )) : /* @__PURE__ */ h2("div", { className: "pp-run-empty" }, t("runHistoryEmpty"))) : /* @__PURE__ */ h2("div", { id: "run-panel-ai", role: "tabpanel", "aria-labelledby": "run-tab-ai", className: "pp-run-list" }, aiRuns.length > 0 ? /* @__PURE__ */ h2(Fragment2, null, aiRuns.map((run2) => /* @__PURE__ */ h2(
-    RunHistoryRow,
-    {
-      key: run2.id,
-      t,
-      stage: stageLabel(t, run2.stage),
-      status: run2.status,
-      costCny: run2.costCny,
-      meta: /* @__PURE__ */ h2(Fragment2, null, /* @__PURE__ */ h2("span", null, run2.modelId ?? t("aiRunsLegacy")), /* @__PURE__ */ h2("span", null, run2.startedAt ? new Date(run2.startedAt).toLocaleString() : "\u2014"), /* @__PURE__ */ h2("span", null, t("aiRunTokens"), " ", run2.tokensIn ?? 0, " / ", run2.tokensOut ?? 0), /* @__PURE__ */ h2("span", null, t("aiRunCalls"), " ", run2.callCount ?? 0), /* @__PURE__ */ h2("span", null, t("aiRunDuration"), " ", run2.durationMs === null || run2.durationMs === void 0 ? "\u2014" : `${Math.round(run2.durationMs / 1e3)}${t("secondsShort")}`), run2.errorCode !== null && run2.errorCode !== void 0 && /* @__PURE__ */ h2("span", { className: "pp-run-error" }, run2.errorCode), /* @__PURE__ */ h2("span", null, summarizeStats(t, run2.stats)))
-    }
-  )), aiRuns.length < aiRunsTotal && /* @__PURE__ */ h2("div", { className: "pp-run-load-more" }, /* @__PURE__ */ h2(Button, { size: "sm", disabled: aiRunsLoading, onClick: () => {
-    void loadMoreAiRuns();
-  } }, aiRunsLoading ? t("loading") : t("loadMore")))) : /* @__PURE__ */ h2("div", { className: "pp-run-empty" }, t("aiRunsEmpty"))))), /* @__PURE__ */ h2(ReviewSection, { t, projectId: id, version, onChanged: refresh, onFocusChange: setFocusMode }), /* @__PURE__ */ h2(CalibrationSection, { t, projectId: id, onApplied: refresh }), pipelineNotice !== null && !noticeDismissed && /* @__PURE__ */ h2("div", { className: "pp-toast", "data-kind": pipelineNotice.kind, "aria-live": "polite" }, /* @__PURE__ */ h2("span", { style: { flex: 1 } }, pipelineNotice.text), /* @__PURE__ */ h2(Button, { size: "sm", variant: "ghost", onClick: () => setNoticeDismissed(true) }, t("close"))), exportNotice !== null && /* @__PURE__ */ h2("div", { className: "pp-toast", "data-kind": "done", "aria-live": "polite" }, /* @__PURE__ */ h2("span", { style: { flex: 1 } }, exportNotice), /* @__PURE__ */ h2(Button, { size: "sm", variant: "ghost", onClick: () => setExportNotice(null) }, t("close"))));
+    ),
+    settingsOpen && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      SettingsDrawer,
+      {
+        t,
+        detail: { ...detail, id },
+        onClose: () => setSettingsOpen(false),
+        onSaved: refresh,
+        onRunStage: (stage) => run(stage)
+      }
+    ),
+    error !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "error", title: t("errorTitle"), message: error }),
+    (checkpoints.length > 0 || aiRuns.length > 0) && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("details", { className: "pp-card pp-history pp-run-history", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("summary", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("history") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-history-subtitle", children: t("runHistorySubtitle") })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-history-body", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-run-toolbar", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-run-tabs", role: "tablist", "aria-label": t("history"), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+            "button",
+            {
+              type: "button",
+              id: "run-tab-checkpoints",
+              role: "tab",
+              "aria-selected": runTab === "checkpoints",
+              "aria-controls": "run-panel-checkpoints",
+              className: runTab === "checkpoints" ? "active" : "",
+              onClick: () => setRunTab("checkpoints"),
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("runTabCheckpoints") }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-run-tab-count", children: checkpoints.length })
+              ]
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+            "button",
+            {
+              type: "button",
+              id: "run-tab-ai",
+              role: "tab",
+              "aria-selected": runTab === "ai",
+              "aria-controls": "run-panel-ai",
+              className: runTab === "ai" ? "active" : "",
+              onClick: () => setRunTab("ai"),
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("runTabAi") }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-run-tab-count", children: aiRunsTotal })
+              ]
+            }
+          )
+        ] }) }),
+        runTab === "checkpoints" ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { id: "run-panel-checkpoints", role: "tabpanel", "aria-labelledby": "run-tab-checkpoints", className: "pp-run-list", children: checkpoints.length > 0 ? checkpoints.map((checkpoint) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          RunHistoryRow,
+          {
+            t,
+            stage: stageLabel(t, checkpoint.stage),
+            status: checkpoint.status,
+            costCny: checkpoint.costCny,
+            meta: summarizeStats(t, checkpoint.stats),
+            children: (checkpoint.sampleIds ?? []).length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("details", { className: "pp-run-samples", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("summary", { children: [
+                t("samples"),
+                " \xB7 ",
+                checkpoint.sampleIds.length
+              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { children: checkpoint.sampleIds.map((pid) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                "img",
+                {
+                  src: `/photo-picker/media/thumb/${id}/${pid}?v=${version}`,
+                  alt: pid,
+                  loading: "lazy"
+                },
+                pid
+              )) })
+            ] })
+          },
+          checkpoint.stage
+        )) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-run-empty", children: t("runHistoryEmpty") }) }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { id: "run-panel-ai", role: "tabpanel", "aria-labelledby": "run-tab-ai", className: "pp-run-list", children: aiRuns.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+          aiRuns.map((run2) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            RunHistoryRow,
+            {
+              t,
+              stage: stageLabel(t, run2.stage),
+              status: run2.status,
+              costCny: run2.costCny,
+              meta: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: run2.modelId ?? t("aiRunsLegacy") }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: run2.startedAt ? new Date(run2.startedAt).toLocaleString() : "\u2014" }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { children: [
+                  t("aiRunTokens"),
+                  " ",
+                  run2.tokensIn ?? 0,
+                  " / ",
+                  run2.tokensOut ?? 0
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { children: [
+                  t("aiRunCalls"),
+                  " ",
+                  run2.callCount ?? 0
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { children: [
+                  t("aiRunDuration"),
+                  " ",
+                  run2.durationMs === null || run2.durationMs === void 0 ? "\u2014" : `${Math.round(run2.durationMs / 1e3)}${t("secondsShort")}`
+                ] }),
+                run2.errorCode !== null && run2.errorCode !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-run-error", children: run2.errorCode }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: summarizeStats(t, run2.stats) })
+              ] })
+            },
+            run2.id
+          )),
+          aiRuns.length < aiRunsTotal && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-run-load-more", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", disabled: aiRunsLoading, onClick: () => {
+            void loadMoreAiRuns();
+          }, children: aiRunsLoading ? t("loading") : t("loadMore") }) })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-run-empty", children: t("aiRunsEmpty") }) })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(ReviewSection, { t, projectId: id, version, onChanged: refresh, onFocusChange: setFocusMode }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(CalibrationSection, { t, projectId: id, onApplied: refresh }),
+    pipelineNotice !== null && !noticeDismissed && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-toast", "data-kind": pipelineNotice.kind, "aria-live": "polite", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: { flex: 1 }, children: pipelineNotice.text }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", variant: "ghost", onClick: () => setNoticeDismissed(true), children: t("close") })
+    ] }),
+    exportNotice !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-toast", "data-kind": "done", "aria-live": "polite", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: { flex: 1 }, children: exportNotice }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", variant: "ghost", onClick: () => setExportNotice(null), children: t("close") })
+    ] })
+  ] });
 }
 var GLOBAL_LAYOUT_PROJECT = "project";
 var GLOBAL_LAYOUT_FLAT = "flat";
 function GlobalExportDialog({ t, filters, selectedItems, onClose, onDone }) {
-  const [dest, setDest] = (0, import_react2.useState)("");
-  const [buckets, setBuckets] = (0, import_react2.useState)(["keep", "maybe"]);
-  const [layout, setLayout] = (0, import_react2.useState)("project");
-  const [mode, setMode] = (0, import_react2.useState)("hardlink");
-  const [applyEdits, setApplyEdits] = (0, import_react2.useState)(false);
-  const [preview, setPreview] = (0, import_react2.useState)(null);
-  const [result, setResult] = (0, import_react2.useState)(null);
-  const [busy, setBusy] = (0, import_react2.useState)(false);
-  const [running, setRunning] = (0, import_react2.useState)(false);
-  const [choosing, setChoosing] = (0, import_react2.useState)(false);
-  const [error, setError] = (0, import_react2.useState)(null);
+  const [dest, setDest] = (0, import_react.useState)("");
+  const [buckets, setBuckets] = (0, import_react.useState)(["keep", "maybe"]);
+  const [layout, setLayout] = (0, import_react.useState)("project");
+  const [mode, setMode] = (0, import_react.useState)("hardlink");
+  const [applyEdits, setApplyEdits] = (0, import_react.useState)(false);
+  const [preview, setPreview] = (0, import_react.useState)(null);
+  const [result, setResult] = (0, import_react.useState)(null);
+  const [busy, setBusy] = (0, import_react.useState)(false);
+  const [running, setRunning] = (0, import_react.useState)(false);
+  const [choosing, setChoosing] = (0, import_react.useState)(false);
+  const [error, setError] = (0, import_react.useState)(null);
   const progress = useVirtualExportProgress(running, preview);
   const selected = Array.isArray(selectedItems) ? selectedItems : [];
   const choose = async () => {
@@ -4493,50 +5269,142 @@ function GlobalExportDialog({ t, filters, selectedItems, onClose, onDone }) {
   };
   const counts = preview?.counts ?? result?.counts ?? {};
   const scope = selected.length > 0 ? t("exportScopeSelected").replace("{n}", String(selected.length)) : t("exportScopeFiltered");
-  return /* @__PURE__ */ h2(ModalShell, { title: t("globalExportTitle"), closeLabel: t("close"), onClose }, /* @__PURE__ */ h2("div", { className: "pp-form" }, /* @__PURE__ */ h2("div", { className: "pp-callout" }, scope), /* @__PURE__ */ h2("label", { className: "pp-field" }, /* @__PURE__ */ h2("span", null, t("exportDest")), /* @__PURE__ */ h2("div", { className: "pp-row", style: { alignItems: "stretch" } }, /* @__PURE__ */ h2(
-    "input",
-    {
-      value: dest,
-      onChange: (event) => setDest(event.target.value),
-      placeholder: t("destPlaceholder"),
-      className: "pp-input",
-      style: { flex: 1 }
-    }
-  ), /* @__PURE__ */ h2(Button, { disabled: choosing, onClick: choose }, choosing ? t("choosingFolder") : t("exportChoose")))), /* @__PURE__ */ h2("div", { className: "pp-export-fields" }, /* @__PURE__ */ h2("span", { className: "pp-export-label" }, t("exportBuckets")), /* @__PURE__ */ h2("div", { className: "pp-option-group" }, ["keep", "maybe", "reject"].map((bucket) => /* @__PURE__ */ h2("label", { key: bucket, className: "pp-option" }, /* @__PURE__ */ h2(
-    "input",
-    {
-      type: "checkbox",
-      disabled: selected.length > 0,
-      checked: buckets.includes(bucket),
-      onChange: () => setBuckets((current) => current.includes(bucket) ? current.filter((item) => item !== bucket) : [...current, bucket])
-    }
-  ), verdictLabel(t, bucket)))), /* @__PURE__ */ h2("span", { className: "pp-export-label" }, t("exportLayout")), /* @__PURE__ */ h2("div", { className: "pp-option-group", role: "radiogroup", "aria-label": t("exportLayout") }, /* @__PURE__ */ h2("label", { className: "pp-option" }, /* @__PURE__ */ h2("input", { type: "radio", name: "global-export-layout", value: "project", checked: layout === "project", onChange: () => setLayout(GLOBAL_LAYOUT_PROJECT) }), t("exportLayoutProject")), /* @__PURE__ */ h2("label", { className: "pp-option" }, /* @__PURE__ */ h2("input", { type: "radio", name: "global-export-layout", value: "flat", checked: layout === "flat", onChange: () => setLayout(GLOBAL_LAYOUT_FLAT) }), t("exportLayoutFlat"))), /* @__PURE__ */ h2("span", { className: "pp-export-label" }, t("exportMode")), /* @__PURE__ */ h2("div", { className: "pp-option-group", role: "radiogroup", "aria-label": t("exportMode") }, /* @__PURE__ */ h2("label", { className: "pp-option" }, /* @__PURE__ */ h2("input", { type: "radio", name: "global-export-mode", value: "hardlink", checked: mode === "hardlink", onChange: () => setMode("hardlink") }), t("exportHardlink")), /* @__PURE__ */ h2("label", { className: "pp-option" }, /* @__PURE__ */ h2("input", { type: "radio", name: "global-export-mode", value: "copy", checked: mode === "copy", onChange: () => setMode("copy") }), t("exportCopy"))), /* @__PURE__ */ h2("span", { className: "pp-export-label", "aria-hidden": "true" }), /* @__PURE__ */ h2("div", { className: "pp-option-group pp-option-group-span" }, /* @__PURE__ */ h2("label", { className: "pp-option" }, /* @__PURE__ */ h2("input", { type: "checkbox", checked: applyEdits, onChange: (event) => {
-    setApplyEdits(event.target.checked);
-    setPreview(null);
-  } }), t("applyEdits")))), error !== null && /* @__PURE__ */ h2(StateCard, { kind: "error", title: t("errorTitle"), message: error }), preview !== null && /* @__PURE__ */ h2("div", { className: "pp-export-summary" }, /* @__PURE__ */ h2("div", { className: "pp-row", style: { flexWrap: "wrap" } }, /* @__PURE__ */ h2("span", { className: "pp-chip" }, t("exportPreview"), " ", preview.total ?? 0), Object.entries(counts).map(([bucket, count]) => /* @__PURE__ */ h2("span", { className: "pp-chip", key: bucket }, verdictLabel(t, bucket), " ", String(count))), /* @__PURE__ */ h2("span", { className: "pp-muted" }, t("exportSkipped"), " ", preview.skippedExisting ?? 0), /* @__PURE__ */ h2("span", { className: "pp-muted" }, t("exportConflict"), " ", preview.conflictCount ?? 0), preview.editedCount > 0 && /* @__PURE__ */ h2("span", { className: "pp-muted" }, t("applyEdits"), " ", preview.editedCount)), Object.keys(preview.byProject ?? {}).length > 0 && /* @__PURE__ */ h2("div", { className: "pp-export-projects" }, Object.values(preview.byProject ?? {}).map((entry) => /* @__PURE__ */ h2("span", { className: "pp-chip", key: entry.projectId }, entry.projectName, " ", entry.total)))), result !== null && /* @__PURE__ */ h2("div", { className: "pp-callout" }, t("exportResult"), " ", result.total ?? 0, " \xB7 ", t("manifest"), " ", result.manifestPath), running && /* @__PURE__ */ h2(ExportProgress, { t, progress }), /* @__PURE__ */ h2("div", { className: "pp-actions" }, /* @__PURE__ */ h2(Button, { disabled: busy || dest.trim() === "", onClick: () => {
-    void execute("preview");
-  } }, busy ? t("loading") : t("exportPreview")), /* @__PURE__ */ h2(Button, { variant: "primary", disabled: busy || dest.trim() === "", onClick: () => {
-    void execute("run");
-  } }, t("exportRun")))));
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(ModalShell, { title: t("globalExportTitle"), closeLabel: t("close"), onClose, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-form", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-callout", children: scope }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-field", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("exportDest") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", style: { alignItems: "stretch" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          "input",
+          {
+            value: dest,
+            onChange: (event) => setDest(event.target.value),
+            placeholder: t("destPlaceholder"),
+            className: "pp-input",
+            style: { flex: 1 }
+          }
+        ),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: choosing, onClick: choose, children: choosing ? t("choosingFolder") : t("exportChoose") })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-export-fields", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-export-label", children: t("exportBuckets") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-option-group", children: ["keep", "maybe", "reject"].map((bucket) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-option", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          "input",
+          {
+            type: "checkbox",
+            disabled: selected.length > 0,
+            checked: buckets.includes(bucket),
+            onChange: () => setBuckets((current) => current.includes(bucket) ? current.filter((item) => item !== bucket) : [...current, bucket])
+          }
+        ),
+        verdictLabel(t, bucket)
+      ] }, bucket)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-export-label", children: t("exportLayout") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-option-group", role: "radiogroup", "aria-label": t("exportLayout"), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-option", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { type: "radio", name: "global-export-layout", value: "project", checked: layout === "project", onChange: () => setLayout(GLOBAL_LAYOUT_PROJECT) }),
+          t("exportLayoutProject")
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-option", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { type: "radio", name: "global-export-layout", value: "flat", checked: layout === "flat", onChange: () => setLayout(GLOBAL_LAYOUT_FLAT) }),
+          t("exportLayoutFlat")
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-export-label", children: t("exportMode") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-option-group", role: "radiogroup", "aria-label": t("exportMode"), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-option", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { type: "radio", name: "global-export-mode", value: "hardlink", checked: mode === "hardlink", onChange: () => setMode("hardlink") }),
+          t("exportHardlink")
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-option", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { type: "radio", name: "global-export-mode", value: "copy", checked: mode === "copy", onChange: () => setMode("copy") }),
+          t("exportCopy")
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-export-label", "aria-hidden": "true" }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-option-group pp-option-group-span", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-option", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { type: "checkbox", checked: applyEdits, onChange: (event) => {
+          setApplyEdits(event.target.checked);
+          setPreview(null);
+        } }),
+        t("applyEdits")
+      ] }) })
+    ] }),
+    error !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "error", title: t("errorTitle"), message: error }),
+    preview !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-export-summary", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", style: { flexWrap: "wrap" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-chip", children: [
+          t("exportPreview"),
+          " ",
+          preview.total ?? 0
+        ] }),
+        Object.entries(counts).map(([bucket, count]) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-chip", children: [
+          verdictLabel(t, bucket),
+          " ",
+          String(count)
+        ] }, bucket)),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-muted", children: [
+          t("exportSkipped"),
+          " ",
+          preview.skippedExisting ?? 0
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-muted", children: [
+          t("exportConflict"),
+          " ",
+          preview.conflictCount ?? 0
+        ] }),
+        preview.editedCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-muted", children: [
+          t("applyEdits"),
+          " ",
+          preview.editedCount
+        ] })
+      ] }),
+      Object.keys(preview.byProject ?? {}).length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-export-projects", children: Object.values(preview.byProject ?? {}).map((entry) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-chip", children: [
+        entry.projectName,
+        " ",
+        entry.total
+      ] }, entry.projectId)) })
+    ] }),
+    result !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-callout", children: [
+      t("exportResult"),
+      " ",
+      result.total ?? 0,
+      " \xB7 ",
+      t("manifest"),
+      " ",
+      result.manifestPath
+    ] }),
+    running && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(ExportProgress, { t, progress }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-actions", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: busy || dest.trim() === "", onClick: () => {
+        void execute("preview");
+      }, children: busy ? t("loading") : t("exportPreview") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "primary", disabled: busy || dest.trim() === "", onClick: () => {
+        void execute("run");
+      }, children: t("exportRun") })
+    ] })
+  ] }) });
 }
 function GlobalPhotoWall({ t, projects }) {
-  const [projectIds, setProjectIds] = (0, import_react2.useState)([]);
-  const [scenes, setScenes] = (0, import_react2.useState)([]);
-  const [verdicts, setVerdicts] = (0, import_react2.useState)([]);
-  const [sort, setSort] = (0, import_react2.useState)("score");
-  const [items, setItems] = (0, import_react2.useState)([]);
-  const [total, setTotal] = (0, import_react2.useState)(0);
-  const [loading, setLoading] = (0, import_react2.useState)(true);
-  const [loadingMore, setLoadingMore] = (0, import_react2.useState)(false);
-  const [warnings, setWarnings] = (0, import_react2.useState)([]);
-  const [error, setError] = (0, import_react2.useState)(null);
-  const [selected, setSelected] = (0, import_react2.useState)([]);
-  const [active, setActive] = (0, import_react2.useState)(null);
-  const [exporting, setExporting] = (0, import_react2.useState)(false);
-  const [exportNotice, setExportNotice] = (0, import_react2.useState)(null);
-  const [extractingStyle, setExtractingStyle] = (0, import_react2.useState)(false);
-  const [styleNotice, setStyleNotice] = (0, import_react2.useState)(null);
-  const requestRef = (0, import_react2.useRef)(0);
+  const [projectIds, setProjectIds] = (0, import_react.useState)([]);
+  const [scenes, setScenes] = (0, import_react.useState)([]);
+  const [verdicts, setVerdicts] = (0, import_react.useState)([]);
+  const [sort, setSort] = (0, import_react.useState)("score");
+  const [items, setItems] = (0, import_react.useState)([]);
+  const [total, setTotal] = (0, import_react.useState)(0);
+  const [loading, setLoading] = (0, import_react.useState)(true);
+  const [loadingMore, setLoadingMore] = (0, import_react.useState)(false);
+  const [warnings, setWarnings] = (0, import_react.useState)([]);
+  const [error, setError] = (0, import_react.useState)(null);
+  const [selected, setSelected] = (0, import_react.useState)([]);
+  const [active, setActive] = (0, import_react.useState)(null);
+  const [exporting, setExporting] = (0, import_react.useState)(false);
+  const [exportNotice, setExportNotice] = (0, import_react.useState)(null);
+  const [extractingStyle, setExtractingStyle] = (0, import_react.useState)(false);
+  const [styleNotice, setStyleNotice] = (0, import_react.useState)(null);
+  const requestRef = (0, import_react.useRef)(0);
   const filterKey = JSON.stringify({ projectIds, scenes, verdicts, sort });
   const fetchPage = async (offset) => {
     const params = new URLSearchParams({ limit: "120", offset: String(offset), sort });
@@ -4579,7 +5447,7 @@ function GlobalPhotoWall({ t, projects }) {
       }
     }
   };
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     void load(0, false);
   }, [filterKey]);
   const keyOf = (item) => `${item.projectId}:${item.id}`;
@@ -4592,95 +5460,188 @@ function GlobalPhotoWall({ t, projects }) {
   const toggleScene = (id) => setScenes((current) => current.includes(id) ? current.filter((value) => value !== id) : [...current, id]);
   const toggleVerdict = (id) => setVerdicts((current) => current.includes(id) ? current.filter((value) => value !== id) : [...current, id]);
   const projectSummary = projectIds.length === 0 ? t("allProjects") : t("selectedProjects").replace("{n}", String(projectIds.length));
-  return /* @__PURE__ */ h2("section", { className: "pp-global-wall" }, /* @__PURE__ */ h2("div", { className: "pp-global-toolbar" }, /* @__PURE__ */ h2("div", { className: "pp-toolbar-group" }, /* @__PURE__ */ h2("span", { className: "pp-section-title" }, t("allPhotosTab")), /* @__PURE__ */ h2("details", { className: "pp-project-picker" }, /* @__PURE__ */ h2("summary", null, projectSummary), /* @__PURE__ */ h2("div", { className: "pp-project-picker-menu" }, /* @__PURE__ */ h2("label", { className: "pp-project-picker-all" }, /* @__PURE__ */ h2("input", { type: "checkbox", checked: projectIds.length === 0, onChange: () => setProjectIds([]) }), t("allProjects")), (projects ?? []).map((project) => /* @__PURE__ */ h2("label", { key: project.id, title: project.name }, /* @__PURE__ */ h2("input", { type: "checkbox", checked: projectIds.includes(project.id), onChange: () => toggleProject(project.id) }), /* @__PURE__ */ h2("span", { className: "pp-project-option" }, project.name))))), /* @__PURE__ */ h2("label", { className: "pp-toolbar-field" }, /* @__PURE__ */ h2("span", null, t("sortLabel")), /* @__PURE__ */ h2("select", { className: "pp-select pp-select-sm", value: sort, onChange: (event) => setSort(event.target.value) }, /* @__PURE__ */ h2("option", { value: "score" }, t("sortScore")), /* @__PURE__ */ h2("option", { value: "score_asc" }, t("sortScoreAsc")), /* @__PURE__ */ h2("option", { value: "taken_at" }, t("sortTaken")), /* @__PURE__ */ h2("option", { value: "project" }, t("sortProject")))), /* @__PURE__ */ h2("span", { className: "pp-muted" }, total, " ", t("photos"))), /* @__PURE__ */ h2("div", { className: "pp-toolbar-group pp-toolbar-end" }, selected.length >= 1 && selected.length <= 5 && /* @__PURE__ */ h2(Button, { onClick: () => setExtractingStyle(true) }, t("styleExtractAction")), /* @__PURE__ */ h2(Button, { disabled: total === 0, onClick: () => setExporting(true) }, selected.length > 0 ? t("exportSelected").replace("{n}", String(selected.length)) : t("exportFiltered")))), /* @__PURE__ */ h2("div", { className: "pp-filter-chips" }, /* @__PURE__ */ h2("span", { className: "pp-filter-label" }, t("sceneFilter")), /* @__PURE__ */ h2("button", { type: "button", className: `pp-filter-chip${scenes.length === 0 ? " active" : ""}`, onClick: () => setScenes([]) }, t("filterAll")), Object.keys(SCENE_KEYS).map((scene) => /* @__PURE__ */ h2(
-    "button",
-    {
-      type: "button",
-      key: scene,
-      className: `pp-filter-chip${scenes.includes(scene) ? " active" : ""}`,
-      onClick: () => toggleScene(scene)
-    },
-    sceneLabel(t, scene)
-  ))), /* @__PURE__ */ h2("div", { className: "pp-filter-chips" }, /* @__PURE__ */ h2("span", { className: "pp-filter-label" }, t("verdictLabel")), /* @__PURE__ */ h2("button", { type: "button", className: `pp-filter-chip${verdicts.length === 0 ? " active" : ""}`, onClick: () => setVerdicts([]) }, t("filterAll")), ["keep", "maybe", "reject"].map((verdict) => /* @__PURE__ */ h2(
-    "button",
-    {
-      type: "button",
-      key: verdict,
-      className: `pp-filter-chip${verdicts.includes(verdict) ? " active" : ""}`,
-      onClick: () => toggleVerdict(verdict)
-    },
-    verdictLabel(t, verdict)
-  ))), warnings.length > 0 && /* @__PURE__ */ h2("div", { className: "pp-callout" }, warnings.map((warning) => `${warning.projectId}: ${warning.message}`).join(" \xB7 ")), error !== null && /* @__PURE__ */ h2("div", { className: "pp-error" }, error, " ", /* @__PURE__ */ h2(Button, { size: "sm", onClick: () => {
-    void load(0, false);
-  } }, t("retry"))), loading && items.length === 0 ? /* @__PURE__ */ h2(StateCard, { kind: "loading", title: t("loading") }) : items.length === 0 ? /* @__PURE__ */ h2(StateCard, { kind: "empty", title: t("globalWallEmpty"), action: /* @__PURE__ */ h2(Button, { onClick: () => {
-    setProjectIds([]);
-    setScenes([]);
-    setVerdicts([]);
-  } }, t("clearFilters")) }) : /* @__PURE__ */ h2(Fragment2, null, /* @__PURE__ */ h2("div", { className: "pp-global-grid" }, items.map((item) => {
-    const key = keyOf(item);
-    const sceneText = (item.scenes ?? []).map((scene) => sceneLabel(t, scene)).join(" \xB7 ");
-    return /* @__PURE__ */ h2("div", { className: "pp-tile-wrap", key }, /* @__PURE__ */ h2(
-      "button",
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { className: "pp-global-wall", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-global-toolbar", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-toolbar-group", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-section-title", children: t("allPhotosTab") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("details", { className: "pp-project-picker", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("summary", { children: projectSummary }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-project-picker-menu", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-project-picker-all", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { type: "checkbox", checked: projectIds.length === 0, onChange: () => setProjectIds([]) }),
+              t("allProjects")
+            ] }),
+            (projects ?? []).map((project) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { title: project.name, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("input", { type: "checkbox", checked: projectIds.includes(project.id), onChange: () => toggleProject(project.id) }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-project-option", children: project.name })
+            ] }, project.id))
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("label", { className: "pp-toolbar-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: t("sortLabel") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("select", { className: "pp-select pp-select-sm", value: sort, onChange: (event) => setSort(event.target.value), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "score", children: t("sortScore") }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "score_asc", children: t("sortScoreAsc") }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "taken_at", children: t("sortTaken") }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("option", { value: "project", children: t("sortProject") })
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-muted", children: [
+          total,
+          " ",
+          t("photos")
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-toolbar-group pp-toolbar-end", children: [
+        selected.length >= 1 && selected.length <= 5 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { onClick: () => setExtractingStyle(true), children: t("styleExtractAction") }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { disabled: total === 0, onClick: () => setExporting(true), children: selected.length > 0 ? t("exportSelected").replace("{n}", String(selected.length)) : t("exportFiltered") })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-filter-chips", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-filter-label", children: t("sceneFilter") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", className: `pp-filter-chip${scenes.length === 0 ? " active" : ""}`, onClick: () => setScenes([]), children: t("filterAll") }),
+      Object.keys(SCENE_KEYS).map((scene) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        "button",
+        {
+          type: "button",
+          className: `pp-filter-chip${scenes.includes(scene) ? " active" : ""}`,
+          onClick: () => toggleScene(scene),
+          children: sceneLabel(t, scene)
+        },
+        scene
+      ))
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-filter-chips", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-filter-label", children: t("verdictLabel") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", className: `pp-filter-chip${verdicts.length === 0 ? " active" : ""}`, onClick: () => setVerdicts([]), children: t("filterAll") }),
+      ["keep", "maybe", "reject"].map((verdict) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        "button",
+        {
+          type: "button",
+          className: `pp-filter-chip${verdicts.includes(verdict) ? " active" : ""}`,
+          onClick: () => toggleVerdict(verdict),
+          children: verdictLabel(t, verdict)
+        },
+        verdict
+      ))
+    ] }),
+    warnings.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-callout", children: warnings.map((warning) => `${warning.projectId}: ${warning.message}`).join(" \xB7 ") }),
+    error !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-error", children: [
+      error,
+      " ",
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", onClick: () => {
+        void load(0, false);
+      }, children: t("retry") })
+    ] }),
+    loading && items.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "loading", title: t("loading") }) : items.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "empty", title: t("globalWallEmpty"), action: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { onClick: () => {
+      setProjectIds([]);
+      setScenes([]);
+      setVerdicts([]);
+    }, children: t("clearFilters") }) }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-global-grid", children: items.map((item) => {
+        const key = keyOf(item);
+        const sceneText = (item.scenes ?? []).map((scene) => sceneLabel(t, scene)).join(" \xB7 ");
+        return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-tile-wrap", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+            "button",
+            {
+              type: "button",
+              className: `pp-tile${selected.includes(key) ? " selected" : ""}`,
+              title: `${item.projectName} \xB7 ${item.relPath}`,
+              onClick: () => setActive(item),
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { src: `${item.thumbUrl}?v=${item.projectUpdatedAt ?? 0}`, alt: item.relPath, loading: "lazy" }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-tile-bar", style: { background: VERDICT_COLORS[item.verdict] ?? "var(--dsw-alias-border-l2)" } }),
+                item.score !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-tile-score", children: Number(item.score).toFixed(1) }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-global-project", children: item.projectName }),
+                sceneText !== "" && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-tile-scenes", children: sceneText })
+              ]
+            }
+          ),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+            "input",
+            {
+              className: "pp-check",
+              type: "checkbox",
+              checked: selected.includes(key),
+              onChange: () => toggleSelected(item),
+              "aria-label": `${item.projectName} ${item.relPath}`
+            }
+          )
+        ] }, key);
+      }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", style: { justifyContent: "space-between", alignItems: "center" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-muted", children: selected.length > 0 ? `${t("selectedCount")} ${selected.length}` : "" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", children: [
+          selected.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", variant: "ghost", onClick: () => setSelected([]), children: t("clearSelection") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", variant: "ghost", onClick: () => setSelected(items.map(keyOf)), children: t("selectLoaded") }),
+          items.length < total && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", disabled: loadingMore, onClick: () => {
+            void load(items.length, true);
+          }, children: loadingMore ? t("loading") : t("loadMore") })
+        ] })
+      ] })
+    ] }),
+    active !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(ModalShell, { title: active.projectName, closeLabel: t("close"), onClose: () => setActive(null), children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-global-lightbox", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("img", { src: `${active.previewUrl}?v=${active.projectUpdatedAt ?? 0}`, alt: active.relPath }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-muted", children: active.relPath }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-row", style: { flexWrap: "wrap" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-chip", children: active.projectName }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-pill", children: verdictLabel(t, active.verdict) }),
+        active.score !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-chip", children: [
+          t("scoreLabel"),
+          " ",
+          Number(active.score).toFixed(1)
+        ] }),
+        (active.scenes ?? []).map((scene) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-chip", children: sceneLabel(t, scene) }, scene))
+      ] })
+    ] }) }),
+    exporting && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      GlobalExportDialog,
       {
-        type: "button",
-        className: `pp-tile${selected.includes(key) ? " selected" : ""}`,
-        title: `${item.projectName} \xB7 ${item.relPath}`,
-        onClick: () => setActive(item)
-      },
-      /* @__PURE__ */ h2("img", { src: `${item.thumbUrl}?v=${item.projectUpdatedAt ?? 0}`, alt: item.relPath, loading: "lazy" }),
-      /* @__PURE__ */ h2("span", { className: "pp-tile-bar", style: { background: VERDICT_COLORS[item.verdict] ?? "var(--dsw-alias-border-l2)" } }),
-      item.score !== null && /* @__PURE__ */ h2("span", { className: "pp-tile-score" }, Number(item.score).toFixed(1)),
-      /* @__PURE__ */ h2("span", { className: "pp-global-project" }, item.projectName),
-      sceneText !== "" && /* @__PURE__ */ h2("span", { className: "pp-tile-scenes" }, sceneText)
-    ), /* @__PURE__ */ h2(
-      "input",
+        t,
+        filters: { projectIds, scenes, verdicts },
+        selectedItems,
+        onClose: () => setExporting(false),
+        onDone: (result) => {
+          setExporting(false);
+          setExportNotice(t("exportDoneToast").replace("{count}", String(result.total ?? 0)));
+        }
+      }
+    ),
+    extractingStyle && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      StyleExtractDialog,
       {
-        className: "pp-check",
-        type: "checkbox",
-        checked: selected.includes(key),
-        onChange: () => toggleSelected(item),
-        "aria-label": `${item.projectName} ${item.relPath}`
+        t,
+        items: selectedItems,
+        onClose: () => setExtractingStyle(false),
+        onDone: (result) => {
+          setExtractingStyle(false);
+          const warning = result?.warning !== null && result?.warning !== void 0 ? ` \xB7 ${result.warning}` : "";
+          setStyleNotice(`${t("styleExtracted").replace("{name}", String(result?.preset?.name ?? ""))}${warning}`);
+        }
       }
-    ));
-  })), /* @__PURE__ */ h2("div", { className: "pp-row", style: { justifyContent: "space-between", alignItems: "center" } }, /* @__PURE__ */ h2("span", { className: "pp-muted" }, selected.length > 0 ? `${t("selectedCount")} ${selected.length}` : ""), /* @__PURE__ */ h2("div", { className: "pp-row" }, selected.length > 0 && /* @__PURE__ */ h2(Button, { size: "sm", variant: "ghost", onClick: () => setSelected([]) }, t("clearSelection")), /* @__PURE__ */ h2(Button, { size: "sm", variant: "ghost", onClick: () => setSelected(items.map(keyOf)) }, t("selectLoaded")), items.length < total && /* @__PURE__ */ h2(Button, { size: "sm", disabled: loadingMore, onClick: () => {
-    void load(items.length, true);
-  } }, loadingMore ? t("loading") : t("loadMore"))))), active !== null && /* @__PURE__ */ h2(ModalShell, { title: active.projectName, closeLabel: t("close"), onClose: () => setActive(null) }, /* @__PURE__ */ h2("div", { className: "pp-global-lightbox" }, /* @__PURE__ */ h2("img", { src: `${active.previewUrl}?v=${active.projectUpdatedAt ?? 0}`, alt: active.relPath }), /* @__PURE__ */ h2("div", { className: "pp-muted" }, active.relPath), /* @__PURE__ */ h2("div", { className: "pp-row", style: { flexWrap: "wrap" } }, /* @__PURE__ */ h2("span", { className: "pp-chip" }, active.projectName), /* @__PURE__ */ h2("span", { className: "pp-pill" }, verdictLabel(t, active.verdict)), active.score !== null && /* @__PURE__ */ h2("span", { className: "pp-chip" }, t("scoreLabel"), " ", Number(active.score).toFixed(1)), (active.scenes ?? []).map((scene) => /* @__PURE__ */ h2("span", { key: scene, className: "pp-chip" }, sceneLabel(t, scene)))))), exporting && /* @__PURE__ */ h2(
-    GlobalExportDialog,
-    {
-      t,
-      filters: { projectIds, scenes, verdicts },
-      selectedItems,
-      onClose: () => setExporting(false),
-      onDone: (result) => {
-        setExporting(false);
-        setExportNotice(t("exportDoneToast").replace("{count}", String(result.total ?? 0)));
-      }
-    }
-  ), extractingStyle && /* @__PURE__ */ h2(
-    StyleExtractDialog,
-    {
-      t,
-      items: selectedItems,
-      onClose: () => setExtractingStyle(false),
-      onDone: (result) => {
-        setExtractingStyle(false);
-        const warning = result?.warning !== null && result?.warning !== void 0 ? ` \xB7 ${result.warning}` : "";
-        setStyleNotice(`${t("styleExtracted").replace("{name}", String(result?.preset?.name ?? ""))}${warning}`);
-      }
-    }
-  ), exportNotice !== null && /* @__PURE__ */ h2("div", { className: "pp-toast", "data-kind": "done", "aria-live": "polite" }, /* @__PURE__ */ h2("span", { style: { flex: 1 } }, exportNotice), /* @__PURE__ */ h2(Button, { size: "sm", variant: "ghost", onClick: () => setExportNotice(null) }, t("close"))), styleNotice !== null && /* @__PURE__ */ h2("div", { className: "pp-toast", "data-kind": "done", "aria-live": "polite" }, /* @__PURE__ */ h2("span", { style: { flex: 1 } }, styleNotice), /* @__PURE__ */ h2(Button, { size: "sm", variant: "ghost", onClick: () => setStyleNotice(null) }, t("close"))));
+    ),
+    exportNotice !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-toast", "data-kind": "done", "aria-live": "polite", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: { flex: 1 }, children: exportNotice }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", variant: "ghost", onClick: () => setExportNotice(null), children: t("close") })
+    ] }),
+    styleNotice !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-toast", "data-kind": "done", "aria-live": "polite", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { style: { flex: 1 }, children: styleNotice }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", variant: "ghost", onClick: () => setStyleNotice(null), children: t("close") })
+    ] })
+  ] });
 }
 function Workbench({ t }) {
-  (0, import_react2.useSyncExternalStore)(subscribeLanguage, getLanguage);
-  const [projects, setProjects] = (0, import_react2.useState)(null);
-  const [selected, setSelected] = (0, import_react2.useState)(null);
-  const [view, setView] = (0, import_react2.useState)("projects");
-  const [creating, setCreating] = (0, import_react2.useState)(false);
-  const [deleting, setDeleting] = (0, import_react2.useState)(null);
-  const [error, setError] = (0, import_react2.useState)(null);
-  const pageRef = (0, import_react2.useRef)(null);
-  const projectListScrollRef = (0, import_react2.useRef)(0);
-  const restoreProjectListScrollRef = (0, import_react2.useRef)(false);
+  (0, import_react.useSyncExternalStore)(subscribeLanguage, getLanguage);
+  const [projects, setProjects] = (0, import_react.useState)(null);
+  const [selected, setSelected] = (0, import_react.useState)(null);
+  const [view, setView] = (0, import_react.useState)("projects");
+  const [creating, setCreating] = (0, import_react.useState)(false);
+  const [deleting, setDeleting] = (0, import_react.useState)(null);
+  const [error, setError] = (0, import_react.useState)(null);
+  const pageRef = (0, import_react.useRef)(null);
+  const projectListScrollRef = (0, import_react.useRef)(0);
+  const restoreProjectListScrollRef = (0, import_react.useRef)(false);
   const rememberProjectListScroll = () => {
     if (view !== "projects" || selected !== null || creating) return;
     projectListScrollRef.current = pageRef.current?.scrollTop ?? 0;
@@ -4706,7 +5667,7 @@ function Workbench({ t }) {
     setSelected(null);
     setCreating(false);
   };
-  (0, import_react2.useLayoutEffect)(() => {
+  (0, import_react.useLayoutEffect)(() => {
     if (!restoreProjectListScrollRef.current) return;
     if (selected !== null || view !== "projects" || creating) return;
     const page = pageRef.current;
@@ -4723,7 +5684,7 @@ function Workbench({ t }) {
       setError(String(cause));
     }
   };
-  (0, import_react2.useEffect)(() => {
+  (0, import_react.useEffect)(() => {
     reload();
   }, []);
   const deleteProject = async (project) => {
@@ -4740,69 +5701,122 @@ function Workbench({ t }) {
     }
   };
   const list = projects ?? [];
-  return /* @__PURE__ */ h2("div", { className: "pp-page", ref: pageRef }, /* @__PURE__ */ h2("div", { className: "pp-shell" }, /* @__PURE__ */ h2("header", { className: "pp-header" }, /* @__PURE__ */ h2("div", { className: "pp-title-wrap" }, /* @__PURE__ */ h2("span", { className: "pp-mark", "aria-hidden": "true" }, /* @__PURE__ */ h2("svg", { width: "22", height: "22", viewBox: "0 0 24 24", fill: "none" }, /* @__PURE__ */ h2("circle", { cx: "12", cy: "12", r: "8.4", stroke: "currentColor", strokeWidth: "1.6" }), /* @__PURE__ */ h2("path", { d: "M12 3.9 16.15 8.3l-1.55 5.25h-5.2L7.85 8.3 12 3.9Z", stroke: "currentColor", strokeWidth: "1.4", strokeLinejoin: "round" }), /* @__PURE__ */ h2("circle", { cx: "12", cy: "12", r: "2.6", stroke: "currentColor", strokeWidth: "1.4" }))), /* @__PURE__ */ h2("div", null, /* @__PURE__ */ h2("h1", { className: "pp-title" }, t("title")), /* @__PURE__ */ h2("p", { className: "pp-subtitle" }, t("subtitle")))), /* @__PURE__ */ h2("div", { className: "pp-header-actions" }, /* @__PURE__ */ h2(
-    "button",
-    {
-      type: "button",
-      className: "pp-lang",
-      title: t("language"),
-      onClick: () => setLanguage(getLanguage() === "zh" ? "en" : "zh")
-    },
-    getLanguage() === "zh" ? "EN" : "\u4E2D"
-  ), view === "projects" && /* @__PURE__ */ h2(Button, { variant: "primary", onClick: () => {
-    rememberProjectListScroll();
-    setCreating(true);
-    setSelected(null);
-  } }, t("newProject")))), /* @__PURE__ */ h2("div", { className: "pp-view-tabs" }, /* @__PURE__ */ h2("button", { type: "button", className: view === "projects" && selected === null ? "active" : "", onClick: switchToProjects }, t("projectsTab")), /* @__PURE__ */ h2("button", { type: "button", className: view === "global" ? "active" : "", onClick: switchToGlobal }, t("allPhotosTab"))), error !== null && /* @__PURE__ */ h2(StateCard, { kind: "error", title: t("errorTitle"), message: error }), selected !== null ? /* @__PURE__ */ h2(ProjectDetail, { t, id: selected, onBack: backToProjects }) : view === "global" ? /* @__PURE__ */ h2(GlobalPhotoWall, { t, projects: list }) : creating ? /* @__PURE__ */ h2(
-    CreateForm,
-    {
-      t,
-      onCreated: (id) => {
-        setCreating(false);
-        setSelected(id);
-        void reload();
-      },
-      onCancel: () => {
-        restoreProjectListScrollRef.current = true;
-        setCreating(false);
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-page", ref: pageRef, children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-shell", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("header", { className: "pp-header", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-title-wrap", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-mark", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("svg", { width: "22", height: "22", viewBox: "0 0 24 24", fill: "none", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: "12", cy: "12", r: "8.4", stroke: "currentColor", strokeWidth: "1.6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("path", { d: "M12 3.9 16.15 8.3l-1.55 5.25h-5.2L7.85 8.3 12 3.9Z", stroke: "currentColor", strokeWidth: "1.4", strokeLinejoin: "round" }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: "12", cy: "12", r: "2.6", stroke: "currentColor", strokeWidth: "1.4" })
+        ] }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h1", { className: "pp-title", children: t("title") }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "pp-subtitle", children: t("subtitle") })
+        ] })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-header-actions", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+          "button",
+          {
+            type: "button",
+            className: "pp-lang",
+            title: t("language"),
+            onClick: () => setLanguage(getLanguage() === "zh" ? "en" : "zh"),
+            children: getLanguage() === "zh" ? "EN" : "\u4E2D"
+          }
+        ),
+        view === "projects" && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "primary", onClick: () => {
+          rememberProjectListScroll();
+          setCreating(true);
+          setSelected(null);
+        }, children: t("newProject") })
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-view-tabs", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", className: view === "projects" && selected === null ? "active" : "", onClick: switchToProjects, children: t("projectsTab") }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", className: view === "global" ? "active" : "", onClick: switchToGlobal, children: t("allPhotosTab") })
+    ] }),
+    error !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "error", title: t("errorTitle"), message: error }),
+    selected !== null ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(ProjectDetail, { t, id: selected, onBack: backToProjects }) : view === "global" ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(GlobalPhotoWall, { t, projects: list }) : creating ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      CreateForm,
+      {
+        t,
+        onCreated: (id) => {
+          setCreating(false);
+          setSelected(id);
+          void reload();
+        },
+        onCancel: () => {
+          restoreProjectListScrollRef.current = true;
+          setCreating(false);
+        }
       }
-    }
-  ) : projects === null ? /* @__PURE__ */ h2(StateCard, { kind: "loading", title: t("loading") }) : list.length === 0 ? /* @__PURE__ */ h2(
-    StateCard,
-    {
-      kind: "empty",
-      title: t("empty"),
-      message: t("subtitle"),
-      action: /* @__PURE__ */ h2(Button, { variant: "primary", onClick: () => setCreating(true) }, t("newProject"))
-    }
-  ) : /* @__PURE__ */ h2("div", { className: "pp-projects" }, list.map((project) => /* @__PURE__ */ h2("div", { className: "pp-project-wrap", key: project.id }, /* @__PURE__ */ h2(
-    "button",
-    {
-      type: "button",
-      className: "pp-project",
-      onClick: () => openProject(project.id)
-    },
-    /* @__PURE__ */ h2("span", { className: "pp-project-top" }, /* @__PURE__ */ h2("strong", { className: "pp-project-name" }, project.name), /* @__PURE__ */ h2("span", { className: "pp-pill" }, statusLabel(t, project.status)), /* @__PURE__ */ h2("span", { className: "pp-chevron" }, "\u2192")),
-    /* @__PURE__ */ h2("span", { className: "pp-project-path", title: project.sourcePath }, project.sourcePath),
-    /* @__PURE__ */ h2("span", { className: "pp-project-meta" }, /* @__PURE__ */ h2("span", { className: "pp-chip" }, Object.values(project.counts ?? {}).reduce((sum, n) => sum + Number(n ?? 0), 0), " ", t("photos")), Object.entries(project.counts ?? {}).map(([state, n]) => /* @__PURE__ */ h2("span", { className: "pp-chip", key: state }, stateLabel(t, state), " ", String(n))), /* @__PURE__ */ h2("span", { className: "pp-project-spent" }, t("spent"), " \xA5", Number(project.cost?.spentCny ?? 0).toFixed(4)))
-  ), /* @__PURE__ */ h2(
-    "button",
-    {
-      type: "button",
-      className: "pp-project-delete",
-      "aria-label": t("deleteProject"),
-      title: t("deleteProject"),
-      disabled: deleting === project.id,
-      onClick: () => {
-        void deleteProject(project);
+    ) : projects === null ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(StateCard, { kind: "loading", title: t("loading") }) : list.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      StateCard,
+      {
+        kind: "empty",
+        title: t("empty"),
+        message: t("subtitle"),
+        action: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { variant: "primary", onClick: () => setCreating(true), children: t("newProject") })
       }
-    },
-    /* @__PURE__ */ h2("svg", { width: "15", height: "15", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true" }, /* @__PURE__ */ h2("path", { d: "M3 4.5h10M6 4.5V3h4v1.5M4.5 4.5l.6 8.2a1 1 0 0 0 1 .8h3.8a1 1 0 0 0 1-.8l.6-8.2M6.5 7v4M9.5 7v4", stroke: "currentColor", strokeWidth: "1.2", strokeLinecap: "round", strokeLinejoin: "round" }))
-  ))))));
+    ) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-projects", children: list.map((project) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-project-wrap", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+        "button",
+        {
+          type: "button",
+          className: "pp-project",
+          onClick: () => openProject(project.id),
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-project-top", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("strong", { className: "pp-project-name", children: project.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-pill", children: statusLabel(t, project.status) }),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-chevron", children: "\u2192" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "pp-project-path", title: project.sourcePath, children: project.sourcePath }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-project-meta", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-chip", children: [
+                Object.values(project.counts ?? {}).reduce((sum, n) => sum + Number(n ?? 0), 0),
+                " ",
+                t("photos")
+              ] }),
+              Object.entries(project.counts ?? {}).map(([state, n]) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-chip", children: [
+                stateLabel(t, state),
+                " ",
+                String(n)
+              ] }, state)),
+              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("span", { className: "pp-project-spent", children: [
+                t("spent"),
+                " \xA5",
+                Number(project.cost?.spentCny ?? 0).toFixed(4)
+              ] })
+            ] })
+          ]
+        }
+      ),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        "button",
+        {
+          type: "button",
+          className: "pp-project-delete",
+          "aria-label": t("deleteProject"),
+          title: t("deleteProject"),
+          disabled: deleting === project.id,
+          onClick: () => {
+            void deleteProject(project);
+          },
+          children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("svg", { width: "15", height: "15", viewBox: "0 0 16 16", fill: "none", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("path", { d: "M3 4.5h10M6 4.5V3h4v1.5M4.5 4.5l.6 8.2a1 1 0 0 0 1 .8h3.8a1 1 0 0 0 1-.8l.6-8.2M6.5 7v4M9.5 7v4", stroke: "currentColor", strokeWidth: "1.2", strokeLinecap: "round", strokeLinejoin: "round" }) })
+        }
+      )
+    ] }, project.id)) })
+  ] }) });
 }
 function PhotoPickerIcon({ size }) {
   const edge = size ?? 16;
-  return /* @__PURE__ */ h2("svg", { width: edge, height: edge, viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", style: { display: "block" } }, /* @__PURE__ */ h2("circle", { cx: "12", cy: "12", r: "8.4", stroke: "currentColor", strokeWidth: "1.6" }), /* @__PURE__ */ h2("path", { d: "M12 3.9 16.15 8.3l-1.55 5.25h-5.2L7.85 8.3 12 3.9Z", stroke: "currentColor", strokeWidth: "1.4", strokeLinejoin: "round" }), /* @__PURE__ */ h2("circle", { cx: "12", cy: "12", r: "2.6", stroke: "currentColor", strokeWidth: "1.4" }));
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("svg", { width: edge, height: edge, viewBox: "0 0 24 24", fill: "none", "aria-hidden": "true", style: { display: "block" }, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: "12", cy: "12", r: "8.4", stroke: "currentColor", strokeWidth: "1.6" }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("path", { d: "M12 3.9 16.15 8.3l-1.55 5.25h-5.2L7.85 8.3 12 3.9Z", stroke: "currentColor", strokeWidth: "1.4", strokeLinejoin: "round" }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("circle", { cx: "12", cy: "12", r: "2.6", stroke: "currentColor", strokeWidth: "1.4" })
+  ] });
 }
 var inject = ["slots", "locale"];
 function apply(ctx) {
@@ -4811,7 +5825,7 @@ function apply(ctx) {
   ctx.effect(() => ctx.locale.register(NS, { zh, en }), "photo-picker.locale");
   ctx.slots.inject("main", () => ctx.slots.register(
     { name: "main", key: PANEL_ID },
-    () => /* @__PURE__ */ h2(Workbench, { t })
+    () => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Workbench, { t })
   ));
   ctx.slots.inject("sidebar.panellist", () => ctx.slots.register(
     { name: "sidebar.panellist", id: PANEL_ID, order: 20, label: () => t("title") },

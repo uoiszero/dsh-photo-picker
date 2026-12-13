@@ -1,6 +1,6 @@
 {
   "name": "dsh-photo-picker",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "type": "module",
   "exports": {
     ".": "./index.js",
@@ -38,6 +38,10 @@
         "@deepseek-ai/dsh-client-locale"
       ]
     }
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.1",
+    "node": "^24.22.3 || >=26.13.1"
   },
   "description": "DSH photo picker workbench: scan, AI triage, review and export.",
   "repository": {

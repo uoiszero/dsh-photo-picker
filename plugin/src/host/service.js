@@ -59,6 +59,8 @@ export class PhotoPickerService extends Service {
     this.events = new EventEmitter()
     this.running = new Map()
     this.imageModelCache = new Map()
+    // DSH 0.3 起 WebServer 路由默认 auth: 'required'：面板与 /photo-picker/api 同源，
+    // 浏览器自带登录 Cookie 即可通过；不要声明 auth: 'anonymous'（见 AGENTS.md）。
     ctx.effect(
       () => ctx.webServer.register({
         kind: 'prefix',

@@ -6,9 +6,9 @@
 
 `photo-picker` 是一个 DSH（DeepSeek Harness）插件 bundle：Host 侧（ESM JavaScript，Cordis 服务）负责照片扫描、本地预处理、AI 分层筛选、复核数据、校准与导出；Client 侧（React + TSX，esbuild 打包）是左侧栏「照片工作台」页面。所有状态在一个项目 SQLite 里，agent 工具 `photo_picker` / `photo_picker_export` 与面板共享同一个服务。
 
-- 版本：`0.8.0`（npm 由维护者手动发布）
+- 版本：`0.8.1`（npm 由维护者手动发布）
 - 许可证：MIT
-- 平台：macOS 与 Windows（Windows 11 ARM64 已真机跑通完整流程；x64 由 `windows-latest` CI 覆盖）；已验证 DSH `0.2.2-rc.1` / `0.2.2-rc.2`（macOS）与 `0.2.1-rc.3`（Windows）；Node 22.23+（`node:sqlite`）
+- 平台：macOS 与 Windows（Windows 11 ARM64 已真机跑通完整流程；x64 由 `windows-latest` CI 覆盖）；已验证 DSH `0.3.0-rc.1`（macOS），0.3.0-rc.1 的 Windows 真机冒烟待补；`engines.dsh` 声明为 `^0.3.0-rc.1`（DSH 0.2.x 用 0.8.0）；Node `^24.22.3 || >=26.13.1`（`node:sqlite`）
 - 文档：`docs/superpowers/specs/`（设计）、`docs/superpowers/plans/`（执行计划与状态）
 
 ## 快速命令
@@ -77,6 +77,8 @@ npm run verify           # 以上全串一遍，与 CI 同一套门禁
 
 ## 已知坑（都踩过）
 
+- **React 19 / JSX**：DSH 0.3.0 起客户端运行时是 React 19，`@types/react` 19 不再有全局 `JSX` 命名空间。客户端必须用**自动 JSX 运行时**——`tsconfig.json` 的 `jsx: "react-jsx"` 与 `scripts/build-client.mjs` 的 `jsx: 'automatic'` 必须同时保持，产物会 `require("react/jsx-runtime")`（由 Web 模块表提供，必须留在 esbuild `external`）；不要改回 `jsxFactory: 'h'`，否则 `npm run typecheck` 报 TS7026。
+- **Host HTTP 路由鉴权**：DSH 0.3.0 起 `ctx.webServer.register` 的 `auth` 默认是 `required`。面板与 `/photo-picker/api/*` 同源，浏览器自带登录 Cookie 即可访问；不要声明 `auth: 'anonymous'`（等于鉴权绕过），也不要新增对外监听。
 - `sharp` 预编译版**不能读 HEIC**（缺 libde265）：HEIC/RAW 必须先 `sips` 转 JPEG；`sharp` 原生 `text` 输入不可用，网格编号用 **SVG overlay**。
 - `exifr` 在 Node ESM 下只有 default 导出：用 `import exifr from 'exifr'`，不要 `import * as exifr`。
 - `deriveImage` 必须用**原图尺寸**（含 EXIF 旋转），不能用缩放后的缓冲尺寸，否则全部被判 `filtered_small`。
@@ -113,7 +115,7 @@ npm run verify           # 以上全串一遍，与 CI 同一套门禁
 - 打 `v*` tag 触发 `release.yml`：重复完整门禁，把 `plugin/` 打成 `dsh-photo-picker-vX.Y.Z.tar.gz` 附到 GitHub Release；tag 必须等于 `v<版本号>`。
 - CI **不调用真实模型**，也**不做创造者模式安装 / 浏览器验证**，这两步仍按上面「DSH 环境注意事项」手工执行。
 - 依赖必须能被干净 clone 的 `npm ci` 安装：不要用 `file:` / `link:` 指向兄弟仓库（`scripts/check-hygiene.mjs` 会拦）。
-- Node 版本以 `.nvmrc` 为准（22.23.4），`package.json` 的 `engines` 同步约束。
+- Node 版本以 `.nvmrc` 为准（24.22.3），`package.json` / `plugin/package.json` 的 `engines.node` 与之同步（`^24.22.3 || >=26.13.1`，与 DSH 0.3.0 一致）。
 
 ## 发布
 
