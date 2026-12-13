@@ -1,9 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 
-// esbuild 用 jsxFactory: 'h' 编译 JSX；Fragment 用于多根节点。
-const h = React.createElement
-const Fragment = React.Fragment
-
 const NS = 'photoPicker'
 const PANEL_ID = 'photo-picker'
 

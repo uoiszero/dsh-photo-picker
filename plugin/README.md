@@ -2,7 +2,7 @@
 
 > A photo-picking workbench for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): scan local photos, deduplicate/filter/group them locally, triage with an image-capable model, review the shortlist, and export keep / maybe as a ready-to-use directory.
 
-**Version 0.8.0** · [GitHub](https://github.com/uoiszero/dsh-photo-picker) · [npm](https://www.npmjs.com/package/dsh-photo-picker) · macOS / Windows · MIT
+**Version 0.8.1** · [GitHub](https://github.com/uoiszero/dsh-photo-picker) · [npm](https://www.npmjs.com/package/dsh-photo-picker) · macOS / Windows · MIT
 
 ## Install
 
@@ -49,12 +49,12 @@ All state lives in a local SQLite project database. Stages can pause, resume fro
 - **Unified UI**: shared buttons/forms/tabs/state cards, consistent back/close and primary-action placement, responsive layouts, dark-theme-aware status colors, and a `check:ui` guard against inline visual styles.
 - **Scene-aware review**: per-photo scene tags (portrait / landscape / architecture / street / event / flower / wildlife / sculpture / other), manual tag correction, scene filters, and a virtualized page-200 review wall that can reach every photo.
 - **Export progress and persistence**: estimated virtual export progress, a completion toast, and in-memory project/photo-wall scroll restoration.
-- **Node compatibility**: Node 22.23+ is the baseline; the scan path is also verified on Node 26 (avoids the exifr FileHandle leak).
+- **Node compatibility**: Node 24.22.3+ in the 24.x line, or 26.13.1+ (the DSH 0.3.0 baseline; the scan path is also verified on Node 26 and avoids the exifr FileHandle leak).
 - **Style preset storage**: global templates live in `$DSH_HOME/storages/photo-picker/style-presets.json`; no source paths or images are stored in the preset file.
 
 ## Requirements
 
-- DSH with the Web UI; Node **22.23+** (uses `node:sqlite`).
+- DSH **0.3.x** with the Web UI (`engines.dsh: ^0.3.0-rc.1`; use 0.8.0 on DSH 0.2.x); Node **24.22.3+** in the 24.x line or **26.13.1+** (uses `node:sqlite`).
 - macOS: `sips` / `osascript` / `open` for HEIC/RAW, folder picker and Finder reveal.
 - Windows 10/11: PowerShell 5.1 + WIC + `explorer`; HEIC/RAW need the system HEIF/HEVC and Raw Image Extension.
 - An **image-capable model route** supplied by you. The plugin bundles no model, credentials or quota. Models without image input are disabled in settings.

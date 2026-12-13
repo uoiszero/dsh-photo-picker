@@ -1,8 +1,5 @@
 import React from 'react'
 
-const h = React.createElement
-const Fragment = React.Fragment
-
 type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'ghost'
 type ButtonSize = 'md' | 'sm'
 
