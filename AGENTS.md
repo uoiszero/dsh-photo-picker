@@ -6,7 +6,7 @@
 
 `photo-picker` 是一个 DSH（DeepSeek Harness）插件 bundle：Host 侧（ESM JavaScript，Cordis 服务）负责照片扫描、本地预处理、AI 分层筛选、复核数据、校准与导出；Client 侧（React + TSX，esbuild 打包）是左侧栏「照片工作台」页面。所有状态在一个项目 SQLite 里，agent 工具 `photo_picker` / `photo_picker_export` 与面板共享同一个服务。
 
-- 版本：`0.8.1`（npm 由维护者手动发布）
+- 版本：`0.8.2`（npm 由维护者手动发布）
 - 许可证：MIT
 - 平台：macOS 与 Windows（Windows 11 ARM64 已真机跑通完整流程；x64 由 `windows-latest` CI 覆盖）；端到端已验证 DSH `0.3.0-rc.1`（macOS），0.3.0-rc.1 的 Windows 真机冒烟待补；`engines.dsh` 声明为 `>=0.3.0-rc.1 <0.5.0-0`（DSH 0.2.x 用 0.8.0；0.4.0-rc.1 已验证 Host/Client 激活和工具目录，端到端工作台冒烟待补）；Node `^24.22.3 || >=26.13.1`（`node:sqlite`）
 - 文档：`docs/superpowers/specs/`（设计）、`docs/superpowers/plans/`（执行计划与状态）
