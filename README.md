@@ -130,6 +130,8 @@
 
 > 截图使用本地生成的合成测试素材与模拟评分，仅用于展示界面，**不含真实照片、个人路径或账号信息**。项目详情与跨项目照片墙已更新为 0.7 UI；其余截图保留作流程示意。
 
+当前仓库的 `engines.dsh` 范围为 `>=0.3.0-rc.1 <0.5.0-0`。其中 `0.3.0-rc.1` 已验证；`0.4.0-rc.1` 已确认 Host/Client 激活和工具目录，端到端工作台验证待补。`0.8.1` 发布包仍声明 `^0.3.0-rc.1`。
+
 ## 功能
 
 - **照片源**：本机目录（系统原生选文件夹对话框 + 应用内目录浏览）。SMB 网络源首版已实现但**暂停入口**：受 macOS 网络卷权限影响，DSH 进程无法列目录（EPERM）；待权限方案确定后恢复。NFS 需先手动挂载；Windows 可使用映射盘或 UNC 路径。数据库、缩略图、预览和网格图始终保存在本地工作区。
@@ -159,8 +161,8 @@
 
 - **macOS**：HEIC/RAW 依赖系统 `sips`；选文件夹用 `osascript`；「在 Finder 中显示」用 `open`。
 - **Windows**：Windows 10/11（x64 / ARM64）；原生对话框与解码走 PowerShell + WIC + `explorer`，需要 PowerShell 5.1。HEIC 依赖系统 HEIF/HEVC 扩展，RAW 依赖 Raw Image Extension；没有扩展时对应照片会标记为 `unreadable`。DSH 必须原生运行在 Windows，不要从 WSL 启动，否则系统对话框不可用。
-- **DSH**（macOS 用创造者模式会话安装，Windows 用 DSH CLI 安装），Node **24.22.3+**（DSH 0.3.0 的下限，本插件使用内置 `node:sqlite`）。
-- **已验证 DSH 版本**：`0.3.0-rc.1`（macOS）。Windows 的 0.2.1-rc.3 曾跑通完整原生流程，0.3.0-rc.1 的 Windows 真机冒烟待补。插件在 `engines.dsh` 中声明支持的 DSH 范围；升级 DSH 后建议跑 `npm test` 并打开工作台做一次冒烟。
+- **DSH**：当前仓库支持 `>=0.3.0-rc.1 <0.5.0-0`（`0.8.1` 发布包仅声明 `^0.3.0-rc.1`）；macOS 用创造者模式会话安装，Windows 用 DSH CLI 安装。Node **24.22.3+**（24.x 线）或 **26.13.1+**（本插件使用内置 `node:sqlite`）。
+- **已验证 DSH 版本**：`0.3.0-rc.1`（macOS，完整流程）。Windows 的 0.2.1-rc.3 曾跑通完整原生流程，0.3.0-rc.1 的 Windows 真机冒烟待补。`0.4.0-rc.1` 已确认 Host/Client 激活及工具目录可见，端到端工作台验证待补，见[兼容检查计划](docs/superpowers/plans/2026-12-27-photo-picker-17-dsh-0.4-version.md)。升级 DSH 后建议跑 `npm test` 并打开工作台做一次冒烟。
 - 模型路由需支持**图片输入**（默认 `deepseek-official / deepseek-flash`）。不支持图片的模型会在设置里置灰。模型服务由使用者**自备**，插件不内置任何模型或凭据。
 - 本仓库开发依赖：`sharp`、`exifr`、`nanoid`、`esbuild`；测试用 `node:test`。
 
@@ -411,6 +413,7 @@ docs/superpowers/           # 设计 spec 与执行计划
   - [Plan 14：曲线调整与样片风格模板](docs/superpowers/plans/2026-11-23-photo-picker-14-curves-style-presets.md)
   - [Plan 15：精评 subject/caption 与信息优先](docs/superpowers/plans/2026-11-24-photo-picker-15-subject-caption-info-first.md)
   - [Plan 16：适配 DSH 0.3.0-rc.1](docs/superpowers/plans/2026-12-13-photo-picker-16-dsh-0.3-compat.md)
+  - [Plan 17：DSH 0.4.0-rc.1 版本声明](docs/superpowers/plans/2026-12-27-photo-picker-17-dsh-0.4-version.md)
 
 ## 版本
 
