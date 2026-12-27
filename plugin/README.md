@@ -2,7 +2,7 @@
 
 > A photo-picking workbench for [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness): scan local photos, deduplicate/filter/group them locally, triage with an image-capable model, review the shortlist, and export keep / maybe as a ready-to-use directory.
 
-**Version 0.8.1** · [GitHub](https://github.com/uoiszero/dsh-photo-picker) · [npm](https://www.npmjs.com/package/dsh-photo-picker) · macOS / Windows · MIT
+**Version 0.8.2** · [GitHub](https://github.com/uoiszero/dsh-photo-picker) · [npm](https://www.npmjs.com/package/dsh-photo-picker) · macOS / Windows · MIT
 
 ## Install
 
@@ -54,7 +54,7 @@ All state lives in a local SQLite project database. Stages can pause, resume fro
 
 ## Requirements
 
-- DSH **0.3.x** with the Web UI (`engines.dsh: ^0.3.0-rc.1`; use 0.8.0 on DSH 0.2.x); Node **24.22.3+** in the 24.x line or **26.13.1+** (uses `node:sqlite`).
+- DSH with the Web UI (`engines.dsh: >=0.3.0-rc.1 <0.5.0-0`, starting with 0.8.2; use 0.8.0 on DSH 0.2.x); Node **24.22.3+** in the 24.x line or **26.13.1+** (uses `node:sqlite`). Confirmed Host/Client activation and tool registration on DSH 0.4.0-rc.1; end-to-end workbench validation remains to be done.
 - macOS: `sips` / `osascript` / `open` for HEIC/RAW, folder picker and Finder reveal.
 - Windows 10/11: PowerShell 5.1 + WIC + `explorer`; HEIC/RAW need the system HEIF/HEVC and Raw Image Extension.
 - An **image-capable model route** supplied by you. The plugin bundles no model, credentials or quota. Models without image input are disabled in settings.
