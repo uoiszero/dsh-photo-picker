@@ -2,7 +2,15 @@
 
 > 一个长在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH）里照片挑选工作台：扫描本机照片，本地预处理去重/过滤/分组，AI 分层粗筛与精评，人工复核后把 keep / maybe 导出成可直接使用的目录；支持跨项目照片墙、AI 运行记录、曲线调整、样片风格模板和可追溯导出。
 
-**版本 0.8.2** · [npm](https://www.npmjs.com/package/dsh-photo-picker) · macOS / Windows · 本机优先 · 源目录只读
+**版本 0.8.3** · [npm](https://www.npmjs.com/package/dsh-photo-picker) · macOS / Windows · 本机优先 · 源目录只读
+
+### 0.8.3 新增
+
+- 预处理改为有界并发（默认 2–4 张并行）；每张源图只读一遍用于哈希与解码，并从同一份 800px 缓冲派生缩略图、模糊/曝光指标与 dHash，不再对中间 JPEG 反复解码。大目录预处理的读盘与解码次数明显减少，可用 `npm run bench:preprocess` 测量本机吞吐。
+- 支持 Sony ARW、Olympus ORF 等相机 RAW：新增进程内 `flashraw`（WASM）解码，优先使用相机内嵌 JPEG 预览，缺失或过小时退回半尺寸 demosaic；不再依赖 macOS `sips` 的机型支持或 Windows Raw Image Extension。DNG / CR2 / CR3 / NEF / RAF / RW2 / PEF / SRW 等一并覆盖。
+- 扫描 EXIF 只读文件头 1MiB（读不到时再回退整文件），大 RAW 不再为几个 EXIF 字段整文件读盘。
+- 预处理支持暂停/取消与断点续跑；`unreadable` 照片重跑时自动重试，检查点提供「重试失败照片」；进度显示阶段与预计剩余时间，阶段统计记录分格式耗时与失败数。
+- RAW 的单图预览、修图、样片提取与 AI 精评同样可用（基于内嵌预览/半尺寸显影，不是 RAW 显影；编辑副本仍最长边 1200px）；修复了精评阶段把 RAW/HEIC 原文件直接交给 sharp 导致 `SCORE_FAILED` 的问题。
 
 ### 0.8.2 兼容 DSH 0.4.0-rc.1
 
@@ -141,7 +149,7 @@
 ## 功能
 
 - **照片源**：本机目录（系统原生选文件夹对话框 + 应用内目录浏览）。SMB 网络源首版已实现但**暂停入口**：受 macOS 网络卷权限影响，DSH 进程无法列目录（EPERM）；待权限方案确定后恢复。NFS 需先手动挂载；Windows 可使用映射盘或 UNC 路径。数据库、缩略图、预览和网格图始终保存在本地工作区。
-- **本地预处理**：精确去重、模糊/曝光/分辨率过滤、dHash 连拍与同场景分组、384px 缩略图、1600px 预览按需生成。
+- **本地预处理**：精确去重、模糊/曝光/分辨率过滤、dHash 连拍与同场景分组、384px 缩略图、1600px 预览按需生成；有界并发、可暂停续跑，失败项可重试。RAW（ARW/ORF 等）进程内解码。
 - **AI 粗筛**：4×4 网格拼图（SVG 编号、不裁切），每格一次调用；解析失败会强化提示重试，仍失败的照片标记为 `grid_error` 进入人工队列，不会消失。
 - **模型路由**：项目设置可切换 provider route 与模型；默认仍是 `deepseek-official / deepseek-flash`，Qwen 等作为备选。
 - **AI 精评**：组内排序（>6 张分块）→ 单张六维评分 → 阈值收敛；单张精评先判断人像/风光/建筑/街拍/活动/花植物/动物/雕塑展品等场景，再按主场景选择评分重点。坏 JSON 自动重试，人工判定永远覆盖 AI。
@@ -165,12 +173,12 @@
 
 ## 环境要求
 
-- **macOS**：HEIC/RAW 依赖系统 `sips`；选文件夹用 `osascript`；「在 Finder 中显示」用 `open`。
-- **Windows**：Windows 10/11（x64 / ARM64）；原生对话框与解码走 PowerShell + WIC + `explorer`，需要 PowerShell 5.1。HEIC 依赖系统 HEIF/HEVC 扩展，RAW 依赖 Raw Image Extension；没有扩展时对应照片会标记为 `unreadable`。DSH 必须原生运行在 Windows，不要从 WSL 启动，否则系统对话框不可用。
+- **macOS**：HEIC 依赖系统 `sips`；RAW（ARW/ORF 等）由进程内 `flashraw` 解码，不再走 `sips`/机型支持表；选文件夹用 `osascript`；「在 Finder 中显示」用 `open`。
+- **Windows**：Windows 10/11（x64 / ARM64）；原生对话框与 HEIC 解码走 PowerShell + WIC + `explorer`，需要 PowerShell 5.1。HEIC 依赖系统 HEIF/HEVC 扩展；ARW/ORF 等 RAW 由进程内 `flashraw` 解码，不再依赖 Raw Image Extension（极少数解不了的文件才回退 WIC，仍失败则标记 `unreadable`）。DSH 必须原生运行在 Windows，不要从 WSL 启动，否则系统对话框不可用。
 - **DSH**：`0.8.2` 起支持 `>=0.3.0-rc.1 <0.5.0-0`（`0.8.1` 及更早版本仅声明 `^0.3.0-rc.1`）；macOS 用创造者模式会话安装，Windows 用 DSH CLI 安装。Node **24.22.3+**（24.x 线）或 **26.13.1+**（本插件使用内置 `node:sqlite`）。
 - **已验证 DSH 版本**：`0.3.0-rc.1`（macOS，完整流程）。Windows 的 0.2.1-rc.3 曾跑通完整原生流程，0.3.0-rc.1 的 Windows 真机冒烟待补。`0.4.0-rc.1` 已确认 Host/Client 激活及工具目录可见，端到端工作台验证待补，见[兼容检查计划](docs/superpowers/plans/2026-12-27-photo-picker-17-dsh-0.4-version.md)。升级 DSH 后建议跑 `npm test` 并打开工作台做一次冒烟。
 - 模型路由需支持**图片输入**（默认 `deepseek-official / deepseek-flash`）。不支持图片的模型会在设置里置灰。模型服务由使用者**自备**，插件不内置任何模型或凭据。
-- 本仓库开发依赖：`sharp`、`exifr`、`nanoid`、`esbuild`；测试用 `node:test`。
+- 本仓库开发依赖：`sharp`、`flashraw`、`exifr`、`nanoid`、`esbuild`；测试用 `node:test`。
 
 ## 安装
 
@@ -394,7 +402,7 @@ docs/superpowers/           # 设计 spec 与执行计划
 - 组对比每页 6 张，超过需要翻页。
 - 校准复用已经评分的照片，不会为了校准重新跑一遍 L1–L3。
 - 修图配方 v1 只做全局调整（裁剪/旋转/曝光/对比/饱和度/锐化）；人工微调覆盖全局参数，支持自由裁剪与比例预设。不做局部蒙版、污点修复或 RAW 显影。
-- HEIC/RAW 的编辑副本走平台解码回退，最长边为 1200px，不保留原始分辨率；需要更大余量时先用其他工具转成 JPEG 再导入。
+- HEIC 的编辑副本走平台解码回退；RAW 使用相机内嵌 JPEG 预览或半尺寸 demosaic。编辑副本最长边为 1200px，不保留原始分辨率；需要更大余量时先用其他工具转成 JPEG 再导入。
 - 插件面向单用户本机，没有多人协作/权限体系。
 - 跨项目导出只写目标目录的 aggregate manifest，不写入各项目级 `exports` 历史。
 - Node 22.23+ 为基准；Node 26 的扫描路径已单独回归验证。

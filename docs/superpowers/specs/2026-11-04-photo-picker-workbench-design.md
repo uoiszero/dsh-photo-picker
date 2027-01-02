@@ -85,9 +85,10 @@
 - `ctx.attachments`：把本地生成的网格图/预览图变成可发送的图片附件。
 - `ctx.webServer.register()`：注册命名 HTTP 路由，给前端供缩略图、大图和 JSON API；`registerUpgrade` 不用于本期。
 - `node:sqlite`（Node 22.23 内置）：持久化，避免引入原生 SQLite 依赖。
-- `sharp`：本地解码、缩放、灰度/直方图、网格拼图（实测 0.35.5 / libvips 8.18.7；预编译版不含 HEVC 解码，不能直接读 HEIC）。
+- `sharp`：本地解码、缩放、灰度/直方图、网格拼图（实测 0.35.5 / libvips 8.18.7；预编译版不含 HEVC 解码，不能直接读 HEIC，也不支持相机 RAW）。
+- `flashraw`：进程内 RAW 解码（WASM，支持 ARW/ORF/DNG/CR2/CR3/NEF/RAF/RW2 等）；优先读取相机内嵌 JPEG 预览，缺失或过小时退回半尺寸 demosaic。跨 macOS/Windows，不依赖系统 RAW 扩展。
 - `exifr`：纯 JS EXIF 解析；`nanoid`：id 生成。
-- `sips`：HEIC/RAW → JPEG 的**必需**路径（macOS 自带；实测 6016² HEIC 转 1600px JPEG 约 0.4s）。
+- `sips`：HEIC → JPEG 的**必需**路径（macOS 自带；实测 6016² HEIC 转 1600px JPEG 约 0.4s）；RAW 只在 `flashraw` 也解不了时作为最后回退。
 - `osascript`：本机原生文件夹选择对话框（best-effort，需要图形会话与自动化权限）。
 - `open` + `/Volumes` 轮询：未挂载 SMB/NFS 的 macOS 原生连接方式。
 
@@ -391,14 +392,15 @@ SQLite（WAL 模式），库文件位于项目工作区。所有时间戳为 Uni
 
 - 递归遍历源目录；跳过隐藏文件、`.DS_Store`、工作台自身目录（若工作区在源内）。
 - 不跟随符号链接（避免环）；可配置。
-- 每个文件读 EXIF（`exifr`）：拍摄时间、机型、镜头、方向。
+- 每个文件读 EXIF（`exifr`）：拍摄时间、机型、镜头、方向。只读文件头 1MiB 传给 `exifr`，解析不到再回退整文件，避免大 RAW 为几个字段整文件读盘；EXIF 解析按有界并发执行。
 - 单文件失败记 `errors`，继续；扫描结束给统计（文件数、格式分布、总大小、不可读数量）。
 
 ### 8.2 L1 本地预处理（零 API）
 
 1. **精确去重**：流式计算 sha256；同哈希保留 `taken_at` 最早（无则路径字典序最小）的一张，其余 `filtered_dup`。
-2. **解码**：JPEG/PNG/WebP 用 `sharp`；HEIC/RAW 一律先用 `sips -s format jpeg --resampleWidth 1600` 转临时 JPEG 再交给 sharp；其它异常再回退 sips。HEIC 不能靠 sharp 直读（预编译版缺 libde265，已实测报错）。
-3. **单次解码派生**：每张图只解码一次到长边 1200 的缓冲，同时派生 384px 缩略图与 800px 灰度指标图，避免重复解码。
+2. **解码**：JPEG/PNG/WebP 用 `sharp`；RAW 先走进程内 `flashraw`（优先内嵌 JPEG 预览，缺失/过小则半尺寸 demosaic），失败再回退 `sips`/WIC；HEIC 等 sharp 读不了的格式交 `sips`/WIC 转临时 JPEG。RAW 原图尺寸取 `flashraw` 元数据（按方向交换宽高），不取预览尺寸。HEIC 不能靠 sharp 直读（预编译版缺 libde265，已实测报错）。
+3. **单次解码派生**：每张源图只解码一次到长边 800 的 sRGB 缓冲，同一缓冲派生 384px 缩略图、模糊/曝光指标与 dHash，避免重复解码。源文件只读一遍同时算 sha256 与解码（>256MB 的超大文件退回流式哈希）。
+3.1 **调度**：待处理项按有界并发池执行（默认 `clamp(floor(CPU/2), 2, 4)`，`PP_PREPROCESS_CONCURRENCY` 可覆盖），结果按 `rel_path` 顺序提交以保持精确去重的确定性；支持暂停/取消与断点续跑；`unreadable` 行重跑时会被重试。进度事件带阶段、速率与 ETA，统计记录分格式耗时、解码来源与失败数。
 4. **指标**：
    - 宽高、EXIF 旋转后的实际尺寸；小于 200 万像素记 `filtered_small`。
    - `dhash`：9×8 灰度差分，64-bit。
@@ -726,7 +728,7 @@ SQLite（WAL 模式），库文件位于项目工作区。所有时间戳为 Uni
 |---|---|
 | Flash 的审美判断不稳定 | 校准模式、阈值可调、人工覆盖、提示词版本化、先用真实 80 张试跑 |
 | 网络源吞吐低（5 万张 × 数 MB） | 建项目给传输预估；HEIC/RAW 优先内嵌预览；断点续跑；建议离峰跑 |
-| HEIC/RAW 解码差异 | sharp 优先、sips 回退、失败明确标记；夹具覆盖 |
+| HEIC/RAW 解码差异 | RAW 用进程内 flashraw（内嵌预览优先、半尺寸 demosaic 兜底），HEIC 走 sips/WIC 回退；失败明确标记；夹具与真实 ARW/ORF 验收脚本覆盖 |
 | DSH 插件 API 变化 | 只依赖文档化 seam（ctx.llm/attachments/webServer/storage/tools/slots）；包保持小而清晰 |
 | 沙箱与工作区外读写 | Host 插件用 Node fs 直接读源（只读）；导出写用户目录；实现时验证 DSH 策略 |
 | 模型路由不具备图片输入 | 启动时检查 `inputModalities` 含 image，否则禁用并提示切换模型 |

@@ -240,6 +240,30 @@ test('runScoreStage writes verdicts and never overwrites a human decision', asyn
   rmSync(dir, { recursive: true, force: true })
 })
 
+test('runScoreStage scores a RAW photo through the shared decoder', async () => {
+  const { fileURLToPath } = await import('node:url')
+  const rawSource = fileURLToPath(new URL('./fixtures/nikon-he-synthetic.nef', import.meta.url))
+  const { db, dir } = setup()
+  addPhotos(db, 1, { state: 'grid_selected' })
+  const project = projectOf(db)
+  const llm = fakeLlm([
+    { text: JSON.stringify({ score: 7.0, verdict: 'maybe', dimensions: { composition: 7 }, post_processing: [], reason: 'RAW 可评' }) },
+  ])
+  const result = await runScoreStage({
+    db, projectId: 'p1', project, llm, attachments,
+    loadPhoto: async () => rawSource,
+    now: OFF_PEAK,
+  })
+  assert.equal(result.scored, 1)
+  assert.equal(result.failed, 0)
+  const row = db.prepare("SELECT score, verdict FROM assessments WHERE stage = 'single'").get()
+  assert.equal(row.score, 7.0)
+  assert.equal(row.verdict, 'maybe')
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM errors WHERE code = 'SCORE_FAILED'").get().n, 0)
+  db.close()
+  rmSync(dir, { recursive: true, force: true })
+})
+
 test('runScoreStage targeted can score a grid_rejected photo and force a new assessment', async () => {
   const { db, dir } = setup()
   addPhotos(db, 1, { state: 'grid_rejected' })

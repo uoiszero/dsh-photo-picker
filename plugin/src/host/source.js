@@ -7,8 +7,9 @@ const FORMATS = new Map([
   ['.jpg', 'jpeg'], ['.jpeg', 'jpeg'], ['.jpe', 'jpeg'],
   ['.png', 'png'], ['.webp', 'webp'],
   ['.heic', 'heic'], ['.heif', 'heic'], ['.avif', 'heic'],
-  ['.dng', 'raw'], ['.cr2', 'raw'], ['.cr3', 'raw'], ['.nef', 'raw'],
-  ['.arw', 'raw'], ['.raf', 'raw'], ['.orf', 'raw'], ['.rw2', 'raw'],
+  ['.dng', 'raw'], ['.cr2', 'raw'], ['.cr3', 'raw'], ['.crw', 'raw'], ['.nef', 'raw'], ['.nrw', 'raw'],
+  ['.arw', 'raw'], ['.sr2', 'raw'], ['.srf', 'raw'], ['.raf', 'raw'], ['.orf', 'raw'], ['.ori', 'raw'],
+  ['.rw2', 'raw'], ['.rwl', 'raw'], ['.pef', 'raw'], ['.srw', 'raw'],
 ])
 
 /** 扩展名 → 内部格式名；不支持返回 undefined。 */

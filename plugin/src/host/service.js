@@ -320,6 +320,7 @@ export class PhotoPickerService extends Service {
           sourceRoot: project.sourcePath,
           workspaceDir: project.workspaceDir,
           onProgress,
+          signal: controller.signal,
         })
       }
       const source = sourceFor(project)

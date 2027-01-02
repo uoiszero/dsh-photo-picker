@@ -51,3 +51,18 @@ test('renderPreview caches a 1600px JPEG', async () => {
   assert.equal(second.cached, true)
   rmSync(dir, { recursive: true, force: true })
 })
+
+test('deriveImage reports oriented original size and decode source', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'pp-img-orient-'))
+  const file = path.join(dir, 'rotated.jpg')
+  await sharp({ create: { width: 1200, height: 800, channels: 3, background: '#668899' } })
+    .withMetadata({ orientation: 6 })
+    .jpeg()
+    .toFile(file)
+  const derived = await deriveImage(file)
+  assert.equal(derived.width, 800)
+  assert.equal(derived.height, 1200)
+  assert.equal(derived.source, 'sharp')
+  assert.equal(derived.thumb.length > 0, true)
+  rmSync(dir, { recursive: true, force: true })
+})

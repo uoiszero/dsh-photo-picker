@@ -64,7 +64,9 @@ const STAT_KEYS: Array<[string, string]> = [
   ['selected', 'statSelected'], ['rejected', 'statRejected'], ['failed', 'statFailed'],
   ['groups', 'statGroups'], ['kept', 'statKept'], ['scored', 'statScored'], ['done', 'statDone'],
 ]
-const PHASE_KEYS: Record<string, string> = { start: 'phaseStart', done: 'phaseDone' }
+const PHASE_KEYS: Record<string, string> = {
+  start: 'phaseStart', done: 'phaseDone', derive: 'phaseDerive', filter: 'phaseFilter', group: 'phaseGroup',
+}
 
 function verdictLabel(t: (key: string) => string, verdict: string | null | undefined) {
   if (verdict === null || verdict === undefined) return '—'
@@ -97,6 +99,14 @@ function runStatusLabel(t: (key: string) => string, status: string) {
 
 function phaseLabel(t: (key: string) => string, phase: string) {
   return PHASE_KEYS[phase] === undefined ? phase : t(PHASE_KEYS[phase])
+}
+
+function formatDurationShort(t: (key: string) => string, ms: number) {
+  const totalSeconds = Math.max(0, Math.round(ms / 1000))
+  if (totalSeconds < 60) return `${totalSeconds}${t('secondsShort')}`
+  const minutes = Math.floor(totalSeconds / 60)
+  const seconds = totalSeconds % 60
+  return `${minutes}${t('minutesShort')} ${seconds}${t('secondsShort')}`
 }
 
 function summarizeStats(t: (key: string) => string, stats: any) {
@@ -3084,7 +3094,11 @@ function ProjectDetail({ t, id, onBack }: { t: (key: string) => string; id: stri
           <div className="pp-progress">
             <div className="pp-muted">
               {activeStage !== undefined && activeStage !== null ? stageLabel(t, activeStage) : t('running')}
+              {progress?.phase !== undefined ? ` · ${phaseLabel(t, progress.phase)}` : ''}
               {' '}{progress?.done ?? 0}/{progress?.total ?? '?'}
+              {typeof progress?.etaMs === 'number' && progress.etaMs > 0 && progress?.done < progress?.total
+                ? ` · ${t('etaLabel')} ${formatDurationShort(t, progress.etaMs)}`
+                : ''}
               {progress?.costCny !== undefined ? ` · ¥${Number(progress.costCny).toFixed(4)}` : ''}
             </div>
             <div className="pp-progress-track">
@@ -3178,6 +3192,11 @@ function ProjectDetail({ t, id, onBack }: { t: (key: string) => string; id: stri
                     costCny={checkpoint.costCny}
                     meta={summarizeStats(t, checkpoint.stats)}
                   >
+                    {checkpoint.stage === 'preprocess' && Number(checkpoint.stats?.errors ?? 0) > 0 && detail.running === null && (
+                      <div className="pp-run-load-more">
+                        <Button size="sm" onClick={() => { void run('preprocess') }}>{t('retryFailedPhotos')}</Button>
+                      </div>
+                    )}
                     {(checkpoint.sampleIds ?? []).length > 0 && (
                       <details className="pp-run-samples">
                         <summary>{t('samples')} · {checkpoint.sampleIds.length}</summary>
