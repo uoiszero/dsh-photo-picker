@@ -2,3 +2,11 @@ node_modules/
 .superpowers/
 *.log
 .DS_Store
+
+# 视频工作目录：只提交分镜与朗读稿（video/script/），音频/截图录屏/成片不入库
+video/audio/*
+video/shots/*
+video/out/*
+!video/audio/.gitkeep
+!video/shots/.gitkeep
+!video/out/.gitkeep
