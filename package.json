@@ -1,6 +1,6 @@
 {
   "name": "photo-picker-workbench",
-  "version": "0.8.2",
+  "version": "0.8.3",
   "private": true,
   "type": "module",
   "description": "DSH 照片工作台：本机照片扫描、AI 分层筛选、人工复核与导出。",
@@ -13,6 +13,8 @@
     "acceptance:2": "node scripts/acceptance-phase2.mjs",
     "acceptance:4": "node scripts/acceptance-phase4.mjs",
     "acceptance:5": "node scripts/acceptance-phase5.mjs",
+    "acceptance:raw": "node scripts/acceptance-raw.mjs",
+    "bench:preprocess": "node scripts/bench-preprocess.mjs",
     "check:release": "node scripts/check-release.mjs",
     "check:hygiene": "node scripts/check-hygiene.mjs",
     "verify": "npm test && npm run typecheck && npm run check:release && npm run check:hygiene && npm run check:ui && npm run build:client && npm run fixtures && npm run acceptance:1 && npm run acceptance:2 && npm run acceptance:4 && npm run acceptance:5",
@@ -24,6 +26,7 @@
   },
   "dependencies": {
     "exifr": "^7.1.3",
+    "flashraw": "0.7.3",
     "nanoid": "^6.0.2",
     "sharp": "^0.35.5"
   },

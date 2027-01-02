@@ -6,7 +6,7 @@
 
 `photo-picker` 是一个 DSH（DeepSeek Harness）插件 bundle：Host 侧（ESM JavaScript，Cordis 服务）负责照片扫描、本地预处理、AI 分层筛选、复核数据、校准与导出；Client 侧（React + TSX，esbuild 打包）是左侧栏「照片工作台」页面。所有状态在一个项目 SQLite 里，agent 工具 `photo_picker` / `photo_picker_export` 与面板共享同一个服务。
 
-- 版本：`0.8.2`（npm 由维护者手动发布）
+- 版本：`0.8.3`（npm 由维护者手动发布）
 - 许可证：MIT
 - 平台：macOS 与 Windows（Windows 11 ARM64 已真机跑通完整流程；x64 由 `windows-latest` CI 覆盖）；端到端已验证 DSH `0.3.0-rc.1`（macOS），0.3.0-rc.1 的 Windows 真机冒烟待补；`engines.dsh` 声明为 `>=0.3.0-rc.1 <0.5.0-0`（DSH 0.2.x 用 0.8.0；0.4.0-rc.1 已验证 Host/Client 激活和工具目录，端到端工作台冒烟待补）；Node `^24.22.3 || >=26.13.1`（`node:sqlite`）
 - 文档：`docs/superpowers/specs/`（设计）、`docs/superpowers/plans/`（执行计划与状态）
@@ -14,8 +14,8 @@
 ## 快速命令
 
 ```bash
-npm install              # 依赖（sharp/exifr/nanoid/esbuild；类型检查用 tsc）
-npm test                 # 全部 node:test（162 个）
+npm install              # 依赖（sharp/flashraw/exifr/nanoid/esbuild；类型检查用 tsc）
+npm test                 # 全部 node:test（177 个）
 npm run typecheck        # tsc --noEmit（TSX 只转译、esbuild 不做类型检查）
 npm run build:client     # plugin/src/client -> plugin/dist/client.js
 npm run fixtures         # /tmp/pp-fixtures（120 张测试图）
@@ -79,9 +79,13 @@ npm run verify           # 以上全串一遍，与 CI 同一套门禁
 
 - **React 19 / JSX**：DSH 0.3.0 起客户端运行时是 React 19，`@types/react` 19 不再有全局 `JSX` 命名空间。客户端必须用**自动 JSX 运行时**——`tsconfig.json` 的 `jsx: "react-jsx"` 与 `scripts/build-client.mjs` 的 `jsx: 'automatic'` 必须同时保持，产物会 `require("react/jsx-runtime")`（由 Web 模块表提供，必须留在 esbuild `external`）；不要改回 `jsxFactory: 'h'`，否则 `npm run typecheck` 报 TS7026。
 - **Host HTTP 路由鉴权**：DSH 0.3.0 起 `ctx.webServer.register` 的 `auth` 默认是 `required`。面板与 `/photo-picker/api/*` 同源，浏览器自带登录 Cookie 即可访问；不要声明 `auth: 'anonymous'`（等于鉴权绕过），也不要新增对外监听。
-- `sharp` 预编译版**不能读 HEIC**（缺 libde265）：HEIC/RAW 必须先 `sips` 转 JPEG；`sharp` 原生 `text` 输入不可用，网格编号用 **SVG overlay**。
+- `sharp` 预编译版**不能读 HEIC/RAW**：HEIC 走平台回退（macOS `sips` / Windows WIC）；RAW 先走进程内 `flashraw`（`raw.js`：优先内嵌 JPEG 预览，缺失/过小则半尺寸 demosaic，失败再回退平台）。不要再把 RAW 只交给 `sips`/WIC，那是 ARW/ORF 处理不了的根因。`sharp` 原生 `text` 输入不可用，网格编号用 **SVG overlay**。
+- RAW 原图尺寸取 `flashraw` 的 `metadata.width/height`（不是内嵌预览尺寸），方向 5–8 交换宽高；`raw.js` 的 `applyOrientation` 已与 sharp 的 EXIF 自动定向逐一比对（`raw.test.js` 覆盖 8 个方向），改方向逻辑必须保留这个测试。
+- `preprocess.js` 用有界并发池，结果**按 `rel_path` 顺序**落库以保证去重确定性；修复停/续跑时 `service.js` 必须把 `controller.signal` 传进 `preprocessProject`。待处理集合包含 `state='unreadable' AND dhash IS NULL`（重跑会重试失败项）；中止时未处理行保持 `ok/unreadable + dhash NULL`。
+- 扫描 EXIF 只读文件头 1MiB（`scan.js` 的 `readHead`），解析不到再整文件回退；别再改回每张整文件 `exifr.parse(path)`。
 - `exifr` 在 Node ESM 下只有 default 导出：用 `import exifr from 'exifr'`，不要 `import * as exifr`。
 - `deriveImage` 必须用**原图尺寸**（含 EXIF 旋转），不能用缩放后的缓冲尺寸，否则全部被判 `filtered_small`。
+- AI 精评/单张精评的图片附件必须走 `model-image.js` 的 `renderPhotoForModel`（内部对 RAW/HEIC 走 `decodeToJpeg`），不能直接 `sharp(源文件)`；否则 RAW/HEIC 会在精评阶段报 `SCORE_FAILED: Input file contains unsupported image format`（网格/排序走缩略图不受影响）。
 - 缩略图 URL 带 `?v=<project.updatedAt>`，阶段完成后强制重取；没有缩略图的照片（重复/未处理）要显示占位而不是坏图。
 - 导出必须排除 `grid_rejected`/`filtered_*`；dry-run 与执行使用同一套判定 SQL。
 - 网格打包是**分组感知**的，实际格数可能大于 `ceil(候选/16)`，测试不要假设等于该值。
@@ -89,11 +93,11 @@ npm run verify           # 以上全串一遍，与 CI 同一套门禁
 - 网络源（Plan 3）暂停：SMB 代码/API 保留，但 UI 入口隐藏；macOS 网络卷权限会让 DSH 列目录 EPERM。恢复前不要把它当可用功能。NFS 自动连接也未实现。
 - 修图配方的所有被裁边都 <18% 的微裁在 `recipe.js` 里默认按未裁切处理（模型容易给 8–12% 的“安全边距”）；**人工裁剪使用 `allowMicroCrop: true`，必须保留**。裁剪坐标按**旋转并自动去掉黑角后的画布**归一化：`edit.js` 先 `autoOrient`/`rotate`，再按原始尺寸计算最大内接矩形居中裁剪，最后才 `cropPixels`；不要把原图坐标直接喂给 `sharp.extract`。
 - 编辑预览 URL 带 `editSignature`（配方 + 引擎签名）；改了裁切/渲染策略后必须让签名变化，否则浏览器会继续显示旧图。
-- `edit:'recipe'` 导出强制 `copy`，绝不硬链接编辑后的新文件；HEIC/RAW 走 `decodeToJpeg` 平台回退，v1 编辑副本最长边 1200px，不保留原始分辨率。
+- `edit:'recipe'` 导出强制 `copy`，绝不硬链接编辑后的新文件；HEIC/RAW 走 `decodeToJpeg`（RAW 经 `raw.js`，HEIC 经平台回退），v1 编辑副本最长边 1200px，不保留原始分辨率。
 - 平台相关副作用必须走 `src/host/platform.js`（`sips`/`osascript`/`open`、WIC、`explorer`），不要散落在业务代码；测试用 `createPlatform({ platform, run, spawnProcess })` 注入假实现。
 - Windows 路径比较用 `isSameOrInside`（盘符/UNC/大小写），相对路径入库用 `toPortablePath`，拼回绝对路径用 `fromPortablePath`；不要用字符串前缀比较。
 - Windows 原生目录选择：UTM + Win11 ARM 上 `FolderBrowserDialog` 仍可能出现在 DSH 下层；`platform.js` 已用 TopMost owner + 单飞，仍以 `Alt+Tab` / 最小化 DSH 为兜底。不要为这个问题再叠加新的选择器实现。
-- Windows 原生验收已通过：扫描、预处理、AI 粗筛/精评、复核、导出；HEIC/RAW 仍依赖系统 HEIF/HEVC 与 Raw Image Extension，缺扩展时按 `unreadable` 处理。
+- Windows 原生验收已通过：扫描、预处理、AI 粗筛/精评、复核、导出；HEIC 仍依赖系统 HEIF/HEVC 扩展，ARW/ORF 等 RAW 由进程内 `flashraw` 解码（不再依赖 Raw Image Extension），0.8.3 的 RAW 路径仍需 Windows 真机复核。
 - **曲线**：控制点数学集中在 `plugin/src/shared/curves.js`，Host 用 256 级 LUT，Client 用 SVG；不要在两个端各写一套插值。`recipeSignature` 必须包含非恒等 curves，否则编辑预览会命中旧缓存。曲线在 `edit.js` 里于曝光/对比/饱和度之后、锐化之前应用；有曲线且 `maxWidth` 时先缩放再 LUT，避免预览对整张大图做逐像素处理。
 - **风格模板**：全局文件 `$DSH_HOME/storages/photo-picker/style-presets.json`；只存曲线/饱和度/分析元数据，不存样片路径或原图。AI 提取把 1–5 张样片拼成一张 contact sheet，一次调用；失败或无图片模型必须回退本地 CDF，不能让模板提取整体失败。应用模板不调用模型。
 - **EXIF 方向**：数据库里的 `photos.orientation` 可能是数字 `1–8`，也可能是 exifr 文案（如 `Rotate 270 CW`）；判断画面是否旋转必须用 `frameAspectOf()`/`isRotatedOrientation()`，不要直接做 `orientation >= 5`。裁剪比例和 cropFrame 要以旋转后的预览尺寸为准。

@@ -68,3 +68,14 @@ test('renderPhotoForModel caps the long edge at 1300px', async () => {
   assert.ok(meta.width <= 1300 && meta.height <= 1300)
   assert.equal(meta.width, 1300)
 })
+
+test('renderPhotoForModel decodes RAW through the shared decoder', async () => {
+  const { fileURLToPath } = await import('node:url')
+  const source = fileURLToPath(new URL('./fixtures/nikon-he-synthetic.nef', import.meta.url))
+  const rendered = await renderPhotoForModel(source)
+  assert.equal(rendered.mediaType, 'image/jpeg')
+  const meta = await sharp(rendered.data).metadata()
+  assert.equal(meta.format, 'jpeg')
+  assert.equal(meta.width, 64)
+  assert.equal(meta.height, 48)
+})

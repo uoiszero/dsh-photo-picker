@@ -386,8 +386,14 @@ var zh = {
   statScored: "\u8BC4\u5206",
   statDone: "\u5B8C\u6210",
   secondsShort: "\u79D2",
+  minutesShort: "\u5206",
+  etaLabel: "\u7EA6\u5269",
   phaseStart: "\u5F00\u59CB",
   phaseDone: "\u5B8C\u6210",
+  phaseDerive: "\u89E3\u7801\u6D3E\u751F",
+  phaseFilter: "\u6280\u672F\u8FC7\u6EE4",
+  phaseGroup: "\u5206\u7EC4",
+  retryFailedPhotos: "\u91CD\u8BD5\u5931\u8D25\u7167\u7247",
   language: "\u754C\u9762\u8BED\u8A00",
   languageAuto: "\u8DDF\u968F\u6D4F\u89C8\u5668",
   history: "\u8FD0\u884C\u8BB0\u5F55",
@@ -758,8 +764,14 @@ var en = {
   statScored: "scored",
   statDone: "done",
   secondsShort: "s",
+  minutesShort: "min",
+  etaLabel: "about",
   phaseStart: "start",
   phaseDone: "done",
+  phaseDerive: "decoding",
+  phaseFilter: "filtering",
+  phaseGroup: "grouping",
+  retryFailedPhotos: "Retry failed photos",
   language: "Language",
   languageAuto: "Follow browser",
   history: "Run history",
@@ -2271,7 +2283,13 @@ var STAT_KEYS = [
   ["scored", "statScored"],
   ["done", "statDone"]
 ];
-var PHASE_KEYS = { start: "phaseStart", done: "phaseDone" };
+var PHASE_KEYS = {
+  start: "phaseStart",
+  done: "phaseDone",
+  derive: "phaseDerive",
+  filter: "phaseFilter",
+  group: "phaseGroup"
+};
 function verdictLabel(t, verdict) {
   if (verdict === null || verdict === void 0) return "\u2014";
   return VERDICT_KEYS[verdict] === void 0 ? verdict : t(VERDICT_KEYS[verdict]);
@@ -2298,6 +2316,13 @@ function runStatusLabel(t, status) {
 }
 function phaseLabel(t, phase) {
   return PHASE_KEYS[phase] === void 0 ? phase : t(PHASE_KEYS[phase]);
+}
+function formatDurationShort(t, ms) {
+  const totalSeconds = Math.max(0, Math.round(ms / 1e3));
+  if (totalSeconds < 60) return `${totalSeconds}${t("secondsShort")}`;
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${minutes}${t("minutesShort")} ${seconds}${t("secondsShort")}`;
 }
 function summarizeStats(t, stats) {
   if (stats === null || stats === void 0) return "";
@@ -5046,10 +5071,12 @@ function ProjectDetail({ t, id, onBack }) {
         detail.running !== null && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-progress", children: [
           /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "pp-muted", children: [
             activeStage !== void 0 && activeStage !== null ? stageLabel(t, activeStage) : t("running"),
+            progress?.phase !== void 0 ? ` \xB7 ${phaseLabel(t, progress.phase)}` : "",
             " ",
             progress?.done ?? 0,
             "/",
             progress?.total ?? "?",
+            typeof progress?.etaMs === "number" && progress.etaMs > 0 && progress?.done < progress?.total ? ` \xB7 ${t("etaLabel")} ${formatDurationShort(t, progress.etaMs)}` : "",
             progress?.costCny !== void 0 ? ` \xB7 \xA5${Number(progress.costCny).toFixed(4)}` : ""
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-progress-track", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-progress-fill", style: { width: `${percent}%` } }) })
@@ -5121,7 +5148,7 @@ function ProjectDetail({ t, id, onBack }) {
             }
           )
         ] }) }),
-        runTab === "checkpoints" ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { id: "run-panel-checkpoints", role: "tabpanel", "aria-labelledby": "run-tab-checkpoints", className: "pp-run-list", children: checkpoints.length > 0 ? checkpoints.map((checkpoint) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+        runTab === "checkpoints" ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { id: "run-panel-checkpoints", role: "tabpanel", "aria-labelledby": "run-tab-checkpoints", className: "pp-run-list", children: checkpoints.length > 0 ? checkpoints.map((checkpoint) => /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
           RunHistoryRow,
           {
             t,
@@ -5129,22 +5156,27 @@ function ProjectDetail({ t, id, onBack }) {
             status: checkpoint.status,
             costCny: checkpoint.costCny,
             meta: summarizeStats(t, checkpoint.stats),
-            children: (checkpoint.sampleIds ?? []).length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("details", { className: "pp-run-samples", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("summary", { children: [
-                t("samples"),
-                " \xB7 ",
-                checkpoint.sampleIds.length
-              ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { children: checkpoint.sampleIds.map((pid) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
-                "img",
-                {
-                  src: `/photo-picker/media/thumb/${id}/${pid}?v=${version}`,
-                  alt: pid,
-                  loading: "lazy"
-                },
-                pid
-              )) })
-            ] })
+            children: [
+              checkpoint.stage === "preprocess" && Number(checkpoint.stats?.errors ?? 0) > 0 && detail.running === null && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-run-load-more", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Button, { size: "sm", onClick: () => {
+                void run("preprocess");
+              }, children: t("retryFailedPhotos") }) }),
+              (checkpoint.sampleIds ?? []).length > 0 && /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("details", { className: "pp-run-samples", children: [
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("summary", { children: [
+                  t("samples"),
+                  " \xB7 ",
+                  checkpoint.sampleIds.length
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { children: checkpoint.sampleIds.map((pid) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+                  "img",
+                  {
+                    src: `/photo-picker/media/thumb/${id}/${pid}?v=${version}`,
+                    alt: pid,
+                    loading: "lazy"
+                  },
+                  pid
+                )) })
+              ] })
+            ]
           },
           checkpoint.stage
         )) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "pp-run-empty", children: t("runHistoryEmpty") }) }) : /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { id: "run-panel-ai", role: "tabpanel", "aria-labelledby": "run-tab-ai", className: "pp-run-list", children: aiRuns.length > 0 ? /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [

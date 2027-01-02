@@ -3,6 +3,7 @@ import path from 'node:path'
 import { nanoid } from 'nanoid'
 import sharp from 'sharp'
 import { decodeToJpeg } from './images.js'
+import { formatOf } from './source.js'
 import { RECIPE_ENGINE, cropPixels, maxInscribedRect } from './recipe.js'
 import { curveLut, isIdentityCurve, isIdentityCurves } from '../shared/curves.js'
 
@@ -66,12 +67,16 @@ async function applyCurveLuts(image, curves) {
 }
 
 async function readableInput(sourcePath) {
+  const format = formatOf(sourcePath)
+  if (format === 'raw' || format === 'heic') {
+    // RAW 走进程内 flashraw，HEIC 走平台层；统一转成 ≤1200px JPEG。
+    return decodeToJpeg(sourcePath, { format })
+  }
   try {
     await sharp(sourcePath).metadata()
     return sourcePath
   } catch {
-    // HEIC/RAW 等 sharp 读不了的格式，交给平台层转成 1200px JPEG。
-    return decodeToJpeg(sourcePath)
+    return decodeToJpeg(sourcePath, { format })
   }
 }
 
